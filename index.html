@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#080a0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PoE2 Builds">
+<title>PoE2 Build-Ansicht</title>
+<meta name="claude:search" content="Build-Viewer für Path of Exile 2 auf Deutsch. Man fügt einen Export-Code aus Path of Building 2 ein und sieht Ausrüstung mit Bildern, einen zoombaren Passivbaum, Skills, Werte und Notizen übersichtlich am Handy. Builds lassen sich im Browser speichern. Fast schwarze Seite mit dunklen Karten, mintgrünem Akzent und Ausrüstungsraster wie im Inventar. Auch: PoB Viewer, Build Planner.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#080a0d;--deep:#121519;--panel:#1a1e24;--line:#272c31;--ink:#eceff1;--mute:#878d93;--acc:#50e5b3;--on:#01160e;--bad:#f97774;--unique:#f0935a;--rare:#f0dc7a;--magic:#93a8ff;--normal:#d5dadd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 "DM Sans",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,.brand,.big dd{font-family:"Space Grotesk","DM Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:20px;margin-bottom:14px}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0}
+p{margin:0}
+.w{max-width:1100px;margin:auto;padding-inline:16px}
+button,select,textarea,input{font:inherit;font-size:16px;color:inherit}
+button,select{min-height:44px;border:1px solid var(--line);font-weight:500;background:var(--deep);border-radius:8px;padding:8px 14px;cursor:pointer}
+button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+.UNIQUE,.RELIC{--r:var(--unique)}.RARE{--r:var(--rare)}.MAGIC{--r:var(--magic)}.NORMAL{--r:var(--normal)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;align-items:center;justify-content:space-between;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px}.brand svg{width:28px;height:28px;color:var(--acc)}
+.top{padding-block:16px 4px}
+.top form{display:grid;gap:10px}
+.top textarea{width:100%;height:50px;resize:vertical;background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:12px}
+.top textarea::placeholder{color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#msg{color:var(--bad);font-weight:500}
+@media(min-width:700px){.top form{grid-template-columns:1fr auto;align-items:start}#msg{grid-column:1/-1}}
+</style>
+<header class="bar"><div class="w"><span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.500l7.500 2.800v6.200c0 4.800-3.200 8-7.500 10-4.300-2-7.500-5.200-7.500-10V5.300z"/><path d="M12 7l3.500 4-3.500 5.500L8.500 11z"/></svg>PoE2 Builds</span><button type="button" id="savedBtn" aria-expanded="false" aria-controls="saved">Gespeichert</button></div></header>
+<div class="top"><div class="w">
+<form id="form">
+<textarea id="codeIn" aria-label="Code aus Path of Building 2" placeholder="Code aus Path of Building 2 einfügen" spellcheck="false" autocomplete="off"></textarea>
+<div class="row"><button class="go" id="load">Build anzeigen</button></div>
+<p id="msg" role="alert" hidden></p>
+</form>
+</div></div>
+
+<style>
+#saved{padding-block:4px 8px}
+#saved li{display:flex;gap:8px;margin-top:8px}#saved ul{list-style:none;margin:0;padding:0}
+#saved li button:first-child{flex:1;text-align:left}
+</style>
+<div id="saved" hidden><div class="w"><ul id="savedList"></ul></div></div>
+
+<style>
+.head{padding-block:18px 16px}
+.head h1{font-size:32px}
+.head .sub{color:var(--mute);margin:4px 0 14px}
+#sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#sets label{display:grid;font-size:14px;color:var(--mute);flex:1 1 150px}
+#sets select{width:100%;color:var(--ink)}
+.cols{display:grid;gap:12px;align-items:start}
+@media(min-width:860px){.cols{grid-template-columns:1.15fr 1fr}}
+.doll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-template-areas:"w1 he w2" "w1 bo w2" "gl am bt" "r1 be r2"}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:108px;padding:8px 5px;border:1px solid color-mix(in srgb,var(--r,var(--line)) 38%,var(--line));background:color-mix(in srgb,var(--r,var(--panel)) 7%,var(--panel));color:var(--r,var(--mute));font-size:14px;line-height:1.15;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+.slot img{width:76px;height:76px;object-fit:contain;flex:none}#doll [style*=':w'] img{width:88px;height:150px}.more .slot img{width:56px;height:56px}.slot svg{width:56px;height:56px;flex:none}#doll [style*=':w'] svg{width:84px;height:84px}.slot:disabled svg{filter:grayscale(1);opacity:.35}.more .slot svg{width:42px;height:42px}
+.slot:disabled{cursor:default;opacity:.65}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}
+.more .slot{min-height:56px}.more small{color:var(--mute);font-size:13px}
+</style>
+<main id="view">
+<div class="w head">
+<h1 id="cls"></h1><p class="sub" id="sub"></p>
+<div class="row"><button id="save">Speichern</button><button id="copy">Code kopieren</button></div>
+<div id="sets"></div>
+</div>
+<div class="w cols">
+<section class="card"><h2>Ausrüstung</h2><div class="doll" id="doll"></div><div class="more" id="more"></div></section>
+
+<style>
+dl{margin:0}
+.st{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.st dt{color:var(--mute)}.st dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:12px}
+.big div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.big dd{margin:0;font-size:32px;font-weight:700;line-height:1.1}.big dt{color:var(--mute)}
+.res{display:grid;gap:9px;margin:16px 0}
+.res div{display:grid;grid-template-columns:62px 1fr 56px;gap:10px;align-items:center}
+.res i{height:8px;background:var(--panel);border-radius:3px;overflow:hidden}.res b{display:block;height:100%}
+.res dt{color:var(--mute)}.res dd{margin:0;text-align:right;font-weight:700}
+.note{color:var(--mute);font-size:15px;margin-top:12px}
+</style>
+<section class="card"><h2>Werte</h2><div id="stats"></div></section>
+</div>
+
+<style>
+.treebox{padding-top:12px}
+#cv{display:block;width:100%;height:min(440px,62vh);background:var(--bg);border:1px solid var(--line);border-radius:8px;touch-action:none;cursor:grab}
+.tb{display:flex;gap:8px;margin:0 0 12px;align-items:center;flex-wrap:wrap}.tb p{flex:1 1 100%;color:var(--mute)}
+.tb button{min-width:44px;background:var(--panel)}
+#nInfo{min-height:76px;padding:12px 0;white-space:pre-line}#nInfo b{display:block;font-size:17px}#nInfo span{color:var(--mute)}
+#nList{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+#nList h3{grid-column:1/-1;font-size:16px;margin-top:10px}
+#nList button{text-align:left;background:var(--panel);white-space:pre-line;font-weight:400;font-size:14px;color:var(--mute);line-height:1.4}
+#nList b{display:block;color:var(--ink);font-size:16px;font-weight:600}
+</style>
+<div class="w treebox"><section class="card"><h2>Passivbaum</h2>
+<div class="tb"><p id="tMsg">Baum wird geladen</p><button id="zi" aria-label="Vergrößern">+</button><button id="zo" aria-label="Verkleinern">−</button><button id="zf">Ganzer Build</button><button id="za">Aszendenz</button></div>
+<canvas id="cv" role="img" aria-label="Passivbaum mit den gewählten Knoten. Die wichtigen Knoten stehen darunter als Liste."></canvas>
+<div id="nInfo" aria-live="polite"></div><div id="nList"></div></section></div>
+
+<style>
+.skills{padding-block:28px 12px}
+#skills{display:grid;gap:12px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+#skills h3{font-size:18px;font-weight:600;margin-bottom:4px}
+#skills .main h3::after{content:"Hauptskill";margin-left:8px;font-size:13px;background:var(--acc);color:var(--on);border-radius:3px;padding:2px 7px;vertical-align:middle}
+#skills .off{opacity:.6}
+#skills ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line)}
+#skills li{padding:3px 0}#skills span{color:var(--mute);font-size:15px;font-weight:400}
+#notes{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch}
+</style>
+<div class="skills w" id="skillsBox"><section><h2>Skills</h2><div id="skills"></div></section></div>
+<div class="w" id="notesBox"><section class="card"><h2>Notizen</h2><p id="notes"></p></section></div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);margin-top:24px;color:var(--mute);font-size:14px;padding-block:18px}
+dialog{border:1px solid var(--r);background:var(--deep);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:85vh;padding:20px;border-radius:8px;text-align:center}
+dialog::backdrop{background:#0009}
+dialog h3{color:var(--r);font-size:22px}dialog .base{color:var(--r)}dialog .info{color:var(--mute);font-size:15px;margin:8px 0}
+dialog ul{list-style:none;padding:12px 0;margin:0 0 14px;border-top:1px solid var(--line);color:var(--magic)}dialog li{padding:3px 0}
+dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
+dialog button{width:100%}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
+</style>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Item-Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt.</div></footer>
+<dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dClose">Schließen</button></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const clean=s=>String(s||'').replace(/\^x[0-9a-f]{6}|\^\d/gi,'').trim();
+const nf=n=>Math.round(n).toLocaleString('de-DE');
+const KEY='poe2builds';
+
+/* ---------- Code lesen ---------- */
+async function pipe(bytes,ts){
+  const rd=new Blob([bytes]).stream().pipeThrough(ts).getReader(),out=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;n+=value.length;if(n>2e7){rd.cancel();throw Error('Der Build ist zu groß.')}out.push(value)}
+  return new Uint8Array(await new Blob(out).arrayBuffer());
+}
+async function decode(raw){
+  const s=raw.trim();
+  if(!s)throw Error('Füge zuerst einen Code ein.');
+  if(/^https?:|^(www\.)?(pobb\.in|poe\.ninja|maxroll|pastebin)/i.test(s))throw Error('Links kann die Seite noch nicht öffnen. Öffne den Link, kopiere dort den Code und füge ihn hier ein.');
+  if(s.startsWith('<'))return s;
+  let b;
+  try{b=Uint8Array.from(atob(s.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'')),c=>c.charCodeAt(0))}
+  catch{throw Error('Das ist kein gültiger Code. Kopiere ihn in Path of Building 2 noch einmal vollständig.')}
+  if(!self.DecompressionStream)throw Error('Dein Browser ist zu alt, um den Code zu lesen. Bitte aktualisiere ihn.');
+  try{return new TextDecoder().decode(await pipe(b,new DecompressionStream('deflate')))}
+  catch(e){throw e.message.includes('zu groß')?e:Error('Der Code ist unvollständig oder beschädigt. Kopiere ihn noch einmal vollständig.')}
+}
+async function encode(xml){
+  const b=await pipe(new TextEncoder().encode(xml),new CompressionStream('deflate'));
+  let s='';for(const x of b)s+=String.fromCharCode(x);
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_');
+}
+
+/* ---------- XML auswerten ---------- */
+function parseItem(el){
+  const L=[...el.childNodes].filter(n=>n.nodeType===3||n.nodeType===4).map(n=>n.data).join('').split('\n').map(x=>x.trim()).filter(Boolean);
+  const it={rarity:'NORMAL',name:'',base:'',info:[],mods:[]};
+  let i=0;
+  if(/^Rarity:/i.test(L[0]||'')){it.rarity=L[0].split(':')[1].trim().toUpperCase();i=1}
+  if(!['UNIQUE','RARE','MAGIC','NORMAL','RELIC'].includes(it.rarity))it.rarity='NORMAL';
+  it.name=clean(L[i++])||'Unbekannt';
+  if(['UNIQUE','RARE','RELIC'].includes(it.rarity)&&L[i]&&!/^[\w ]+:/.test(L[i]))it.base=clean(L[i++]);
+  let variant=0,imp=0,started=false;
+  for(const l of L)if(/^Selected Variant:/.test(l))variant=+l.split(':')[1];
+  for(;i<L.length;i++){
+    const l=L[i];let m;
+    if(m=l.match(/^Implicits:\s*(\d+)/)){imp=+m[1];started=true;continue}
+    if(!started){
+      if(m=l.match(/^(Quality|Item Level|LevelReq|Sockets):\s*(.+)/)){
+        const v=m[2];
+        if(m[1]!=='Sockets'&&!parseInt(v.replace('+','')))continue;
+        it.info.push(m[1]==='Quality'?'Qualität '+v.replace(/^\+|%$/g,'')+' %':m[1]==='Item Level'?'Itemlevel '+v:m[1]==='LevelReq'?'ab Level '+v:v.split(/[\s-]+/).filter(Boolean).length+' Sockel');
+      }
+      continue;
+    }
+    const isImp=imp-->0,tags=(l.match(/^(\{[^}]*\})+/)||[''])[0];
+    const v=tags.match(/\{variant:([\d,]+)\}/);
+    if(v&&variant&&!v[1].split(',').map(Number).includes(variant))continue;
+    const r=tags.match(/\{range:([\d.]+)\}/),f=r?+r[1]:.5;
+    const t=clean(l.slice(tags.length)).replace(/\((-?[\d.]+)-(-?[\d.]+)\)/g,(_,a,b)=>{const x=+a+(b-a)*f;return /\./.test(a+b)?+x.toFixed(2):Math.round(x)});
+    if(t&&!/^(Corrupted|Mirrored)$/.test(t))it.mods.push({t,k:/\{rune\}/.test(tags)?'rune':isImp?'imp':''});
+    else if(t)it.info.push(t==='Corrupted'?'Verderbt':'Gespiegelt');
+  }
+  return it;
+}
+function parse(xml){
+  const d=new DOMParser().parseFromString(xml,'text/xml'),root=d.documentElement;
+  if(d.querySelector('parsererror')||!/^PathOfBuilding/.test(root.nodeName))throw Error('Das ist kein Build aus Path of Building.');
+  if(root.nodeName==='PathOfBuilding')throw Error('Dieser Code ist für Path of Exile 1. Hier gehen nur Builds aus Path of Building 2.');
+  const b=root.querySelector('Build');if(!b)throw Error('In diesem Code steckt kein Build.');
+  const A=(e,n)=>e?.getAttribute(n)||'',stats={};
+  b.querySelectorAll('PlayerStat').forEach(s=>stats[A(s,'stat')]=parseFloat(A(s,'value')));
+  const items={};root.querySelectorAll('Items > Item').forEach(e=>items[A(e,'id')]=parseItem(e));
+  const itemSets=[...root.querySelectorAll('Items > ItemSet')].map((s,i)=>({id:A(s,'id'),title:clean(A(s,'title'))||'Set '+(i+1),slots:[...s.querySelectorAll('Slot')].map(x=>({name:A(x,'name'),it:items[A(x,'itemId')]})).filter(x=>x.it)}));
+  const grp=s=>[...s.children].filter(x=>x.nodeName==='Skill').map(k=>({label:clean(A(k,'label')),slot:A(k,'slot'),on:A(k,'enabled')!=='false',act:+A(k,'mainActiveSkill')||1,src:(A(k,'source').match(/^Item:\d+:([^,]+)/)||[])[1]||'',gems:[...k.querySelectorAll('Gem')].filter(g=>A(g,'nameSpec')).map(g=>({n:clean(A(g,'nameSpec')),lv:A(g,'level'),q:+A(g,'quality'),on:A(g,'enabled')!=='false',sup:/SupportGem/.test(A(g,'gemId'))||/^Support/.test(A(g,'skillId'))}))}));
+  const sk=root.querySelector('Skills');
+  let skillSets=[...root.querySelectorAll('Skills > SkillSet')].map((s,i)=>({id:A(s,'id'),title:clean(A(s,'title'))||'Set '+(i+1),groups:grp(s)}));
+  if(!skillSets.length&&sk)skillSets=[{id:'1',title:'Set 1',groups:grp(sk)}];
+  const specs=[...root.querySelectorAll('Tree > Spec')].map((s,i)=>({id:String(i+1),title:clean(A(s,'title'))||'Baum '+(i+1),n:A(s,'nodes').split(',').filter(Boolean).length,ids:A(s,'nodes').split(',').filter(Boolean).map(Number),ver:A(s,'treeVersion'),sock:Object.fromEntries([...s.querySelectorAll('Socket')].map(x=>[A(x,'nodeId'),items[A(x,'itemId')]])),vars:Object.fromEntries([...s.querySelectorAll('VariantOverride')].map(x=>[A(x,'nodeId'),A(x,'effectId')])),attr:Object.fromEntries(['str','dex','int'].flatMap(k=>A(s.querySelector('AttributeOverride'),k+'Nodes').split(',').filter(Boolean).map(i=>[i,k]))),jewels:[...s.querySelectorAll('Socket')].map(x=>items[A(x,'itemId')]).filter(Boolean)}));
+  return {cls:A(b,'className'),asc:A(b,'ascendClassName'),level:A(b,'level'),main:+A(b,'mainSocketGroup')||1,stats,itemSets,skillSets,specs,notes:clean(root.querySelector('Notes')?.textContent),
+    act:{itemSets:A(root.querySelector('Items'),'activeItemSet'),skillSets:A(sk,'activeSkillSet'),specs:A(root.querySelector('Tree'),'activeSpec')}};
+}
+
+/* ---------- Anzeige ---------- */
+const M='#c9d1d6',D='#7f8a92',Au='#c9a35a',L='#80573c',K='#343c43';
+const f=(d,c)=>`<path d="${d}" fill="${c}"/>`,ln=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,ci=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const ART={
+dagger:()=>f('M24 2l-5 9v20h5z',M)+f('M24 2l5 9v20h-5z',D)+f('M12 30h24l-3 4H15z',Au)+f('M21.500 34h5v9h-5z',L)+ci(24,44,3,Au),
+sword:()=>f('M24 1l-4 5v28h4z',M)+f('M24 1l4 5v28h-4z',D)+f('M11 33h26v3.500H11z',Au)+f('M22 36h4v8h-4z',L)+ci(24,45,2.600,Au),
+axe:()=>f('M22 3h4v43h-4z',L)+f('M26 8c7-5 13-4 18-1-3 6-3 12 0 18-6 2-12 1-18-3z',M)+f('M39 6l5 1c-3 6-3 12 0 18l-5 .500c-2-7-2-13 0-19.500z',D)+f('M22 10l-8 3v5l8 3z',D)+f('M21 38h6v4h-6z',Au),
+mace:()=>f('M22 20h4v26h-4z',L)+f('M24 2l-10 5v11l10 5z',M)+f('M24 2l10 5v11l-10 5z',D)+f('M14 11h20v3H14z',Au)+f('M21 40h6v4h-6z',Au),
+bow:()=>ln('M17 4v40',M,1)+ln('M17 4c4 5 15 8 15 20S21 39 17 44',L,4)+f('M29.500 19h5v10h-5z',Au)+f('M7 23.200h28v1.600H7z',M)+f('M34 21l8 3-8 3z',D),
+crossbow:()=>f('M21.500 9h5v37h-5z',L)+ln('M4 22C9 9 39 9 44 22',D,4)+ln('M4 22l20 7 20-7',M,1)+f('M23 6h2v22h-2z',M)+f('M24 1l4 7h-8z',M)+f('M26 32h5v3h-5z',Au),
+spear:()=>f('M22.500 15h3v32h-3z',L)+f('M24 1l-6 11 6 7z',M)+f('M24 1l6 11-6 7z',D)+f('M20.500 18h7v3h-7z',Au),
+staff:()=>f('M22 4h4v41h-4z',L)+f('M20 2h8v9h-8zM20 37h8v9h-8z',Au)+f('M21 21h6v6h-6z',D),
+wand:a=>f('M22.500 17h3v28h-3z',L)+ln('M17 19c-4-6 0-12 4-15M31 19c4-6 0-12-4-15',Au,2.500)+f('M24 5l5 7-5 7-5-7z',a),
+sceptre:a=>f('M22 19h4v27h-4z',Au)+ci(24,12,9,D)+ci(24,12,6,a)+f('M19 21h10v3H19zM20 41h8v4h-8z',M),
+claw:()=>f('M9 33C4 20 8 9 14 3c0 11 1 20 4 30zM21 33c-3-12-1-23 3-31 4 8 6 19 3 31zM30 33c3-10 4-19 4-30 6 6 10 17 5 30z',M)+f('M7 32h34v6H7z',Au)+f('M14 38h20v6H14z',L),
+flail:()=>f('M10 22h4v24h-4z',L)+f('M9 20h6v4H9z',Au)+ln('M12 20c0-9 8-14 17-9',D,2)+f('M34 8l3 5 6 0-3 5 3 5h-6l-3 5-3-5h-6l3-5-3-5h6z',M)+ci(34,18,5,D),
+shield:a=>f('M24 3L8 8v14c0 11 7 18 16 23z',M)+f('M24 3l16 5v14c0 11-7 18-16 23z',D)+ln('M24 5L10 9v13c0 10 6 16 14 21 8-5 14-11 14-21V9z',Au,2)+f('M24 15l5 8-5 9-5-9z',a),
+buckler:()=>ci(24,24,20,D)+ci(24,24,16,L)+ci(24,24,7,M)+ci(24,24,3.500,Au)+ln('M24 5v11M24 32v11M5 24h11M32 24h11',M,2),
+focus:a=>ln('M12 40c-6-10-4-24 6-31M36 40c6-10 4-24-6-31',Au,3)+ci(24,24,11,a)+ci(20,20,3,'#fff8')+f('M15 38h18v4H15z',Au),
+quiver:()=>f('M17 4l2 3v12h-4V7zM24 1l2 3v15h-4V4zM31 4l2 3v12h-4V7z',M)+f('M13 14h22l-4 32H17z',L)+f('M12.500 14h23l-.500 5h-22zM16 37h16l-.500 4h-15z',Au),
+helm:()=>f('M24 4C14 4 8 12 8 22v18l9 5V29h-5v-6h12z',M)+f('M24 4c10 0 16 8 16 18v18l-9 5V29h5v-6H24z',D)+f('M22 3h4v24h-4z',Au)+f('M12 23h10v5H12zM26 23h10v5H26z','#0b0e11'),
+body:()=>f('M15 4l9 6v35H13V21l-4 2-5-11z','#5d6870')+f('M33 4l-9 6v35h11V21l4 2 5-11z','#414b53')+ln('M15 4l9 7 9-7M24 11v34',Au,2)+f('M13 30h22v4H13z',L)+f('M21 29h6v6h-6z',Au),
+glove:()=>f('M14 45V31L7 21l4-3 6 6V8c0-3 4-3 4 0v11h1V5c0-3 4-3 4 0v14h1V7c0-3 4-3 4 0v14h1v-9c0-3 4-3 4 0v19l-4 14z',L)+f('M13 36h21l-1 9H14z',Au)+f('M17 25h16v5H17z',D),
+boot:()=>f('M15 4h15v23l12 7v10H14z',L)+f('M13 41h30v4H13z',K)+f('M14 4h17v5H14zM15 24h15v4H15z',Au)+f('M31 29l11 5v4l-13-5z',D),
+ring:a=>`<circle cx="24" cy="31" r="12" fill="none" stroke="${Au}" stroke-width="5"/>`+f('M16 6h16l4 6-12 10L12 12z',a)+f('M16 6h16l-8 6z','#fff6'),
+amulet:a=>ln('M8 3c0 15 7 22 16 24 9-2 16-9 16-24',Au,2.500)+f('M24 21l10 11-10 14-10-14z',Au)+f('M24 25l6 7-6 9-6-9z',a)+f('M24 25l6 7h-12z','#fff5'),
+belt:a=>f('M1 18h46v13H1z',L)+ln('M2 20.500h44M2 28.500h44',Au,1)+f('M15 13h18v23H15z',Au)+f('M19 17h10v15H19z',K)+f('M24 19l4 5.500-4 5.500-4-5.500z',a),
+flask:a=>f('M18 11h12v6c6 4 9 9 9 14 0 9-6 14-15 14S9 40 9 31c0-5 3-10 9-14z','#5b6972')+f('M12 26h24c2 9-2 16-12 16S10 35 12 26z',a)+f('M15 28c-1 4 0 8 2 10l2-1c-2-2-2-5-2-9z','#fff6')+f('M19 3h10v5H19z',L)+f('M17 8h14v4H17z',Au),
+charm:a=>f('M24 3l13 10-3 22-10 10-10-10-3-22z',Au)+f('M24 8l9 7-2 18-7 7-7-7-2-18z',a)+ci(24,22,4,'#0b0e11')+ci(24,22,1.800,'#fff'),
+jewel:a=>f('M24 3l17 13-7 22-10 7-10-7-7-22z',a)+f('M24 3l17 13H7z','#fff5')+f('M7 16h11l6 29-10-7z','#0003')+f('M18 16h12l-6 29z','#fff2'),
+coin:()=>ci(24,24,20,'#96733a')+ci(24,24,17,Au)+ci(24,24,12.500,'#96733a')+f('M24 14l3 9 1 9h-8l1-9z','#f0d79c'),
+trap:()=>f('M5 31C5 5 43 5 43 31h-6C36 15 12 15 11 31z',D)+f('M9 29l4-9 3 7 4-10 4 9 4-9 4 10 3-7 4 9z',M)+f('M3 31h42v7H3z',L)+ci(24,34.500,5,Au)};
+const T2A={'Body Armour':'body',Boots:'boot',Gloves:'glove',Helmet:'helm',Amulet:'amulet',Belt:'belt',Ring:'ring',Bow:'bow',Buckler:'buckler',Charm:'charm',Claw:'claw','Crest Shield':'shield','Tower Shield':'shield',Targe:'shield',Crossbow:'crossbow',Dagger:'dagger',Flail:'flail',Flask:'flask',Focus:'focus',Jewel:'jewel','One Hand Axe':'axe','Two Hand Axe':'axe','One Hand Mace':'mace','Two Hand Mace':'mace','One Hand Sword':'sword','Two Hand Sword':'sword',"Prospero's Coin":'coin',Quarterstaff:'staff',Staff:'staff','Fishing Rod':'staff',Quiver:'quiver',Sceptre:'sceptre',Spear:'spear',Talisman:'charm',Trap:'trap',Wand:'wand'};
+const DE={'Body Armour':'Körperrüstung',Boots:'Stiefel',Gloves:'Handschuhe',Helmet:'Helm',Amulet:'Amulett',Belt:'Gürtel',Bow:'Bogen',Charm:'Talisman',Claw:'Klaue','Crest Shield':'Wappenschild','Tower Shield':'Turmschild',Crossbow:'Armbrust',Dagger:'Dolch',Flail:'Flegel',Flask:'Flakon',Focus:'Fokus',Jewel:'Juwel','One Hand Axe':'Einhandaxt','Two Hand Axe':'Zweihandaxt','One Hand Mace':'Einhandkolben','Two Hand Mace':'Zweihandkolben','One Hand Sword':'Einhandschwert','Two Hand Sword':'Zweihandschwert',Quarterstaff:'Kampfstab',Staff:'Stab',Quiver:'Köcher',Sceptre:'Zepter',Spear:'Speer',Trap:'Falle',Wand:'Zauberstab'};
+const IMG='https://repoe-fork.github.io/poe2/Art/2DItems/';
+let BASE=null,BL=[],AR=new Map,UA=new Map,SI=new Map,PR={u:{},rates:{}};
+function baseOf(it){if(!BASE)return '';if(BASE.has(it.base))return it.base;const n=' '+it.name+' ';return BL.find(b=>n.includes(' '+b+' ')||n.includes(' '+b+"'"))||''}
+function artOf(it){
+  if(it.rarity==='UNIQUE'||it.rarity==='RELIC'){const p=UA.get(it.name)||PR.u[it.name]?.icon;if(p)return /^https:/.test(p)?(p.startsWith('https://web.poecdn.com/')?p:''):IMG+p+'.webp';return ''}
+  const p=AR.get(baseOf(it))||SI.get(baseOf(it));return p?IMG+p+'.webp':'';
+}
+const typeOf=it=>BASE?.get(baseOf(it))||'';
+const slotArt=n=>/^Weapon 2/.test(n)?'shield':/^Weapon/.test(n)?'sword':/^Helm/.test(n)?'helm':/^Body/.test(n)?'body':/^Glov/.test(n)?'glove':/^Boot/.test(n)?'boot':/^Amu/.test(n)?'amulet':/^Ring/.test(n)?'ring':/^Belt/.test(n)?'belt':/^Flask/.test(n)?'flask':/^Charm/.test(n)?'charm':/Coin/.test(n)?'coin':'jewel';
+function tint(t){for(const [r,c] of [[/ruby|life|garnet|flame|fire/,'#e0554f'],[/sapphire|mana|frost|cold/,'#4d8fe0'],[/emerald|jade|antidote/,'#3fb56e'],[/topaz|gold|amber|citrine/,'#e6b93e'],[/amethyst|chaos/,'#9a63dd'],[/diamond|pearl|thaw/,'#d4eef5']])if(r.test(t.toLowerCase()))return c;return '#7fa3a8'}
+const draw0=(it,slot)=>{const k=it&&T2A[typeOf(it)]||slotArt(slot);return `<svg viewBox="0 0 48 48" aria-hidden="true">${ART[k](tint(it?it.base+' '+it.name:''))}</svg>`};
+const FB=new Map;
+const pic=(it,slot)=>{const a=it&&artOf(it),d=draw0(it,slot);if(!a)return d;FB.set(a,d);return `<img src="${esc(a)}" alt="" referrerpolicy="no-referrer">`};
+addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&FB.has(t.getAttribute('src')))t.outerHTML=FB.get(t.getAttribute('src'))},true);
+const similar=it=>it.rarity!=='UNIQUE'&&it.rarity!=='RELIC'&&!AR.get(baseOf(it))&&SI.has(baseOf(it));
+const price=it=>{const p=it.rarity==='UNIQUE'&&PR.u[it.name];if(!p||!(p.v>0))return '';const ex=p.v*(PR.rates.exalted||0);return p.v>=1||!ex?p.v.toLocaleString('de-DE',{maximumFractionDigits:1})+' Divine':(ex<10?ex.toLocaleString('de-DE',{maximumFractionDigits:1}):nf(ex))+' Exalted'};
+const DOLL=[['w1','Weapon 1','Waffe'],['he','Helmet','Helm'],['w2','Weapon 2','Nebenhand'],['bo','Body Armour','Rüstung'],['gl','Gloves','Handschuhe'],['am','Amulet','Amulett'],['bt','Boots','Stiefel'],['r1','Ring 1','Ring links'],['be','Belt','Gürtel'],['r2','Ring 2','Ring rechts']];
+const de=n=>n.replace(/^Weapon (\d) Swap/,'Zweitwaffe $1').replace('Flask','Flakon').replace('Charm','Talisman').replace(/^Jewel.*/,'Juwel');
+let B=null,XML='',sel={},shown=[],sample=false;
+const cur=k=>B[k].find(x=>x.id===sel[k])||B[k][0];
+const slotBtn=(it,label,extra,area)=>{shown.push({it,pic:extra});return `<button class="slot ${it.rarity}" data-i="${shown.length-1}" ${area?`style="grid-area:${area}"`:''} aria-label="${esc(label+': '+it.name)}">${extra}<span>${esc(it.name)}</span></button>`};
+function draw(){
+  shown=[];
+  $('cls').textContent=B.asc&&B.asc!=='None'?B.asc:B.cls||'Build';
+  const sp=cur('specs');
+  $('sub').textContent=[B.asc&&B.asc!=='None'?B.cls:'','Level '+B.level,sample?'nur ein Beispiel mit erfundenen Werten':''].filter(Boolean).join(', ');
+  $('save').hidden=$('copy').hidden=sample;
+  $('sets').innerHTML=[['itemSets','Ausrüstung'],['skillSets','Skills'],['specs','Passivbaum']].filter(([k])=>B[k].length>1).map(([k,l])=>`<label>${l}<select id="s-${k}" data-k="${k}">${B[k].map(x=>`<option value="${esc(x.id)}" ${x===cur(k)?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label>`).join('');
+  const slots=cur('itemSets')?.slots||[],known=DOLL.map(d=>d[1]);
+  $('doll').innerHTML=DOLL.map(([a,n,l])=>{const s=slots.find(x=>x.name===n);return s?slotBtn(s.it,l,pic(s.it,n),a):`<button class="slot" disabled style="grid-area:${a}">${pic(null,n)}<span>${l} leer</span></button>`}).join('');
+  $('more').innerHTML=slots.filter(s=>!known.includes(s.name)).concat((sp?.jewels||[]).map(it=>({name:'Jewel',it}))).map(s=>slotBtn(s.it,de(s.name),pic(s.it,s.name)+`<small>${esc(de(s.name))}</small>`)).join('');
+  const S=B.stats,has=k=>Number.isFinite(S[k]);
+  const dps=['FullDPS','CombinedDPS','TotalDPS'].find(k=>S[k]>0);
+  const mg=B.skillSets.find(x=>x.id===B.act.skillSets)||B.skillSets[0],mm=mg?.groups[B.main-1],ma=mm?.gems.filter(x=>!x.sup)||[],mainName=(ma[mm?.act-1]||ma[0])?.n;
+  const big=[[dps,dps!=='FullDPS'&&mainName?'Schaden/s mit '+mainName:'Schaden pro Sekunde'],['TotalEHP','Effektives Leben']].filter(([k])=>k&&has(k));
+  const list=[['Life','Leben'],['EnergyShield','Energieschild'],['Mana','Mana'],['Spirit','Geist'],['Armour','Rüstung'],['Evasion','Ausweichen'],['Str','Stärke'],['Dex','Geschick'],['Int','Intelligenz']].filter(([k])=>S[k]>0);
+  const res=[['Fire','Feuer','#f97774'],['Cold','Kälte','#63bfe1'],['Lightning','Blitz','#e9c95e'],['Chaos','Chaos','#b48af0']].filter(([k])=>has(k+'Resist'));
+  $('stats').innerHTML=big.length+list.length+res.length?
+    `<dl class="big">${big.map(([k,l])=>`<div><dt>${esc(l)}</dt><dd>${nf(S[k])}</dd></div>`).join('')}</dl><dl class="res">${res.map(([k,l,c])=>{const v=S[k+'Resist'];return `<div><dt>${l}</dt><i><b style="width:${Math.max(0,Math.min(100,v))}%;background:${c}"></b></i><dd>${nf(v)} %</dd></div>`}).join('')}</dl><dl>${list.map(([k,l])=>`<div class="st"><dt>${l}</dt><dd>${nf(S[k])}</dd></div>`).join('')}</dl><p class="note">Berechnet von Path of Building beim Export. Beim Wechseln der Sets ändern sich diese Werte nicht.</p>`
+    :'<p class="note">Dieser Code enthält keine berechneten Werte.</p>';
+  const ss=cur('skillSets'),gs=ss?.groups||[];
+  $('skills').innerHTML=gs.map((g,i)=>{
+    if(!g.gems.length)return '';
+    const act=g.gems.filter(x=>!x.sup),head=act[g.act-1]||act[0],rest=g.gems.filter(x=>x!==head);
+    const inf=x=>`<span>${[x.lv&&!x.sup?'Level '+esc(x.lv):'',x.q?nf(x.q)+' % Qualität':'',x.on?'':'aus'].filter(Boolean).join(', ')}</span>`;
+    const isMain=i+1===B.main&&ss.id===(B.act.skillSets||ss.id);
+    return `<div class="card ${isMain?'main':''} ${g.on?'':'off'}"><h3>${esc(head?head.n:g.label||'Unterstützung')}</h3><p>${head?inf(head):''}${g.src?`<span>${head?', ':''}durch ${esc(g.src)}</span>`:''}${g.on?'':'<span> Deaktiviert</span>'}</p>${rest.length?`<ul>${rest.map(x=>`<li>${esc(x.n)} ${inf(x)}</li>`).join('')}</ul>`:''}</div>`}).join('')||'<p>In diesem Set sind keine Skills.</p>';
+  treeShow(sp);
+  $('notes').textContent=B.notes;$('notesBox').hidden=!B.notes;
+}
+function show(xml,isSample){
+  const p=parse(xml);B=p;XML=xml;sample=!!isSample;sel={...p.act};draw();
+}
+function msg(t){$('msg').textContent=t;$('msg').hidden=!t}
+
+/* ---------- Passivbaum ---------- */
+const cv=$('cv'),cx=cv.getContext('2d'),V={x:0,y:0,z:.02};
+let TN=null,spec=null,on=new Set,vis=[],pick=null,raf=0;
+const RAD=[30,30,52,80,58,90,46,46];
+const info=n=>{
+  let name=n[4],st=n[5];
+  if(n[3]===1&&spec.attr[n[0]]){const a={str:'Stärke',dex:'Geschick',int:'Intelligenz'}[spec.attr[n[0]]];return{name:a,st:['+5 '+a]}}
+  const o=n[8].find(o=>n[3]===7?o[0]===spec.vars[n[0]]:o[0]===B.cls||o[0]===B.asc);
+  if(o)[,name,st]=o;
+  const j=spec.sock[n[0]];if(n[3]===4&&j){name='Juwel: '+j.name;st=j.mods.map(m=>m.t)}
+  return{name,st};
+};
+function fit(ids){
+  const p=ids.map(i=>TN.get(i)).filter(Boolean);if(!p.length)return;
+  const X=p.map(n=>n[1]),Y=p.map(n=>n[2]),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y);
+  V.x=(a+b)/2;V.y=(c+d)/2;V.z=Math.min(cv.clientWidth/(b-a+900),cv.clientHeight/(d-c+900),.4);paint();
+}
+function paint(){cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
+function render(){
+  if(!TN||!spec)return;
+  const r=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+  cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);
+  cx.setTransform(V.z*r,0,0,V.z*r,(w/2-V.x*V.z)*r,(h/2-V.y*V.z)*r);
+  const px=1/V.z;
+  for(const act of [false,true]){
+    cx.beginPath();
+    for(const n of vis)for(const e of n[7]){
+      const m=TN.get(e[0]);if(!m||(on.has(n[0])&&on.has(m[0]))!==act)continue;
+      cx.moveTo(n[1],n[2]);
+      if(e.length>1){const a=Math.atan2(n[2]-e[2],n[1]-e[1]),b=Math.atan2(m[2]-e[2],m[1]-e[1]);let d=b-a;d-=Math.round(d/(2*Math.PI))*2*Math.PI;cx.arc(e[1],e[2],Math.hypot(n[1]-e[1],n[2]-e[2]),a,a+d,d<0)}
+      else cx.lineTo(m[1],m[2]);
+    }
+    cx.strokeStyle=act?'#50e5b3':'#2b3238';cx.lineWidth=Math.max(act?18:10,px*(act?2:.6));cx.stroke();
+  }
+  for(const act of [false,true])for(const big of [false,true]){
+    cx.beginPath();
+    for(const n of vis){
+      if(on.has(n[0])!==act||(n[3]>1)!==big)continue;
+      const R=Math.max(RAD[n[3]],px*(act?(big?3.4:2):(big?1.500:.7)));
+      if(n[3]===3||n[3]===4){cx.moveTo(n[1],n[2]-R*1.250);cx.lineTo(n[1]+R*1.250,n[2]);cx.lineTo(n[1],n[2]+R*1.250);cx.lineTo(n[1]-R*1.250,n[2]);cx.closePath()}
+      else{cx.moveTo(n[1]+R,n[2]);cx.arc(n[1],n[2],R,0,7)}
+    }
+    cx.fillStyle=act?(big?'#eafff7':'#50e5b3'):(big?'#59636b':'#3b444b');cx.fill();
+    if(act&&big){cx.strokeStyle='#50e5b3';cx.lineWidth=Math.max(16,px*1.500);cx.stroke()}
+  }
+  if(pick){cx.beginPath();cx.arc(pick[1],pick[2],Math.max(RAD[pick[3]]*1.700,px*9),0,7);cx.strokeStyle='#e9b35e';cx.lineWidth=px*2.500;cx.stroke()}
+  if(V.z>.085){cx.fillStyle='#eceff1';cx.font=`600 ${12*px}px "DM Sans",sans-serif`;cx.textAlign='center';for(const n of vis)if(on.has(n[0])&&(n[3]===2||n[3]===3)){cx.lineWidth=px*4;cx.strokeStyle='#080a0d';const y=n[2]+RAD[n[3]]+px*16,t=info(n).name;cx.strokeText(t,n[1],y);cx.fillText(t,n[1],y)}}
+}
+function sayNode(n){
+  pick=n;const b=$('nInfo');
+  if(!n){b.textContent='Tippe auf einen Knoten, um zu sehen, was er gibt.';return paint()}
+  const i=info(n);b.innerHTML=`<b>${esc(i.name)}</b>${esc(i.st.join('\n')||'Keine eigenen Werte')}\n<span>${on.has(n[0])?'Gewählt':'Nicht gewählt'}</span>`;paint();
+}
+function treeShow(sp){
+  const old=spec;spec=sp||null;if(!TN||!sp)return;
+  on=new Set(sp.ids);vis=[...TN.values()].filter(n=>!n[6]||n[6]===B.asc);
+  const al=sp.ids.map(i=>TN.get(i)).filter(Boolean),miss=sp.ids.length-al.length;
+  const asc=al.filter(n=>n[6]&&n[3]!==6);
+  $('za').hidden=!asc.length;
+  $('tMsg').textContent=sample?'Der Beispiel-Build hat keinen Passivbaum.':`${al.filter(n=>!n[6]&&n[3]<5).length} Passivpunkte, ${asc.length} in der Aszendenz`+(sp.ver&&sp.ver!=='1_0'?`. Der Build nutzt den älteren Baum ${sp.ver.replace('_','.')}, einzelne Knoten können abweichen.`:miss?`. ${miss} Knoten sind unbekannt.`:'');
+  const grp=[['Aszendenz',asc.filter(n=>n[3]===2)],['Schlüsselknoten',al.filter(n=>n[3]===3)],['Große Knoten',al.filter(n=>n[3]===2&&!n[6])],['Belohnungen aus Quests',al.filter(n=>n[3]===7)]];
+  $('nList').innerHTML=sample?'':grp.filter(g=>g[1].length).map(([t,a])=>`<h3>${t}</h3>`+a.map(n=>{const i=info(n);return `<button data-n="${n[0]}"><b>${esc(i.name)}</b>${esc(i.st.join('\n'))}</button>`}).join('')).join('');
+  if(old!==sp){pick=null;$('nInfo').textContent='Tippe auf einen Knoten, um zu sehen, was er gibt.';fit(sample?vis.map(n=>n[0]):sp.ids)}else paint();
+}
+const zoom=(f,x=cv.clientWidth/2,y=cv.clientHeight/2)=>{const z=Math.max(.008,Math.min(.6,V.z*f)),dx=x-cv.clientWidth/2,dy=y-cv.clientHeight/2;V.x+=dx/V.z-dx/z;V.y+=dy/V.z-dy/z;V.z=z;paint()};
+$('zi').addEventListener('click',()=>zoom(1.6));$('zo').addEventListener('click',()=>zoom(1/1.6));
+$('zf').addEventListener('click',()=>TN&&fit(sample?vis.map(n=>n[0]):spec.ids));
+$('za').addEventListener('click',()=>TN&&fit(vis.filter(n=>n[6]).map(n=>n[0])));
+$('nList').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=TN.get(+b.dataset.n);V.x=n[1];V.y=n[2];V.z=Math.max(V.z,.12);sayNode(n);cv.scrollIntoView({block:'center'})});
+const pt=new Map;let moved=0;
+const loc=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);if(!pt.size)moved=0;pt.set(e.pointerId,loc(e))});
+cv.addEventListener('pointermove',e=>{
+  const a=pt.get(e.pointerId);if(!a)return;const b=loc(e),o=[...pt].find(([i])=>i!==e.pointerId)?.[1];
+  moved+=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  if(o){const d0=Math.hypot(a[0]-o[0],a[1]-o[1]),d1=Math.hypot(b[0]-o[0],b[1]-o[1]);V.x-=(b[0]-a[0])/2/V.z;V.y-=(b[1]-a[1])/2/V.z;if(d0>5)zoom(d1/d0,(b[0]+o[0])/2,(b[1]+o[1])/2);moved+=20}
+  else{V.x-=(b[0]-a[0])/V.z;V.y-=(b[1]-a[1])/V.z}
+  pt.set(e.pointerId,b);paint();
+});
+cv.addEventListener('pointerup',e=>{
+  const b=loc(e);pt.delete(e.pointerId);if(moved>8||!TN||!spec)return;
+  const x=V.x+(b[0]-cv.clientWidth/2)/V.z,y=V.y+(b[1]-cv.clientHeight/2)/V.z;let best=null,bd=Math.max(60,22/V.z);
+  for(const n of vis){const d=Math.hypot(n[1]-x,n[2]-y)-(on.has(n[0])?8/V.z:0);if(d<bd){bd=d;best=n}}
+  sayNode(best);
+});
+cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
+const ro=new ResizeObserver(paint);ro.observe(cv);
+const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+getJ('tree.json').then(a=>{TN=new Map(a.map(n=>[n[0],n]));const s=spec;spec=null;treeShow(s)}).catch(()=>{$('tMsg').textContent='Der Baum konnte nicht geladen werden. Lade die Seite neu.'});
+getJ('bases.json').then(a=>{UA=new Map(a.find(x=>x[0]==='@unique')[1]);a=a.filter(x=>x[0]!=='@unique');BASE=new Map(a.flatMap(([t,b])=>b.map(n=>[n[0],t])));AR=new Map(a.flatMap(x=>x[1]).map(x=>[x[0],x[1]]));SI=new Map(a.flatMap(x=>x[1]).filter(x=>x[2]).map(x=>[x[0],x[2]]));BL=[...BASE.keys()].sort((x,y)=>y.length-x.length);if(B)draw()}).catch(()=>{});
+getJ('prices.json').then(p=>{PR=p;if(B)draw()}).catch(()=>{});
+
+/* ---------- Speichern ---------- */
+const getSaved=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?a:[]}catch{return[]}};
+const setSaved=a=>{try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch{return false}};
+function drawSaved(){
+  const a=getSaved();
+  $('savedList').innerHTML=a.map((x,i)=>`<li><button data-open="${i}">${esc(x.name)}</button><button data-del="${i}" aria-label="${esc(x.name)} löschen">Löschen</button></li>`).join('')||'<li>Noch keine Builds gespeichert. Sie bleiben nur in diesem Browser.</li>';
+}
+const flash=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=o,1800)};
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();msg('');
+  try{const x=await decode($('codeIn').value);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build. Füge einen Code aus Path of Building 2 oder von poe.ninja ein.');show(x);$('codeIn').value='';$('cls').scrollIntoView({block:'center'})}catch(err){msg(err.message)}
+});
+$('savedBtn').addEventListener('click',()=>{const s=$('saved');s.hidden=!s.hidden;if(!s.hidden)scrollTo(0,0);$('savedBtn').setAttribute('aria-expanded',!s.hidden);drawSaved()});
+$('savedList').addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;const a=getSaved();
+  if(t.dataset.open){try{show(await decode(a[t.dataset.open].code));msg('');$('saved').hidden=true;$('savedBtn').setAttribute('aria-expanded',false)}catch(err){msg(err.message)}}
+  else{a.splice(+t.dataset.del,1);setSaved(a);drawSaved()}
+});
+$('save').addEventListener('click',async()=>{
+  const a=getSaved(),code=await encode(XML);
+  if(a.some(x=>x.code===code))return flash($('save'),'Schon gespeichert');
+  const g=cur('skillSets')?.groups[B.main-1],m=g?.gems.find(x=>!x.sup)?.n;
+  a.unshift({name:[m,$('cls').textContent,'Level '+B.level].filter(Boolean).join(', '),code});
+  flash($('save'),setSaved(a)?'Gespeichert':'Speichern nicht möglich');drawSaved();
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(await encode(XML));flash($('copy'),'Kopiert')}catch{flash($('copy'),'Kopieren nicht möglich')}});
+$('sets').addEventListener('change',e=>{sel[e.target.dataset.k]=e.target.value;const id=e.target.id;draw();$(id)?.focus()});
+$('view').addEventListener('click',e=>{
+  const b=e.target.closest('[data-i]');if(!b)return;const {it,pic:px}=shown[b.dataset.i],ty=typeOf(it);$('dSim').hidden=!similar(it)||!px.includes('<img');$('dPic').innerHTML=px.replace(/<small.*/,'');
+  $('dlg').className=it.rarity;$('dName').textContent=it.name;$('dBase').textContent=it.base;$('dInfo').textContent=[DE[ty]||ty,...it.info].filter(Boolean).join(', ');
+  const pr=price(it);$('dPrice').textContent=pr?'Ab etwa '+pr:'';$('dPrice').title=PR.league||'';$('dMods').innerHTML=it.mods.map(m=>`<li class="${m.k}">${esc(m.t)}</li>`).join('')||'<li class="imp">Keine Eigenschaften</li>';
+  $('dlg').showModal();
+});
+$('dClose').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+/* ---------- Beispiel ---------- */
+const I=[['Weapon 1','RARE','Sturmkralle','Dualstring Bow',['Adds 41 to 78 Lightning Damage','18% increased Attack Speed','+5 to Level of all Projectile Skills']],['Weapon 2','RARE','Dornenköcher','Broadhead Quiver',['Adds 9 to 15 Physical Damage to Attacks','31% increased Damage with Bow Skills']],['Helmet','RARE','Nebelblick','Hooded Mask',['+92 to maximum Life','+38% to Cold Resistance']],['Body Armour','RARE','Aschenmantel','Rhoahide Coat',['+110 to maximum Life','+41% to Fire Resistance']],['Gloves','RARE','Funkengriff','Suede Bracers',['12% increased Attack Speed','+34% to Lightning Resistance']],['Boots','RARE','Windspur','Rawhide Boots',['30% increased Movement Speed','+36% to Fire Resistance']],['Amulet','RARE','Tiefenauge','Solar Amulet',['+3 to Level of all Projectile Skills','+44 to Dexterity']],['Ring 1','MAGIC','Lebendiger Saphirring','',['+29% to Cold Resistance']],['Ring 2','RARE','Seelenschleife','Topaz Ring',['+33% to Lightning Resistance','+25% to Chaos Resistance']],['Belt','UNIQUE','Headhunter','Heavy Belt',['+52 to maximum Life','+31 to Strength']],['Flask 1','MAGIC','Ultimate Life Flask','',['Instant Recovery when on Low Life']],['Charm 1','MAGIC','Thawing Charm','',['Used when you become Frozen']]];
+const G=[['Lightning Arrow',['Scattershot','Martial Tempo','Lightning Infusion']],['Lightning Rod',['Neural Overload','Inspiration']],['Herald of Thunder',['Magnified Effect']],["Sniper's Mark",[]]];
+const T={Life:1980,EnergyShield:410,Mana:640,Spirit:130,Evasion:9850,Str:74,Dex:268,Int:91,FireResist:75,ColdResist:75,LightningResist:76,ChaosResist:25,TotalEHP:14300,FullDPS:186000};
+const DEMO=`<PathOfBuilding2><Build level="88" className="Ranger" ascendClassName="Deadeye" mainSocketGroup="1">${Object.entries(T).map(([k,v])=>`<PlayerStat stat="${k}" value="${v}"/>`).join('')}</Build><Tree activeSpec="1"><Spec nodes="${Array.from({length:111},(_,i)=>i+1)}"/></Tree><Skills activeSkillSet="1"><SkillSet id="1">${G.map(([n,s])=>`<Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="${esc(n)}" level="19" quality="20" enabled="true"/>${s.map(x=>`<Gem nameSpec="${x}" skillId="Support" level="1" enabled="true"/>`).join('')}</Skill>`).join('')}</SkillSet></Skills><Items activeItemSet="1">${I.map(([,r,n,b,m],i)=>`<Item id="${i+1}">Rarity: ${r}\n${n}\n${b}\nItem Level: 80\nImplicits: 0\n${m.join('\n')}</Item>`).join('')}<ItemSet id="1">${I.map(([s],i)=>`<Slot name="${s}" itemId="${i+1}"/>`).join('')}</ItemSet></Items></PathOfBuilding2>`;
+
+function start(d){
+  try{d?.xml?show(d.xml,d.sample):show(DEMO,true)}catch{show(DEMO,true)}
+  if(d?.draft)$('codeIn').value=d.draft;
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({xml:XML,sample,draft:$('codeIn').value}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
