@@ -33,8 +33,11 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 <style>
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .bar .w{display:flex;align-items:center;justify-content:space-between;padding-block:10px}
+.bar .w{gap:8px}.bar .brand{margin-right:auto;white-space:nowrap}#gearBtn{width:44px;padding:0;display:grid;place-items:center}#gearBtn svg{width:24px;height:24px}#gearBtn[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}
+.top{border-top:1px solid var(--line);max-height:calc(100dvh - 90px);overflow-y:auto}.bar .top .w{display:block}
+#start{margin-top:4px}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px}.brand svg{width:28px;height:28px;color:var(--acc)}
-.top{padding-block:16px 4px}
+.top{padding-block:14px 18px}
 .top form,.wish{display:grid;gap:8px;align-content:start}.two{display:grid;gap:16px}.top label{font-weight:600}.wish label{color:#ffcf8a}#goalNow{color:var(--mute);font-size:15px}#msg{margin-top:12px}
 .top textarea{width:100%;height:50px;resize:vertical;background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:12px}
 .top textarea::placeholder{color:var(--mute)}
@@ -43,18 +46,18 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 #goalIn{border-color:#8a6a3a}
 @media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
 </style>
-<header class="bar"><div class="w"><span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.500l7.500 2.800v6.200c0 4.800-3.200 8-7.500 10-4.300-2-7.500-5.200-7.500-10V5.300z"/><path d="M12 7l3.500 4-3.500 5.500L8.500 11z"/></svg>PoE2 Builds</span><button type="button" id="savedBtn" aria-expanded="false" aria-controls="over">Übersicht</button></div></header>
-<div class="top"><div class="w">
+<header class="bar"><div class="w"><span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.500l7.500 2.800v6.200c0 4.800-3.200 8-7.500 10-4.300-2-7.500-5.200-7.500-10V5.300z"/><path d="M12 7l3.500 4-3.500 5.500L8.500 11z"/></svg>PoE2 Builds</span><button type="button" id="savedBtn" aria-expanded="false" aria-controls="over">Übersicht</button><button type="button" id="gearBtn" aria-label="Codes einsetzen" aria-expanded="false" aria-controls="gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10.300 2.800h3.400l.5 2.600 1.900.8 2.200-1.500 2.400 2.400-1.500 2.200.8 1.900 2.600.5v3.400l-2.600.5-.8 1.900 1.500 2.200-2.400 2.400-2.200-1.500-1.900.8-.5 2.600h-3.400l-.5-2.600-1.900-.8-2.200 1.500-2.400-2.400 1.500-2.200-.8-1.900-2.600-.5v-3.400l2.600-.5.8-1.900-1.500-2.200 2.400-2.400 2.200 1.500 1.900-.8z" transform="translate(0 -.8)"/><circle cx="12" cy="12" r="3.200"/></svg></button></div>
+<div class="top" id="gear" hidden><div class="w">
 <div class="two"><form id="form">
 <label for="codeIn">Mein Charakter</label>
-<textarea id="codeIn" placeholder="Code hier einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
-<button class="go" id="load">Build anzeigen</button>
+<textarea id="codeIn" placeholder="Code von deinem Charakter einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
 </form>
 <div class="wish"><label for="goalIn">Wunsch-Build</label>
 <textarea id="goalIn" placeholder="Code vom Wunsch-Build einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="goalNow"></textarea>
 <p id="goalNow"></p></div></div>
-<p id="msg" role="alert" hidden></p>
 </div></div>
+</header>
+<div class="w"><p id="msg" role="alert" hidden></p></div>
 
 <style>
 #shade{position:fixed;inset:0;z-index:20;background:#000a;opacity:0;pointer-events:none;transition:opacity .22s}
@@ -100,7 +103,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 <main id="view">
 <div class="w head">
 <h1 id="cls"></h1><p class="sub" id="sub"></p>
-<div class="row"><button class="go" id="upd" aria-expanded="false" aria-controls="upBox">Aktualisieren</button><button class="go" id="merge"></button><button class="go" id="asGoal"></button><button id="fresh">Von Level 1 nachbauen</button><button id="save">Speichern</button><button id="copy">Code kopieren</button></div>
+<div class="row"><button class="go" id="start">Code einsetzen</button><button class="go" id="upd" aria-expanded="false" aria-controls="upBox">Aktualisieren</button><button class="go" id="merge"></button><button class="go" id="asGoal"></button><button id="fresh">Von Level 1 nachbauen</button><button id="save">Speichern</button><button id="copy">Code kopieren</button></div>
 <section class="card" id="upBox" hidden>
 <h2>Charakter aktualisieren</h2>
 <form id="linkForm"><label for="linkIn">Link zu deiner Charakterseite auf poe.ninja</label><input id="linkIn" type="url" inputmode="url" autocomplete="off" placeholder="https://poe.ninja/poe2/profile/…"><button class="go">Link speichern</button></form>
@@ -190,7 +193,7 @@ dialog ul{list-style:none;padding:12px 0;margin:0 0 14px;border-top:1px solid va
 dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 dialog button{width:100%}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311141</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311146</div></footer>
 <dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dClose">Schließen</button></dialog>
 
 <script>
@@ -369,7 +372,8 @@ function draw(){
 function show(xml,isSample){
   const p=parse(xml);B=p;XML=xml;sample=!!isSample;sel={...p.act};draw();
 }
-function msg(t){$('msg').textContent=t;$('msg').hidden=!t}
+function gear(f){$('gear').hidden=!f;$('gearBtn').setAttribute('aria-expanded',f)}
+function msg(t){if(t)scrollTo(0,0);$('msg').textContent=t;$('msg').hidden=!t}
 
 /* ---------- Passivbaum ---------- */
 const cv=$('cv'),cx=cv.getContext('2d'),V={x:0,y:0,z:.02};
@@ -468,7 +472,7 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(paint);ro.observe(cv);
-const VER='202612311141',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202612311146',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
@@ -505,7 +509,7 @@ const ascOf=b=>b.asc&&b.asc!=='None'?b.asc:b.cls;
 let match=null,own=null,VW='';
 const titleOf=x=>x.char||x.name;
 function headState(){
-  $('upd').hidden=!CUR;$('goalNow').textContent=CUR?.e.goal?'Ein neuer Code ersetzt den jetzigen Wunsch-Build von '+titleOf(CUR.e)+'.':CUR?'Wird mit '+titleOf(CUR.e)+' verglichen.':sample?'Ohne eigenen Charakter bekommst du einen Plan ab Level 1.':'';$('save').hidden=sample||!!CUR||!!VW;
+  $('upd').hidden=!CUR;$('start').hidden=!sample;$('goalNow').textContent=CUR?.e.goal?'Ein neuer Code ersetzt den jetzigen Wunsch-Build von '+titleOf(CUR.e)+'.':CUR?'Wird mit '+titleOf(CUR.e)+' verglichen.':sample?'Ohne eigenen Charakter bekommst du einen Plan ab Level 1.':'';$('save').hidden=sample||!!CUR||!!VW;
   $('fresh').hidden=sample||!!CUR;const o=!sample&&!CUR&&own;$('asGoal').hidden=!o;if(o)$('asGoal').textContent='Als Wunsch-Build für '+titleOf(o);
   const m=!sample&&!CUR&&match;$('merge').hidden=!m;if(m)$('merge').textContent='Neuer Stand von '+titleOf(m);
   if(!CUR){$('upBox').hidden=true;$('upd').setAttribute('aria-expanded',false)}
@@ -589,16 +593,16 @@ async function drawSaved(){
   if(run!==ovRun)return;
   const base=CUR?.e||a.find(x=>x.id===getLast())||own,del=(k,id,n)=>`<button data-${k}="${esc(id)}" aria-label="${esc(n)} löschen">Löschen</button>`;
   $('savedList').innerHTML=a.map(x=>{const p=P.get(x.hist.at(-1).code),g=x.goal&&P.get(x.goal.code);if(!p)return `<li class="pc"><div class="act"><span>${esc(titleOf(x))} ist beschädigt</span>${del('del',x.id,titleOf(x))}</div></li>`;
-    return `<li class="pc ${CUR?.e.id===x.id?'on':''}"><button class="open" data-open="${esc(x.id)}">${thumb(p)}<span><b>${esc(titleOf(x))}</b><small>${esc(ascOf(p))}, Level ${esc(p.level)}</small>${g?`<small class="goal">Ziel: ${esc(wishName(x.goal.code,g))}</small>`:''}</span></button><div class="act">${del('del',x.id,titleOf(x))}</div></li>`}).join('')||'<li class="none">Noch keiner gespeichert. Setz oben unter „Mein Charakter“ einen Code ein.</li>';
+    return `<li class="pc ${CUR?.e.id===x.id?'on':''}"><button class="open" data-open="${esc(x.id)}">${thumb(p)}<span><b>${esc(titleOf(x))}</b><small>${esc(ascOf(p))}, Level ${esc(p.level)}</small>${g?`<small class="goal">Ziel: ${esc(wishName(x.goal.code,g))}</small>`:''}</span></button><div class="act">${del('del',x.id,titleOf(x))}</div></li>`}).join('')||'<li class="none">Noch keiner gespeichert. Tippe auf das Zahnrad und setz unter „Mein Charakter“ einen Code ein.</li>';
   $('wishList').innerHTML=W.map(w=>{const p=P.get(w.code);if(!p)return `<li class="pc"><div class="act"><span>Wunsch-Build ist beschädigt</span>${del('wdel',w.id,'Wunsch-Build')}</div></li>`;
     const n=w.name||nameOf(p),by=a.filter(x=>x.goal?.code===w.code).map(titleOf);
     return `<li class="pc wish ${VW===w.id?'on':''}"><button class="open" data-view="${esc(w.id)}">${thumb(p)}<span><b>${esc(n)}</b><small>${w.name?esc(nameOf(p)):esc(p.cls)}</small>${by.length?`<small class="goal">Ziel von ${esc(by.join(', '))}</small>`:''}</span></button>`+
-      (edit===w.id?`<form data-ren="${esc(w.id)}"><input id="renIn" aria-label="Name" maxlength="60" value="${esc(w.name)}" placeholder="Eigener Name"><button class="go">OK</button></form>`:`<div class="act">${base&&base.goal?.code!==w.code?`<button class="cmp" data-cmp="${esc(w.id)}">Ziel für ${esc(titleOf(base))}</button>`:''}<button data-edit="${esc(w.id)}">Umbenennen</button>${del('wdel',w.id,n)}</div>`)+'</li>'}).join('')||'<li class="none">Noch keine. Setz oben unter „Wunsch-Build“ einen Code ein.</li>';
+      (edit===w.id?`<form data-ren="${esc(w.id)}"><input id="renIn" aria-label="Name" maxlength="60" value="${esc(w.name)}" placeholder="Eigener Name"><button class="go">OK</button></form>`:`<div class="act">${base&&base.goal?.code!==w.code?`<button class="cmp" data-cmp="${esc(w.id)}">Ziel für ${esc(titleOf(base))}</button>`:''}<button data-edit="${esc(w.id)}">Umbenennen</button>${del('wdel',w.id,n)}</div>`)+'</li>'}).join('')||'<li class="none">Noch keine. Tippe auf das Zahnrad und setz unter „Wunsch-Build“ einen Code ein.</li>';
 }
 const root=document.documentElement,ov=$('over'),shade=$('shade');
 function overview(f){
   root.classList.remove('drag');ov.style.transform=shade.style.opacity='';
-  root.classList.toggle('ov',f);ov.inert=!f;$('savedBtn').setAttribute('aria-expanded',f);
+  root.classList.toggle('ov',f);if(f)gear(false);ov.inert=!f;$('savedBtn').setAttribute('aria-expanded',f);
   if(f){drawSaved();$('ovX').focus({preventScroll:true})}else{edit='';if(ov.contains(document.activeElement))document.activeElement.blur()}
 }
 const closeSaved=()=>overview(false);
@@ -607,7 +611,7 @@ const closeSaved=()=>overview(false);
   let x0=0,y0=0,dir=0,on2=false,t0=0,dx=0;
   const end=ok=>{if(dir!==1){dir=0;return}dir=0;const v=dx/(Date.now()-t0+1),go=ok&&(on2?!(dx<-60||v<-.4):dx>70||v>.4);overview(go)};
   document.addEventListener('touchstart',e=>{
-    on2=root.classList.contains('ov');dir=e.touches.length>1||$('dlg').open||e.target.closest?.('canvas,input,textarea,select')?2:0;
+    on2=root.classList.contains('ov');dir=e.touches.length>1||$('dlg').open||e.target.closest?.('canvas')||e.target.matches?.('input,textarea,select')&&e.target===document.activeElement?2:0;
     x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();dx=0},{passive:true});
   document.addEventListener('touchmove',e=>{
     if(dir===2)return;dx=e.touches[0].clientX-x0;const dy=e.touches[0].clientY-y0;
@@ -617,13 +621,18 @@ const closeSaved=()=>overview(false);
   document.addEventListener('touchend',()=>end(true));document.addEventListener('touchcancel',()=>{if(dir===1){dir=0;overview(on2)}});
 }
 shade.addEventListener('click',closeSaved);$('ovX').addEventListener('click',()=>{closeSaved();$('savedBtn').focus({preventScroll:true})});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('ov'))closeSaved()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')gear(false);if(e.key==='Escape'&&root.classList.contains('ov'))closeSaved()});
 const flash=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=o,1800)};
 
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();msg('');
-  try{const x=await decode($('codeIn').value);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build. Füge einen Code aus Path of Building 2 oder von poe.ninja ein.');showNew(x);$('codeIn').value='';$('cls').scrollIntoView({block:'center'});if(!own)msg('Willst du diesen Build mit einem neuen Charakter spielen? Dann tippe auf „Von Level 1 nachbauen“.');else msg(match?'Ist das dein eigener Charakter? Dann tippe auf „Neuer Stand von '+titleOf(match)+'“. Willst du diesen Build nachbauen, tippe auf „Als Wunsch-Build für '+titleOf(own)+'“.':'Willst du diesen Build nachbauen? Dann tippe auf „Als Wunsch-Build für '+titleOf(own)+'“.')}catch(err){msg(err.message)}
+  try{const x=await decode($('codeIn').value);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build. Füge einen Code aus Path of Building 2 oder von poe.ninja ein.');showNew(x);$('codeIn').value='';$('codeIn').blur();gear(false);$('cls').scrollIntoView({block:'center'});if(!own)msg('Willst du diesen Build mit einem neuen Charakter spielen? Dann tippe auf „Von Level 1 nachbauen“.');else msg(match?'Ist das dein eigener Charakter? Dann tippe auf „Neuer Stand von '+titleOf(match)+'“. Willst du diesen Build nachbauen, tippe auf „Als Wunsch-Build für '+titleOf(own)+'“.':'Willst du diesen Build nachbauen? Dann tippe auf „Als Wunsch-Build für '+titleOf(own)+'“.')}catch(err){msg(err.message);$('codeIn').value=''}
 });
+$('gearBtn').addEventListener('click',()=>{const f=$('gear').hidden;gear(f);if(!f)msg('')});$('start').addEventListener('click',()=>gear(true));
+document.addEventListener('pointerdown',e=>{if($('gear').hidden||e.target.closest('.bar,#start,#wayNew'))return;gear(false);msg('');
+  /* Dieser Tipp schließt nur das Menü */
+  const eat=c=>{c.stopPropagation();c.preventDefault()};document.addEventListener('click',eat,{capture:true,once:true});setTimeout(()=>document.removeEventListener('click',eat,true),500)});
+let cm=0;$('codeIn').addEventListener('input',()=>{clearTimeout(cm);cm=setTimeout(()=>{if($('codeIn').value.trim())$('form').requestSubmit()},250)});
 $('savedBtn').addEventListener('click',()=>overview(!root.classList.contains('ov')));
 /* Zweimal tippen zum Löschen */
 const sure=t=>{if(t.dataset.sure)return true;t.dataset.sure=1;t.textContent='Wirklich löschen?';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='Löschen'}},4000);return false};
@@ -820,12 +829,12 @@ async function takeGoal(){
     const x=await decode(t);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build.');const G=parse(x);
     if(!CUR&&VW){const c=getSaved().find(x=>x.id===getLast());c?await openEntry(c):show(DEMO,true)}
     if(!CUR&&!sample)await saveNew();
-    msg('');CUR?await setGoal(CUR.e,x):await freshFrom(G,x);
+    msg('');CUR?await setGoal(CUR.e,x):await freshFrom(G,x);gear(false);
   }catch(err){msg(err.message)}
   $('goalIn').value='';$('goalIn').blur();gb=false;
 }
 $('goalIn').addEventListener('input',()=>{clearTimeout(gm);gm=setTimeout(takeGoal,250)});
-$('wayNew').addEventListener('click',()=>{scrollTo(0,0);$('goalIn').focus({preventScroll:true})});
+$('wayNew').addEventListener('click',()=>{gear(true);$('goalIn').focus({preventScroll:true})});
 $('wayDel').addEventListener('click',()=>{if(!CUR)return;delete CUR.e.goal;store(CUR.e);draw()});
 $('wayTree').addEventListener('click',()=>{const a=[...need,...drop].filter(i=>!TN.get(i)?.[6]);fit(a.length?a:[...need,...drop]);cv.scrollIntoView({block:'center'})});
 $('asGoal').addEventListener('click',async()=>{const e=own;if(!e)return;msg('');try{await setGoal(e,XML)}catch(err){msg(err.message)}});
