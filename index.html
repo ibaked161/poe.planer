@@ -33,7 +33,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .UNIQUE,.RELIC{--r:var(--unique)}.RARE{--r:var(--rare)}.MAGIC{--r:var(--magic)}.NORMAL{--r:var(--normal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="lang.js?v=202612311559"></script>
+<script src="lang.js?v=202612311648"></script>
 </head>
 <body>
 <style>
@@ -54,15 +54,23 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 </style>
 <header class="bar"><div class="w"><span class="brand"><img src="icon-192.png" alt="" width="30" height="30">PoE2 Builds</span><button type="button" id="savedBtn" aria-expanded="false" aria-controls="over">Übersicht</button><button type="button" id="gearBtn" aria-label="Codes einsetzen" aria-expanded="false" aria-controls="gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10.300 2.800h3.400l.5 2.600 1.900.8 2.200-1.500 2.400 2.400-1.500 2.200.8 1.900 2.600.5v3.400l-2.600.5-.8 1.900 1.500 2.200-2.400 2.400-2.200-1.500-1.900.8-.5 2.600h-3.400l-.5-2.600-1.900-.8-2.200 1.500-2.400-2.400 1.500-2.200-.8-1.900-2.600-.5v-3.400l2.600-.5.8-1.900-1.500-2.200 2.400-2.400 2.200 1.500 1.900-.8z" transform="translate(0 -.8)"/><circle cx="12" cy="12" r="3.200"/></svg></button></div>
 <div class="top" id="gear" hidden><div class="w">
-<div class="two"><form id="form">
+<div class="two" id="gMain"><form id="form">
 <label for="codeIn">Mein Charakter</label>
 <textarea id="codeIn" placeholder="Code von deinem Charakter einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
 </form>
 <div class="wish"><label for="goalIn">Wunsch-Build</label>
 <textarea id="goalIn" placeholder="Code vom Wunsch-Build einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="goalNow"></textarea>
 <p id="goalNow"></p></div>
+<button type="button" id="findOpen"><span><b>Besseren Build finden</b><small id="findWhy"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button>
 <div class="opt"><span id="lgL">Sprache</span><div class="seg" role="group" aria-labelledby="lgL"><button type="button" data-lang="de" data-raw>Deutsch</button><button type="button" data-lang="en" data-raw>English</button></div></div>
 <div class="opt"><span>Datensicherung</span><button type="button" id="bak">Daten sichern</button><p>Kopiert alle Charaktere und Wunsch-Builds als Text. Zum Wiederherstellen setzt du ihn oben unter „Mein Charakter“ ein.</p></div></div>
+<div id="findBox" hidden><div class="gb"><button type="button" id="findBack" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button><h2>Besseren Build finden</h2></div><p class="sub">Sucht auf poe.ninja Spieler mit deiner Klasse, die bessere Werte haben als du.</p>
+<div class="fg"><label>Skill<select id="fSkill"></select></label><label>Wichtig ist mir<select id="fSort"><option value="dps">Schaden</option><option value="ehp">Überleben</option></select></label>
+<label>Höchstens Level<input id="fMax" type="number" inputmode="numeric" min="86" max="100"></label>
+<fieldset><legend>Mindestens so viel wie ich</legend><div class="ck" id="fMin"></div></fieldset></div>
+<a class="btn go" id="fGo" target="_blank" rel="noopener noreferrer">Passende Builds zeigen</a>
+<ol><li>Einen Spieler aus der Liste antippen, die besten stehen oben.</li><li>Bei ihm auf „Copy PoB code“ tippen, bis „Copied“ erscheint.</li><li>Hierher zurückkommen und auf den Knopf tippen. Der Vergleich startet von selbst.</li></ol>
+<button type="button" id="findPaste">Kopierten Code einsetzen</button><textarea id="find2" hidden aria-label="Gefundenen Build hier einsetzen" placeholder="Gefundenen Build hier einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea><p id="findMsg" role="status"></p></div>
 </div></div>
 </header>
 <div class="w"><p id="msg" role="alert" hidden></p></div>
@@ -146,21 +154,17 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:8px}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
 </style>
 <style>
-#findBox{padding-bottom:12px}#findBox .sub{color:var(--mute);margin:-6px 0 14px}
+#gear{max-height:calc(100vh - 76px - env(safe-area-inset-top));max-height:calc(100dvh - 76px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain}#gMain[hidden],#findBox[hidden]{display:none}
+#findOpen{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;text-align:left;margin-top:14px}#findOpen span{flex:1;min-width:0}#findOpen b{display:block;font-weight:600}#findOpen small{color:var(--mute);font-size:14px;font-weight:400}#findOpen svg{width:22px;height:22px;flex:none;color:var(--mute)}#findOpen:disabled{opacity:.6}
+.gb{display:flex;align-items:center;gap:12px;margin-bottom:10px}.gb h2{font-size:20px;margin:0}.gb button{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}.gb svg{width:22px;height:22px}#findPaste{width:100%;min-height:48px;justify-content:center}#findMsg:not(:empty){margin-top:10px;padding:12px;background:var(--panel);border-radius:8px}
+#findBox{padding-bottom:6px}#findBox .sub{color:var(--mute);margin:0 0 14px}
 .fg{display:grid;gap:12px;margin-bottom:14px}.fg label,.fg fieldset{font-size:15px;color:var(--mute)}.fg select,.fg input[type=number]{width:100%;min-height:44px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:4px}
 .fg fieldset{border:0;margin:0;padding:0}.fg legend{padding:0;margin-bottom:4px}.ck{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:0 12px}.fg .ck label{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink)}.ck input{width:22px;height:22px;accent-color:var(--acc);flex:none;margin:0}.ck small{display:block;color:var(--mute);font-size:14px}
-#findBox .btn{width:100%;justify-content:center}#findBox ol{margin:14px 0 10px;padding-left:22px}#find2{width:100%;height:56px;resize:none;background:var(--bg);border:1px dashed #ffb44a;border-radius:8px;padding:12px}
+#findBox .btn{width:100%;justify-content:center}#findBox ol{margin:14px 0 10px;padding-left:22px}#find2{width:100%;height:56px;resize:none;background:var(--bg);border:1px dashed #ffb44a;border-radius:8px;padding:12px;margin-top:10px}#find2[hidden]{display:none}
 #fitLine{background:var(--panel);border-radius:8px;padding:12px 14px;margin-bottom:14px}#fitLine b{font-weight:600}#fitLine p+p{color:var(--mute);font-size:15px;margin-top:4px}
 @media(min-width:600px){.fg{grid-template-columns:1fr 1fr}.fg fieldset{grid-column:1/-1}}
 </style>
-<div class="w" id="findBox" hidden><section class="card"><h2 class="fh"><button data-f="such" aria-expanded="true">Besseren Build finden<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2>
-<p class="sub">Sucht auf poe.ninja Spieler mit deiner Klasse, die bessere Werte haben als du.</p>
-<div class="fg"><label>Skill<select id="fSkill"></select></label><label>Wichtig ist mir<select id="fSort"><option value="dps">Schaden</option><option value="ehp">Überleben</option></select></label>
-<label>Höchstens Level<input id="fMax" type="number" inputmode="numeric" min="86" max="100"></label>
-<fieldset><legend>Mindestens so viel wie ich</legend><div class="ck" id="fMin"></div></fieldset></div>
-<a class="btn go" id="fGo" target="_blank" rel="noopener noreferrer">Passende Builds zeigen</a>
-<ol><li>Einen Spieler aus der Liste antippen, die besten stehen oben.</li><li>Bei ihm auf „Copy PoB code“ tippen, bis „Copied“ erscheint.</li><li>Hierher zurückkommen und den Code einsetzen. Der Vergleich startet von selbst.</li></ol>
-<textarea id="find2" aria-label="Gefundenen Build hier einsetzen" placeholder="Gefundenen Build hier einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></section></div>
+
 <div class="w" id="wayBox" hidden><section class="card"><h2 class="fh"><button data-f="weg" aria-expanded="true">Dein Weg zum Wunsch-Build<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><p class="sub" id="wayName"></p><div id="waySets"></div><div id="fitLine"></div><div id="now"></div><div id="way"></div><div id="wayFoot"><button id="wayTree">Im Baum zeigen</button><button id="wayNew">Anderer Wunsch-Build</button><button id="waySeek">Besseren Build finden</button><button id="wayDel">Wunsch-Build entfernen</button></div></section></div>
 <style>
 #vsBox{padding-bottom:12px}
@@ -205,7 +209,7 @@ dl{margin:0}
 .cvw{position:relative}#nInfo:empty{display:none}#nInfo{position:absolute;left:8px;right:8px;bottom:8px;max-height:58%;overflow-y:auto;overscroll-behavior:contain;background:#12161bfa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;white-space:pre-line;display:flex;gap:12px;align-items:flex-start;line-height:1.400;font-size:15px}
 #nInfo>div{min-width:0;flex:1}#nInfo b{display:block;font-size:17px;padding-right:36px}#nInfo span{color:var(--mute)}#nInfo button{position:absolute;right:2px;top:2px;width:44px;height:44px;padding:0;background:none;border:0;color:var(--mute);display:grid;place-items:center}#nInfo button svg{width:20px;height:20px}
 #nHint{color:var(--mute);font-size:14px;margin:10px 0 12px}
-.ni{flex:none;width:44px;height:44px;border-radius:50%;background-image:url(icons.webp?v=202612311559);background-size:2600% auto;border:2px solid var(--line)}
+.ni{flex:none;width:44px;height:44px;border-radius:50%;background-image:url(icons.webp?v=202612311648);background-size:2600% auto;border:2px solid var(--line)}
 
 .grp{border-top:1px solid var(--line)}.grp summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-weight:600;list-style:none}.grp summary::-webkit-details-marker{display:none}.grp summary span{margin-left:auto;color:var(--mute);font-weight:500;font-size:14px}.grp>div{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));padding-bottom:14px}
 #nList button{text-align:left;background:var(--panel);white-space:pre-line;font-weight:400;font-size:14px;color:var(--mute);line-height:1.4}
@@ -255,7 +259,7 @@ dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 #todo b{display:block;color:var(--ink);font-weight:600;font-size:16px}#todo span{display:block}#todo summary span{display:inline}#todo em{font-style:normal;color:var(--acc)}#todo em.w{color:#ffcf8a}#todo i{font-style:normal;margin:0 6px}#todo small{display:block;color:#ffcf8a;font-size:14px}#todo button p{margin:4px 0 0}#todo h4{font-size:15px;font-weight:600;margin:6px 0 0;grid-column:1/-1}#todo .tn{color:var(--mute);font-size:14px;margin:0;grid-column:1/-1}#todo .far{opacity:.720}
 dialog button{width:100%}#dCmp{margin-bottom:10px}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}#dBasis:empty{display:none}#dBasis{margin:0 0 14px}#dBasis p{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}#dBasis span{color:var(--mute);text-align:left}#dBasis b{font-weight:600}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311559</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311648</div></footer>
 <dialog id="dlg" tabindex="-1" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><div id="dBasis"></div><ul id="dMods"></ul><button id="dCmp" hidden>Mit Wunsch-Build vergleichen</button><button id="dClose">Schließen</button></dialog>
 
 <dialog id="cmp" aria-labelledby="cSlot"><div class="cn"><button id="cPrev" aria-label="Voriges Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button><h2 id="cSlot"></h2><button id="cNext" aria-label="Nächstes Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></div><div id="cScroll"><div id="cHead"></div><div id="cBody"></div></div><button id="cClose">Schließen</button></dialog>
@@ -443,7 +447,8 @@ function draw(){
 function show(xml,isSample){
   const p=parse(xml);B=p;XML=xml;sample=!!isSample;sel={...p.act};draw();
 }
-function gear(f){$('gear').hidden=!f;$('gearBtn').setAttribute('aria-expanded',f)}
+/* sub: Untermenü „Besseren Build finden“ statt der Hauptseite zeigen */
+function gear(f,sub){$('gear').hidden=!f;$('gMain').hidden=!!sub;$('findBox').hidden=!sub;if(f)$('gear').scrollTop=0;if(!sub)try{localStorage.removeItem('poe2find')}catch{}$('gearBtn').setAttribute('aria-expanded',f)}
 function msg(t){if(t)scrollTo(0,0);$('msg').textContent=t;$('msg').hidden=!t}
 
 /* ---------- Auf- und Zuklappen ---------- */
@@ -462,7 +467,7 @@ const RAD=[30,30,52,80,58,90,46,46];
 /* Symbole aus dem Spiel: ein Sammelbild, einmal rund ausgeschnitten */
 const IC=56,ICN=26,ATT={str:585,dex:583,int:584};let sheet=null;
 const icOf=n=>n[3]===1&&spec?.attr[n[0]]&&on.has(n[0])?ATT[spec.attr[n[0]]]:n[9]??-1;
-{const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.beginPath();for(let i=0;i<im.width/IC*(im.height/IC);i++){const a=i%ICN*IC+IC/2,b=(i/ICN|0)*IC+IC/2;x.moveTo(a+IC/2,b);x.arc(a,b,IC/2,0,7)}x.clip();x.drawImage(im,0,0);sheet=c;paint()};im.src='icons.webp?v=202612311559'}
+{const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.beginPath();for(let i=0;i<im.width/IC*(im.height/IC);i++){const a=i%ICN*IC+IC/2,b=(i/ICN|0)*IC+IC/2;x.moveTo(a+IC/2,b);x.arc(a,b,IC/2,0,7)}x.clip();x.drawImage(im,0,0);sheet=c;paint()};im.src='icons.webp?v=202612311648'}
 const icon=n=>{const i=icOf(n);return i<0?'':`<i class="ni" style="background-position:${i%ICN/(ICN-1)*100}% ${(i/ICN|0)/(ICR-1)*100}%"></i>`},ICR=24;
 /* Werte kurz: „15% increased Damage“ wird „+15% Damage“ */
 const brev=t=>t.replace(/(\d[\d.]*)% increased /g,'+$1% ').replace(/(\d[\d.]*)% reduced /g,'−$1% ').replace(/^(\+\d[\d.]*%?) to /,'$1 ');
@@ -613,14 +618,14 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(()=>later2&&cv.clientWidth?fit(later2):paint());ro.observe(cv);
-const VER='202612311559',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202612311648',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
   if(document.hidden||Date.now()-seen<60000)return;seen=Date.now();
   try{
     const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
-    if(!/^\d{8,14}$/.test(v)||v===VER||document.activeElement?.matches('input,textarea')||$('codeIn').value||$('goalIn').value||$('find2').value||$('upIn').value||!$('upBox').hidden||(!CUR&&!sample))return;
+    if(!/^\d{8,14}$/.test(v)||v===VER||document.activeElement?.matches('input,textarea')||$('codeIn').value||$('goalIn').value||$('find2').value||$('upIn').value||!$('upBox').hidden||!$('gear').hidden||(!CUR&&!sample))return;
     const k='poe2upd',p=JSON.parse(sessionStorage.getItem(k)||'{}');if(p.v===v&&Date.now()-p.t<6e5)return;
     sessionStorage.setItem(k,JSON.stringify({v,t:Date.now()}));
     await fetch(location.pathname,{cache:'reload'});location.reload();
@@ -792,7 +797,7 @@ async function restore(t){
   gear(false);msg(`Wiederhergestellt: ${c.length} Charaktere und ${w.length} Wunsch-Builds.`);
 }
 $('gearBtn').addEventListener('click',()=>{const f=$('gear').hidden;gear(f);if(!f)msg('')});$('start').addEventListener('click',()=>gear(true));
-document.addEventListener('pointerdown',e=>{if($('gear').hidden||e.target.closest('.bar,#start,#wayNew'))return;gear(false);msg('');
+document.addEventListener('pointerdown',e=>{if($('gear').hidden||e.target.closest('.bar,#start,#wayNew,#waySeek'))return;gear(false);msg('');
   /* Dieser Tipp schließt nur das Menü */
   const eat=c=>{c.stopPropagation();c.preventDefault()};document.addEventListener('click',eat,{capture:true,once:true});setTimeout(()=>document.removeEventListener('click',eat,true),500)});
 let cm=0;$('codeIn').addEventListener('input',()=>{clearTimeout(cm);cm=setTimeout(()=>{if($('codeIn').value.trim())$('form').requestSubmit()},250)});
@@ -997,8 +1002,7 @@ const dpsOf=p=>p.stats[['FullDPS','CombinedDPS','TotalDPS'].find(k=>p.stats[k]>0
 const FMIN=[['dps','Schaden',dpsOf],['life','Leben',p=>p.stats.Life||0],['ehp','Effektives Leben',p=>p.stats.TotalEHP||0],['energyshield','Energieschild',p=>p.stats.EnergyShield||0]];
 let fFor=null;
 function drawFind(){
-  const show=!sample&&!VW&&+B.level>1&&ascOf(B)!==B.cls;$('findBox').hidden=!show;$('waySeek').hidden=!show;if(!show)return;
-  if(FOLD.such===undefined)fold('such',!!CUR?.e.goal);
+  const show=!sample&&!VW&&+B.level>1&&ascOf(B)!==B.cls;$('findOpen').disabled=!show;$('waySeek').hidden=!show;$('findWhy').textContent=show?'Spieler mit deiner Klasse und besseren Werten':'Öffne zuerst einen eigenen Charakter mit Aszendenz';if(!show)return;
   if(fFor!==B){
     fFor=B;const g=cur('skillSets')?.groups||[],m=mainOf(B),a=[...new Set(g.filter(x=>x.on).flatMap(x=>x.gems.filter(y=>!y.sup).map(y=>y.n)))].filter(n=>n!==m);
     $('fSkill').innerHTML=(m?`<option value="${esc(m)}">${esc(m)}</option>`:'')+a.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'<option value="">Egal</option>';
@@ -1015,8 +1019,21 @@ function findLink(){
   $('fGo').href='https://poe.ninja/poe2/builds'+(lg?'/'+lg:'')+'?'+q;
 }
 $('findBox').addEventListener('input',e=>{if(e.target.id!=='find2')findLink()});
-$('find2').addEventListener('input',()=>{clearTimeout(gm);gm=setTimeout(()=>{$('goalIn').value=$('find2').value;$('find2').value='';$('find2').blur();takeGoal()},250)});
-$('waySeek').addEventListener('click',()=>{keepFold('such',0);fold('such',0);$('findBox').scrollIntoView({block:'start'})});
+$('find2').addEventListener('input',()=>{clearTimeout(gm);gm=setTimeout(()=>{if($('find2').value.trim())takeFound()},250)});
+$('waySeek').addEventListener('click',()=>gear(true,true));$('findOpen').addEventListener('click',()=>gear(true,true));$('findBack').addEventListener('click',()=>gear(true));
+/* Merken, dass gesucht wird, falls das Handy die App beim Seitenwechsel neu lädt */
+$('fGo').addEventListener('click',()=>{$('findMsg').textContent='';try{localStorage.setItem('poe2find',Date.now())}catch{}});
+function resumeFind(){let t=0;try{t=+localStorage.getItem('poe2find')}catch{}if(Date.now()-t<9e5&&!$('findOpen').disabled)gear(true,true)}
+$('findPaste').addEventListener('click',async()=>{
+  let t='';$('findMsg').textContent='Tippe auf „Einsetzen“, wenn dein Handy fragt.';
+  try{t=await navigator.clipboard.readText()}catch{$('find2').hidden=false;$('findMsg').textContent='Dein Handy hat das Einsetzen nicht erlaubt. Halte das Feld gedrückt und wähle „Einsetzen“.';return}
+  if(!t.trim()){$('findMsg').textContent='Es ist nichts kopiert. Tippe auf poe.ninja auf „Copy PoB code“, bis „Copied“ erscheint.';return}
+  $('find2').value=t;takeFound();
+});
+async function takeFound(){
+  $('goalIn').value=$('find2').value;$('find2').value='';$('find2').blur();await takeGoal();
+  const bad=!$('gear').hidden;$('findMsg').textContent=bad?$('msg').textContent:'';if(bad)msg('');else try{localStorage.removeItem('poe2find')}catch{}
+}
 /* Kurzurteil: was bringt der Wunsch-Build, wie ähnlich ist er? */
 function drawFit(me,G,{ms,gs,mt,gt}){
   const pc=(l,x,y)=>{if(!(x>0)||!(y>0))return '';const f=y/x;return f>=1.050?`${l} ${f>=3?nf(f)+'-mal so hoch':'+'+nf((f-1)*100)+' %'}`:f<=.950?`${l} −${nf((1-f)*100)} %`:''};
@@ -1224,7 +1241,7 @@ const T={Life:1980,EnergyShield:410,Mana:640,Spirit:130,Evasion:9850,Str:74,Dex:
 const DEMO=`<PathOfBuilding2><Build level="88" className="Ranger" ascendClassName="Deadeye" mainSocketGroup="1">${Object.entries(T).map(([k,v])=>`<PlayerStat stat="${k}" value="${v}"/>`).join('')}</Build><Tree activeSpec="1"><Spec nodes="${Array.from({length:111},(_,i)=>i+1)}"/></Tree><Skills activeSkillSet="1"><SkillSet id="1">${G.map(([n,s])=>`<Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="${esc(n)}" level="19" quality="20" enabled="true"/>${s.map(x=>`<Gem nameSpec="${x}" skillId="Support" level="1" enabled="true"/>`).join('')}</Skill>`).join('')}</SkillSet></Skills><Items activeItemSet="1">${I.map(([,r,n,b,m],i)=>`<Item id="${i+1}">Rarity: ${r}\n${n}\n${b}\nItem Level: 80\nImplicits: 0\n${m.join('\n')}</Item>`).join('')}<ItemSet id="1">${I.map(([s],i)=>`<Slot name="${s}" itemId="${i+1}"/>`).join('')}</ItemSet></Items></PathOfBuilding2>`;
 
 show(DEMO,true);
-{const id=getLast(),e=id&&getSaved().find(x=>x.id===id);if(e)openEntry(e).then(resumeUp).catch(()=>{})}
+{const id=getLast(),e=id&&getSaved().find(x=>x.id===id);if(e)openEntry(e).then(()=>{resumeUp();resumeFind()}).catch(()=>{})}
 }
 </script>
 </body>

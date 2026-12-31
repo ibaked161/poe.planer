@@ -53,7 +53,7 @@ const WORDS = {
   'Besseren Build finden': 'Find a better build', 'Sucht auf poe.ninja Spieler mit deiner Klasse, die bessere Werte haben als du.': 'Searches poe.ninja for players of your class with better stats than you.',
   'Wichtig ist mir': 'I care most about', 'Schaden': 'Damage', 'Überleben': 'Survival', 'Höchstens Level': 'Maximum level', 'Mindestens so viel wie ich': 'At least as much as I have', 'Egal': 'Any', 'Passende Builds zeigen': 'Show matching builds',
   'Einen Spieler aus der Liste antippen, die besten stehen oben.': 'Tap a player in the list, the best are at the top.', 'Bei ihm auf „Copy PoB code“ tippen, bis „Copied“ erscheint.': 'Tap “Copy PoB code” there until it says “Copied”.',
-  'Hierher zurückkommen und den Code einsetzen. Der Vergleich startet von selbst.': 'Come back here and paste the code. The comparison starts by itself.', 'Gefundenen Build hier einsetzen': 'Paste the build you found here',
+  'Hierher zurückkommen und auf den Knopf tippen. Der Vergleich startet von selbst.': 'Come back here and tap the button. The comparison starts by itself.', 'Zurück': 'Back', 'Spieler mit deiner Klasse und besseren Werten': 'Players of your class with better stats', 'Öffne zuerst einen eigenen Charakter mit Aszendenz': 'Open a character of yours with an ascendancy first', 'Gefundenen Build hier einsetzen': 'Paste the build you found here',
   'Bringt dir:': 'Gives you:', 'Die Werte sind etwa so gut wie deine.': 'The stats are about as good as yours.',
   'Dafür neuen Charakter ab Level 1 anlegen': 'Create a new level 1 character for it', 'Level': 'Level'
 };
