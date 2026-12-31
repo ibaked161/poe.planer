@@ -2,7 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#080a0d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PoE2 Builds">
@@ -31,6 +33,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .UNIQUE,.RELIC{--r:var(--unique)}.RARE{--r:var(--rare)}.MAGIC{--r:var(--magic)}.NORMAL{--r:var(--normal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="lang.js?v=202612311214"></script>
 </head>
 <body>
 <style>
@@ -39,9 +42,9 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .bar .w{gap:8px}.bar .brand{margin-right:auto;white-space:nowrap}#gearBtn{width:44px;padding:0;display:grid;place-items:center}#gearBtn svg{width:24px;height:24px}#gearBtn[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}
 .top{border-top:1px solid var(--line);max-height:calc(100dvh - 90px);overflow-y:auto}.bar .top .w{display:block}
 #start{margin-top:4px}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px}.brand svg{width:28px;height:28px;color:var(--acc)}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px}.brand img{width:30px;height:30px;border-radius:8px}
 .top{padding-block:14px 18px}
-.top form,.wish{display:grid;gap:8px;align-content:start}.two{display:grid;gap:16px}.top label{font-weight:600}.wish label{color:#ffcf8a}#goalNow{color:var(--mute);font-size:15px}#msg{margin-top:12px}
+.top form,.wish{display:grid;gap:8px;align-content:start}.two{display:grid;gap:16px}.top label{font-weight:600}.wish label{color:#ffcf8a}#goalNow,.opt p{color:var(--mute);font-size:15px}.opt{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}.opt span{font-weight:600}.opt p{flex:1 1 100%}.seg{display:flex}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}.seg [aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}#msg{margin-top:12px}
 .top textarea{width:100%;height:50px;resize:vertical;background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:12px}
 .top textarea::placeholder{color:var(--mute)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -49,7 +52,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 #goalIn{border-color:#8a6a3a}
 @media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
 </style>
-<header class="bar"><div class="w"><span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.500l7.500 2.800v6.200c0 4.800-3.200 8-7.500 10-4.300-2-7.500-5.200-7.500-10V5.300z"/><path d="M12 7l3.500 4-3.500 5.500L8.500 11z"/></svg>PoE2 Builds</span><button type="button" id="savedBtn" aria-expanded="false" aria-controls="over">Übersicht</button><button type="button" id="gearBtn" aria-label="Codes einsetzen" aria-expanded="false" aria-controls="gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10.300 2.800h3.400l.5 2.600 1.900.8 2.200-1.500 2.400 2.400-1.500 2.200.8 1.900 2.600.5v3.400l-2.600.5-.8 1.900 1.500 2.200-2.400 2.400-2.200-1.500-1.900.8-.5 2.600h-3.400l-.5-2.600-1.900-.8-2.200 1.500-2.400-2.400 1.500-2.200-.8-1.900-2.600-.5v-3.400l2.600-.5.8-1.900-1.500-2.200 2.400-2.400 2.200 1.500 1.900-.8z" transform="translate(0 -.8)"/><circle cx="12" cy="12" r="3.200"/></svg></button></div>
+<header class="bar"><div class="w"><span class="brand"><img src="icon-192.png" alt="" width="30" height="30">PoE2 Builds</span><button type="button" id="savedBtn" aria-expanded="false" aria-controls="over">Übersicht</button><button type="button" id="gearBtn" aria-label="Codes einsetzen" aria-expanded="false" aria-controls="gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10.300 2.800h3.400l.5 2.600 1.900.8 2.200-1.500 2.400 2.400-1.500 2.200.8 1.900 2.600.5v3.400l-2.600.5-.8 1.900 1.500 2.200-2.400 2.400-2.200-1.500-1.900.8-.5 2.600h-3.400l-.5-2.600-1.900-.8-2.200 1.500-2.400-2.400 1.500-2.200-.8-1.900-2.600-.5v-3.400l2.600-.5.8-1.900-1.500-2.200 2.400-2.400 2.200 1.500 1.900-.8z" transform="translate(0 -.8)"/><circle cx="12" cy="12" r="3.200"/></svg></button></div>
 <div class="top" id="gear" hidden><div class="w">
 <div class="two"><form id="form">
 <label for="codeIn">Mein Charakter</label>
@@ -57,7 +60,9 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 </form>
 <div class="wish"><label for="goalIn">Wunsch-Build</label>
 <textarea id="goalIn" placeholder="Code vom Wunsch-Build einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="goalNow"></textarea>
-<p id="goalNow"></p></div></div>
+<p id="goalNow"></p></div>
+<div class="opt"><span id="lgL">Sprache</span><div class="seg" role="group" aria-labelledby="lgL"><button type="button" data-lang="de" data-raw>Deutsch</button><button type="button" data-lang="en" data-raw>English</button></div></div>
+<div class="opt"><span>Datensicherung</span><button type="button" id="bak">Daten sichern</button><p>Kopiert alle Charaktere und Wunsch-Builds als Text. Zum Wiederherstellen setzt du ihn oben unter „Mein Charakter“ ein.</p></div></div>
 </div></div>
 </header>
 <div class="w"><p id="msg" role="alert" hidden></p></div>
@@ -191,6 +196,7 @@ dl{margin:0}
 #skills{display:grid;gap:12px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 #skills h3{font-size:18px;font-weight:600;margin-bottom:4px}
 #skills .main h3::after{content:"Hauptskill";margin-left:8px;font-size:13px;background:var(--acc);color:var(--on);border-radius:3px;padding:2px 7px;vertical-align:middle}
+html[lang=en] #skills .main h3::after{content:"Main skill"}
 #skills .off{opacity:.6}
 #skills ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line)}
 #skills li{padding:4px 0;display:flex;align-items:center;gap:10px}#skills li>img,#skills li>svg{width:34px;height:34px;flex:none;border-radius:50%;object-fit:contain}.gh{display:flex;align-items:center;gap:12px;margin-bottom:8px}.gh>img,.gh>svg{width:56px;height:56px;flex:none;border-radius:8px;object-fit:contain}#skills span{color:var(--mute);font-size:15px;font-weight:400}
@@ -209,7 +215,7 @@ dialog ul{list-style:none;padding:12px 0;margin:0 0 14px;border-top:1px solid va
 dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 dialog button{width:100%}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311208</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311214</div></footer>
 <dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dClose">Schließen</button></dialog>
 
 <script>
@@ -217,7 +223,7 @@ dialog button{width:100%}#dPic svg{width:104px;height:104px}#dPic img{max-width:
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const clean=s=>String(s||'').replace(/\^x[0-9a-f]{6}|\^\d/gi,'').trim();
-const nf=n=>Math.round(n).toLocaleString('de-DE');
+const nf=n=>Math.round(n).toLocaleString(LOC);
 const KEY='poe2builds';
 
 /* ---------- Code lesen ---------- */
@@ -349,7 +355,7 @@ let GI=new Map,GN=new Map;
 const gemPic=x=>{const g=GI.get(x.id)||GN.get(x.n),c={r:'#d9605a',g:'#4fb878',b:'#5b8fe0'}[g?.[3]]||'#8b959c',d=`<svg viewBox="0 0 48 48" aria-hidden="true">${ci(24,24,21,'#0b0e11')+ci(24,24,17,c)+f('M24 11l10 13-10 13-10-13z','#fff4')}</svg>`;
   if(!g?.[2])return d;const a='https://repoe-fork.github.io/poe2/Art/'+g[2].split('/').map(encodeURIComponent).join('/')+'.webp';FB.set(a,d);return `<img src="${esc(a)}" alt="" loading="lazy" referrerpolicy="no-referrer">`};
 const similar=it=>it.rarity!=='UNIQUE'&&it.rarity!=='RELIC'&&!AR.get(baseOf(it))&&SI.has(baseOf(it));
-const price=it=>{const p=it.rarity==='UNIQUE'&&PR.u[it.name];if(!p||!(p.v>0))return '';const ex=p.v*(PR.rates.exalted||0);return p.v>=1||!ex?p.v.toLocaleString('de-DE',{maximumFractionDigits:1})+' Divine':(ex<10?ex.toLocaleString('de-DE',{maximumFractionDigits:1}):nf(ex))+' Exalted'};
+const price=it=>{const p=it.rarity==='UNIQUE'&&PR.u[it.name];if(!p||!(p.v>0))return '';const ex=p.v*(PR.rates.exalted||0);return p.v>=1||!ex?p.v.toLocaleString(LOC,{maximumFractionDigits:1})+' Divine':(ex<10?ex.toLocaleString(LOC,{maximumFractionDigits:1}):nf(ex))+' Exalted'};
 const DOLL=[['w1','Weapon 1','Waffe'],['he','Helmet','Helm'],['w2','Weapon 2','Nebenhand'],['bo','Body Armour','Rüstung'],['gl','Gloves','Handschuhe'],['am','Amulet','Amulett'],['bt','Boots','Stiefel'],['r1','Ring 1','Ring links'],['be','Belt','Gürtel'],['r2','Ring 2','Ring rechts']];
 const de=n=>n.replace(/^Weapon (\d) Swap/,'Zweitwaffe $1').replace('Flask','Flakon').replace('Charm','Talisman').replace(/^Jewel.*/,'Juwel');
 let CUR=null,B=null,XML='',sel={},shown=[],sample=false;
@@ -498,7 +504,7 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(()=>later2&&cv.clientWidth?fit(later2):paint());ro.observe(cv);
-const VER='202612311208',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202612311214',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
@@ -530,7 +536,7 @@ function setSaved(a){
 }
 const setLast=id=>{try{id?localStorage.setItem(LAST,id):localStorage.removeItem(LAST)}catch{}};
 const getLast=()=>{try{return localStorage.getItem(LAST)}catch{return null}};
-const when=t=>t?new Date(t).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'einem früheren Tag';
+const when=t=>t?new Date(t).toLocaleString(LOC,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'einem früheren Tag';
 const ascOf=b=>b.asc&&b.asc!=='None'?b.asc:b.cls;
 let match=null,own=null,VW='';
 const titleOf=x=>x.char||x.name;
@@ -652,8 +658,28 @@ const flash=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textConte
 
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();msg('');
-  try{const x=await decode($('codeIn').value);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build. Füge einen Code aus Path of Building 2 oder von poe.ninja ein.');showNew(x);$('codeIn').value='';$('codeIn').blur();gear(false);$('cls').scrollIntoView({block:'center'});if(!own)msg('Willst du diesen Build mit einem neuen Charakter spielen? Dann tippe auf „Von Level 1 nachbauen“.');else msg(match?'Ist das dein eigener Charakter? Dann tippe auf „Neuer Stand von '+titleOf(match)+'“. Willst du diesen Build nachbauen, tippe auf „Als Wunsch-Build für '+titleOf(own)+'“.':'Willst du diesen Build nachbauen? Dann tippe auf „Als Wunsch-Build für '+titleOf(own)+'“.')}catch(err){msg(err.message);$('codeIn').value=''}
+  try{const raw=$('codeIn').value.trim();if(raw.startsWith(BK)){$('codeIn').value='';$('codeIn').blur();await restore(raw);return}
+    const x=await decode(raw);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build. Füge einen Code aus Path of Building 2 oder von poe.ninja ein.');showNew(x);$('codeIn').value='';$('codeIn').blur();gear(false);$('cls').scrollIntoView({block:'center'});if(!own)msg('Willst du diesen Build mit einem neuen Charakter spielen? Dann tippe auf „Von Level 1 nachbauen“.');else msg(match?'Ist das dein eigener Charakter? Dann tippe auf „Neuer Stand von '+titleOf(match)+'“. Willst du diesen Build nachbauen, tippe auf „Als Wunsch-Build für '+titleOf(own)+'“.':'Willst du diesen Build nachbauen? Dann tippe auf „Als Wunsch-Build für '+titleOf(own)+'“.')}catch(err){msg(err.message);$('codeIn').value=''}
 });
+document.querySelectorAll('[data-lang]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.lang===LANG);b.addEventListener('click',()=>{if(b.dataset.lang===LANG)return;try{localStorage.setItem('poe2lang',b.dataset.lang)}catch{}location.reload()})});
+/* Sicherung: alles als ein Text, zum Umziehen in eine neu hinzugefügte App */
+const BK='PLANER1.';
+$('bak').addEventListener('click',async()=>{
+  try{const t=encode(JSON.stringify({c:getSaved(),w:getWish(),last:getLast()})).then(x=>BK+x);
+    if(self.ClipboardItem&&navigator.clipboard.write)await navigator.clipboard.write([new ClipboardItem({'text/plain':t.then(x=>new Blob([x],{type:'text/plain'}))})]);else await navigator.clipboard.writeText(await t);
+    msg('Daten gesichert. Setz den Text in der neuen App unter „Mein Charakter“ ein.')}
+  catch{flash($('bak'),'Kopieren nicht möglich')}
+});
+async function restore(t){
+  let d;try{d=JSON.parse(await decode(t.slice(BK.length)))}catch{throw Error('Diese Sicherung ist beschädigt.')}
+  const str=x=>typeof x==='string',ok=x=>x&&str(x.id)&&Array.isArray(x.hist)&&x.hist.length&&x.hist.every(h=>h&&str(h.code)),okw=x=>x&&str(x.id)&&str(x.code);
+  const c=(Array.isArray(d?.c)?d.c:[]).filter(ok),w=(Array.isArray(d?.w)?d.w:[]).filter(okw);if(!c.length&&!w.length)throw Error('Diese Sicherung ist beschädigt.');
+  for(const x of c)if(!/^https:\/\/poe\.ninja\//.test(x.link||''))x.link='';
+  const ids=new Set(c.map(x=>x.id)),wi=new Set(w.map(x=>x.code));
+  if(!setSaved([...c,...getSaved().filter(x=>!ids.has(x.id))])||!setWish([...w,...getWish().filter(x=>!wi.has(x.code))]))throw Error('Speichern nicht möglich. Der Speicher ist voll.');
+  const e=c.find(x=>x.id===d.last)||c[0];if(e)await openEntry(e);
+  gear(false);msg(`Wiederhergestellt: ${c.length} Charaktere und ${w.length} Wunsch-Builds.`);
+}
 $('gearBtn').addEventListener('click',()=>{const f=$('gear').hidden;gear(f);if(!f)msg('')});$('start').addEventListener('click',()=>gear(true));
 document.addEventListener('pointerdown',e=>{if($('gear').hidden||e.target.closest('.bar,#start,#wayNew'))return;gear(false);msg('');
   /* Dieser Tipp schließt nur das Menü */
