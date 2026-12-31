@@ -64,6 +64,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 #upBox{margin-top:12px}#upBox ol{margin:0 0 12px;padding-left:22px}#upMsg:not(:empty){margin-top:10px}#ask{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}#ask p{margin-bottom:10px}
 #linkForm{display:grid;gap:8px}#linkForm input{min-height:44px;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500}
+#upSteps{display:grid;gap:10px}#upSteps ol{margin:0}#upSteps>*{width:100%;justify-content:center}.btn.go{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700}#upIn{height:64px;resize:none;background:var(--bg);border:1px dashed var(--acc);border-radius:8px;padding:12px}#upMsg:not(:empty){padding:12px;background:var(--panel);border-radius:8px}
 #hist{display:grid;gap:14px}#hist h3{font-size:16px;letter-spacing:0;display:flex;justify-content:space-between;gap:10px;align-items:center}#hist h3 button{min-height:36px;padding:4px 12px;font-size:14px;background:var(--panel)}
 #hist ul{list-style:none;margin:6px 0 0;padding:0 0 0 12px;border-left:2px solid var(--line);font-size:15px}#hist li{padding:2px 0}#hist .up{color:var(--acc)}#hist .dn{color:var(--bad)}
 #histBox{padding-bottom:12px}
@@ -86,8 +87,8 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 <section class="card" id="upBox" hidden>
 <h2>Charakter aktualisieren</h2>
 <form id="linkForm"><label for="linkIn">Link zu deiner Charakterseite auf poe.ninja</label><input id="linkIn" type="url" inputmode="url" autocomplete="off" placeholder="https://poe.ninja/poe2/profile/…"><button class="go">Link speichern</button></form>
-<div id="upSteps"><ol><li>Charakterseite öffnen und dort auf „Copy PoB code“ tippen, bis „Copied“ erscheint.</li><li>Hierher zurückkommen und auf „Einfügen“ tippen.</li></ol>
-<div class="row"><a class="btn" id="upLink" target="_blank" rel="noopener noreferrer">Charakterseite öffnen</a><button class="go" id="paste">Einfügen</button><button id="linkEdit">Link ändern</button></div></div>
+<div id="upSteps"><ol><li>Charakterseite öffnen und dort auf „Copy PoB code“ tippen, bis „Copied“ erscheint.</li><li>Hierher zurückkommen, lange in das Feld drücken und „Einsetzen“ wählen. Der Rest passiert von selbst.</li></ol>
+<a class="btn go" id="upLink" target="_blank" rel="noopener noreferrer">Charakterseite öffnen</a><textarea id="upIn" aria-label="Neuen Code hier einsetzen" placeholder="Neuen Code hier einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea><button id="linkEdit">Link ändern</button></div>
 <div id="ask" hidden><p id="askT"></p><div class="row"><button class="go" id="askY">Trotzdem aktualisieren</button><button id="askN">Abbrechen</button></div></div>
 <p id="upMsg" role="status"></p>
 </section>
@@ -499,10 +500,10 @@ function upView(edit){
 function store(e){const a=getSaved(),i=a.findIndex(x=>x.id===e.id);if(i<0)a.unshift(e);else a[i]=e;const ok=setSaved(a);drawSaved();return ok}
 async function addState(e,xml){
   const code=await encode(xml),p=parse(xml),last=await parsed(e.hist.at(-1).code);
-  if(!changes(last,p).length){await openEntry(e);return 'Keine Änderung seit dem letzten Stand.'}
+  if(!changes(last,p).length){await openEntry(e);return `Der Code wurde gelesen, enthält aber nichts Neues (Level ${p.level}). Schau auf poe.ninja bei „Last fetched“, wann deine Daten dort zuletzt geholt wurden.`}
   e.hist.push({t:Date.now(),code});if(e.hist.length>MAX)e.hist.splice(0,e.hist.length-MAX);
   e.cls=ascOf(p);e.level=+p.level;const ok=store(e);await openEntry(e);
-  return ok?'Aktualisiert. Was neu ist, steht im Verlauf.':'Der neue Stand wird angezeigt, konnte aber nicht gespeichert werden. Der Speicher ist voll.';
+  return ok?'Aktualisiert auf den neuen Stand. Was neu ist, steht unten im Verlauf.':'Der neue Stand wird angezeigt, konnte aber nicht gespeichert werden. Der Speicher ist voll.';
 }
 function drawSaved(){
   const a=getSaved();
@@ -513,7 +514,7 @@ const closeSaved=()=>{$('saved').hidden=true;$('savedBtn').setAttribute('aria-ex
 
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();msg('');
-  try{const x=await decode($('codeIn').value);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build. Füge einen Code aus Path of Building 2 oder von poe.ninja ein.');showNew(x);$('codeIn').value='';$('cls').scrollIntoView({block:'center'})}catch(err){msg(err.message)}
+  try{const x=await decode($('codeIn').value);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build. Füge einen Code aus Path of Building 2 oder von poe.ninja ein.');showNew(x);$('codeIn').value='';$('cls').scrollIntoView({block:'center'});if(match)msg('Das ist noch nicht gespeichert. Tippe unten auf „Neuer Stand von '+titleOf(match)+'“, um deinen Charakter zu aktualisieren.')}catch(err){msg(err.message)}
 });
 $('savedBtn').addEventListener('click',()=>{const s=$('saved');s.hidden=!s.hidden;if(!s.hidden)scrollTo(0,0);$('savedBtn').setAttribute('aria-expanded',!s.hidden);drawSaved()});
 $('savedList').addEventListener('click',async e=>{
@@ -528,7 +529,7 @@ $('save').addEventListener('click',async()=>{
   if(!store(e))return flash($('save'),'Speichern nicht möglich');
   await openEntry(e);$('upBox').hidden=false;$('upd').setAttribute('aria-expanded',true);$('upMsg').textContent='Gespeichert. Mit dem Link kannst du den Charakter später schnell aktualisieren.';
 });
-$('merge').addEventListener('click',async()=>{const e=match;if(!e)return;const t=await addState(e,XML);$('upBox').hidden=false;$('upd').setAttribute('aria-expanded',true);$('upMsg').textContent=t});
+$('merge').addEventListener('click',async()=>{const e=match;if(!e)return;msg('');const t=await addState(e,XML);$('upBox').hidden=false;$('upd').setAttribute('aria-expanded',true);$('upMsg').textContent=t});
 $('upd').addEventListener('click',()=>{const b=$('upBox');b.hidden=!b.hidden;$('upd').setAttribute('aria-expanded',!b.hidden);$('upMsg').textContent='';upView()});
 $('linkEdit').addEventListener('click',()=>{upView(true);$('linkIn').focus()});
 $('linkForm').addEventListener('submit',e=>{
@@ -539,16 +540,21 @@ $('linkForm').addEventListener('submit',e=>{
   CUR.e.link=u.origin+u.pathname;CUR.e.char=n;const ok=store(CUR.e);draw();upView();$('upMsg').textContent=ok?'Link gespeichert.':'Der Link konnte nicht gespeichert werden.';
 });
 let wait=null;
-$('paste').addEventListener('click',async()=>{
-  $('ask').hidden=true;$('upMsg').textContent='';let t;
-  try{t=await navigator.clipboard.readText()}catch{$('upMsg').textContent='Einfügen wurde nicht erlaubt. Füge den Code oben in das Feld ein und tippe danach auf „Neuer Stand“.';return}
+let busy=false,tm=0;
+async function takeCode(){
+  const t=$('upIn').value;if(busy||!t.trim()||!CUR)return;
+  busy=true;$('ask').hidden=true;$('upMsg').textContent='Code wird gelesen';
   try{
-    const e=CUR.e,x=await decode(t),p=parse(x),l=await parsed(e.hist.at(-1).code);
+    const e=CUR.e,x=await decode(t);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build, nicht der von deinem Charakter.');
+    const p=parse(x),l=await parsed(e.hist.at(-1).code);
     const why=ascOf(p)!==ascOf(l)?`Der Code ist ein ${ascOf(p)}, gespeichert ist ein ${ascOf(l)}.`:+p.level<+l.level?`Der Code hat Level ${p.level}, gespeichert ist Level ${l.level}.`:'';
-    if(why){wait={e,x};$('askT').textContent=why+' Ist das wirklich derselbe Charakter?';$('ask').hidden=false;return}
-    $('upMsg').textContent=await addState(e,x);
-  }catch(err){$('upMsg').textContent=t.trim()?err.message:'Es ist nichts kopiert. Tippe auf der Charakterseite zuerst auf „Copy PoB code“.'}
-});
+    if(why){wait={e,x};$('askT').textContent=why+' Ist das wirklich derselbe Charakter?';$('ask').hidden=false;$('upMsg').textContent=''}
+    else $('upMsg').textContent=await addState(e,x);
+  }catch(err){$('upMsg').textContent=err.message}
+  $('upIn').value='';$('upIn').blur();busy=false;
+}
+/* Kurz warten, bis der Code vollständig im Feld steht */
+$('upIn').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(takeCode,250)});
 $('askN').addEventListener('click',()=>{wait=null;$('ask').hidden=true});
 $('askY').addEventListener('click',async()=>{const w=wait;wait=null;$('ask').hidden=true;if(w)$('upMsg').textContent=await addState(w.e,w.x)});
 $('hist').addEventListener('click',async e=>{const b=e.target.closest('[data-at]');if(b){await openEntry(CUR.e,+b.dataset.at);$('cls').scrollIntoView({block:'center'})}});
