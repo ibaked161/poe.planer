@@ -33,7 +33,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .UNIQUE,.RELIC{--r:var(--unique)}.RARE{--r:var(--rare)}.MAGIC{--r:var(--magic)}.NORMAL{--r:var(--normal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="lang.js?v=202612311340"></script>
+<script src="lang.js?v=202612311358"></script>
 </head>
 <body>
 <style>
@@ -129,6 +129,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 #way summary small{color:var(--mute);font-weight:500;font-size:14px;text-align:right}#way summary small.ok{color:var(--acc)}
 #way ol,#way ul{margin:0;padding:0;list-style:none}#way .steps>li{display:flex;gap:12px;padding:10px 0;align-items:flex-start}#way .steps>li+li{border-top:1px solid #1d2227}
 #way .steps>li>img,#way .steps>li>svg{width:44px;height:44px;flex:none;object-fit:contain;border-radius:6px}
+#way .wi{flex:none;width:44px;height:44px;min-height:0;padding:0;background:none;border:0}#way .wi img,#way .wi svg{width:44px;height:44px;object-fit:contain;border-radius:6px}#way .done>.wi{opacity:.45}
 #way .num{flex:none;min-width:44px;height:28px;border-radius:8px;background:var(--panel);color:var(--acc);font-weight:700;font-size:14px;display:grid;place-items:center;padding:0 6px}
 #way li b{display:block;font-weight:600}#way li p,#way .hint{color:var(--mute);font-size:15px}#way .hint{padding-bottom:12px}
 #way .ch{font-size:15px;margin-top:4px}#way .ch li{padding:2px 0 2px 20px;position:relative}#way .ch li::before{position:absolute;left:0;font-weight:700}
@@ -199,7 +200,7 @@ dl{margin:0}
 .cvw{position:relative}#nInfo:empty{display:none}#nInfo{position:absolute;left:8px;right:8px;bottom:8px;max-height:58%;overflow-y:auto;overscroll-behavior:contain;background:#12161bfa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;white-space:pre-line;display:flex;gap:12px;align-items:flex-start;line-height:1.400;font-size:15px}
 #nInfo>div{min-width:0;flex:1}#nInfo b{display:block;font-size:17px;padding-right:36px}#nInfo span{color:var(--mute)}#nInfo button{position:absolute;right:2px;top:2px;width:44px;height:44px;padding:0;background:none;border:0;color:var(--mute);display:grid;place-items:center}#nInfo button svg{width:20px;height:20px}
 #nHint{color:var(--mute);font-size:14px;margin:10px 0 12px}
-.ni{flex:none;width:44px;height:44px;border-radius:50%;background-image:url(icons.webp?v=202612311340);background-size:2600% auto;border:2px solid var(--line)}
+.ni{flex:none;width:44px;height:44px;border-radius:50%;background-image:url(icons.webp?v=202612311358);background-size:2600% auto;border:2px solid var(--line)}
 
 .grp{border-top:1px solid var(--line)}.grp summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-weight:600;list-style:none}.grp summary::-webkit-details-marker{display:none}.grp summary span{margin-left:auto;color:var(--mute);font-weight:500;font-size:14px}.grp>div{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));padding-bottom:14px}
 #nList button{text-align:left;background:var(--panel);white-space:pre-line;font-weight:400;font-size:14px;color:var(--mute);line-height:1.4}
@@ -229,7 +230,7 @@ html[lang=en] #skills .main h3::after{content:"Main skill"}
 <style>
 footer{border-top:1px solid var(--line);margin-top:24px;color:var(--mute);font-size:14px;padding-block:18px}
 dialog{border:1px solid var(--r);background:var(--deep);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:85vh;padding:20px;border-radius:8px;text-align:center}
-dialog::backdrop{background:#0009}
+dialog:focus{outline:none}dialog::backdrop{background:#0009}
 dialog h3{color:var(--r);font-size:22px}dialog .base{color:var(--r)}dialog .info{color:var(--mute);font-size:15px;margin:8px 0}
 dialog ul{list-style:none;padding:12px 0;margin:0 0 14px;border-top:1px solid var(--line);color:var(--magic)}dialog li{padding:3px 0}
 dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
@@ -242,10 +243,10 @@ dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 .vp{cursor:pointer}.vd{width:100%;min-height:44px;margin-top:6px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;justify-content:flex-start;font-size:14px;font-weight:400;text-align:left;background:none;border:0;color:var(--mute);position:relative;padding-right:30px}.vd i{font-style:normal}.vd b{font-weight:600}.vd .hi{color:var(--acc)}.vd .hi2{color:#ffcf8a}.vd svg{position:absolute;right:6px;top:50%;width:18px;height:18px;margin-top:-9px}
 #todo button{display:block;width:100%;height:auto;text-align:left;font-weight:400;font-size:15px;line-height:1.450;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
 #todo b{display:block;color:var(--ink);font-weight:600;font-size:16px}#todo span{display:block}#todo summary span{display:inline}#todo em{font-style:normal;color:var(--acc)}#todo em.w{color:#ffcf8a}#todo i{font-style:normal;margin:0 6px}#todo small{display:block;color:#ffcf8a;font-size:14px}#todo button p{margin:4px 0 0}#todo h4{font-size:15px;font-weight:600;margin:6px 0 0;grid-column:1/-1}#todo .tn{color:var(--mute);font-size:14px;margin:0;grid-column:1/-1}#todo .far{opacity:.720}
-dialog button{width:100%}#dCmp{margin-bottom:10px}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
+dialog button{width:100%}#dCmp{margin-bottom:10px}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}#dBasis:empty{display:none}#dBasis{margin:0 0 14px}#dBasis p{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}#dBasis span{color:var(--mute);text-align:left}#dBasis b{font-weight:600}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311340</div></footer>
-<dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dCmp" hidden>Mit Wunsch-Build vergleichen</button><button id="dClose">Schließen</button></dialog>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311358</div></footer>
+<dialog id="dlg" tabindex="-1" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><div id="dBasis"></div><ul id="dMods"></ul><button id="dCmp" hidden>Mit Wunsch-Build vergleichen</button><button id="dClose">Schließen</button></dialog>
 
 <dialog id="cmp" aria-labelledby="cSlot"><div class="cn"><button id="cPrev" aria-label="Voriges Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button><h2 id="cSlot"></h2><button id="cNext" aria-label="Nächstes Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></div><div id="cScroll"><div id="cHead"></div><div id="cBody"></div></div><button id="cClose">Schließen</button></dialog>
 
@@ -390,7 +391,7 @@ const similar=it=>it.rarity!=='UNIQUE'&&it.rarity!=='RELIC'&&!AR.get(baseOf(it))
 const price=it=>{const p=it.rarity==='UNIQUE'&&PR.u[it.name];if(!p||!(p.v>0))return '';const ex=p.v*(PR.rates.exalted||0);return p.v>=1||!ex?p.v.toLocaleString(LOC,{maximumFractionDigits:1})+' Divine':(ex<10?ex.toLocaleString(LOC,{maximumFractionDigits:1}):nf(ex))+' Exalted'};
 const DOLL=[['w1','Weapon 1','Waffe'],['he','Helmet','Helm'],['w2','Weapon 2','Nebenhand'],['bo','Body Armour','Rüstung'],['gl','Gloves','Handschuhe'],['am','Amulet','Amulett'],['bt','Boots','Stiefel'],['r1','Ring 1','Ring links'],['be','Belt','Gürtel'],['r2','Ring 2','Ring rechts']];
 const de=n=>n.replace(/^Weapon (\d) Swap/,'Zweitwaffe $1').replace('Flask','Flakon').replace('Charm','Talisman').replace(/^Jewel.*/,'Juwel');
-let WB=new Map,PAIRS=[];
+let WB=new Map,PAIRS=[],WIT=[];
 let CUR=null,B=null,XML='',sel={},shown=[],sample=false;
 const cur=k=>B[k].find(x=>x.id===sel[k])||B[k][0];
 const slotBtn=(it,label,extra,area)=>{shown.push({it,pic:extra});return `<button class="slot ${it.rarity}" data-i="${shown.length-1}" ${area?`style="grid-area:${area}"`:''} aria-label="${esc(label+': '+it.name)}">${extra}<span>${esc(it.name)}</span></button>`};
@@ -446,7 +447,7 @@ const RAD=[30,30,52,80,58,90,46,46];
 /* Symbole aus dem Spiel: ein Sammelbild, einmal rund ausgeschnitten */
 const IC=56,ICN=26,ATT={str:585,dex:583,int:584};let sheet=null;
 const icOf=n=>n[3]===1&&spec?.attr[n[0]]&&on.has(n[0])?ATT[spec.attr[n[0]]]:n[9]??-1;
-{const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.beginPath();for(let i=0;i<im.width/IC*(im.height/IC);i++){const a=i%ICN*IC+IC/2,b=(i/ICN|0)*IC+IC/2;x.moveTo(a+IC/2,b);x.arc(a,b,IC/2,0,7)}x.clip();x.drawImage(im,0,0);sheet=c;paint()};im.src='icons.webp?v=202612311340'}
+{const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.beginPath();for(let i=0;i<im.width/IC*(im.height/IC);i++){const a=i%ICN*IC+IC/2,b=(i/ICN|0)*IC+IC/2;x.moveTo(a+IC/2,b);x.arc(a,b,IC/2,0,7)}x.clip();x.drawImage(im,0,0);sheet=c;paint()};im.src='icons.webp?v=202612311358'}
 const icon=n=>{const i=icOf(n);return i<0?'':`<i class="ni" style="background-position:${i%ICN/(ICN-1)*100}% ${(i/ICN|0)/(ICR-1)*100}%"></i>`},ICR=24;
 /* Werte kurz: „15% increased Damage“ wird „+15% Damage“ */
 const brev=t=>t.replace(/(\d[\d.]*)% increased /g,'+$1% ').replace(/(\d[\d.]*)% reduced /g,'−$1% ').replace(/^(\+\d[\d.]*%?) to /,'$1 ');
@@ -597,7 +598,7 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(()=>later2&&cv.clientWidth?fit(later2):paint());ro.observe(cv);
-const VER='202612311340',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202612311358',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
@@ -934,18 +935,19 @@ async function drawWay(){
   /* Ausrüstung */
   {
     const m=Object.fromEntries((mi?.slots||[]).map(x=>[x.name,x.it])),IT=[];let ok=0;
-    const lab=n=>DOLL.find(d=>d[1]===n)?.[2]||de(n);
+    const lab=n=>DOLL.find(d=>d[1]===n)?.[2]||de(n);WIT=[];
+    const tap=(it,name,t)=>{const i=WIT.push(it)-1;return[`<button class="wi" data-wi="${i}" aria-label="${esc(it.name)}">${pic(it,name)}</button>`,`<button class="go2" data-wi="${i}">${esc(lab(name))}: ${esc(t)}</button>`]};
     for(const {name,it} of gi?.slots||[]){
       const key='i:'+name,lv=it.lv||LV.get(baseOf(it))||0,have=m[name],uq=it.rarity==='UNIQUE'||it.rarity==='RELIC';
       /* Ringe und Zwillingswaffen dürfen vertauscht sein */
       const alt=/^Ring/.test(name)||/^Weapon \d$/.test(name)?Object.entries(m).filter(([k])=>k.replace(/\d/,'')===name.replace(/\d/,'')).map(x=>x[1]):[have].filter(Boolean);
-      if(uq){if(alt.some(x=>x.name===it.name)){ok++;continue}const p=price(it),v=PR.u[it.name]?.v;IT.push({w:lv>L?1000+lv:0,key,t:step(pic(it,name),`${esc(lab(name))}: ${esc(it.name)}`,`<p>${esc(it.base)}${p?', ab etwa '+p:''}${have?`. Du trägst ${esc(have.name)}`:''}${lv>L?'. '+later(lv):''}</p>`,key)});if(L>=20&&lv<=L&&v>0&&v<.5)NOW.push({key,p:3,t:`${esc(it.name)} besorgen`,d:'Kostet nur etwa '+p});continue}
+      if(uq){if(alt.some(x=>x.name===it.name)){ok++;continue}const p=price(it),v=PR.u[it.name]?.v;IT.push({w:lv>L?1000+lv:0,key,t:step(...tap(it,name,it.name),`<p>${esc(it.base)}${p?', ab etwa '+p:''}${have?`. Du trägst ${esc(have.name)}`:''}${lv>L?'. '+later(lv):''}</p>`,key)});if(L>=20&&lv<=L&&v>0&&v<.5)NOW.push({key,p:3,t:`${esc(it.name)} besorgen`,d:'Kostet nur etwa '+p});continue}
       const f=it.mods.filter(x=>!x.k).map(x=>{const y=have?.mods.filter(z=>z.k!=='rune'&&tpl(z.t)===tpl(x.t)).sort((p,q)=>val(q.t)-val(p.t))[0];return y&&(val(y.t)>=val(x.t)*.9)?['has',x.t]:['add',x.t+(y?` (du: ${(y.t.match(/[+-]?\d+(?:\.\d+)?%?/g)||[]).join(' bis ')})`:'')]});
       const miss=f.filter(x=>x[0]==='add').length;if(have&&(!miss||have.name===it.name&&have.base===it.base&&!miss)){ok++;continue}
-      const ty=typeOf(it);IT.push({w:(lv>L?1000+lv:0)+(have?2-miss/20:1),key,t:step(pic(it,name),`${esc(lab(name))}: ${esc(it.base||baseOf(it)||DE[ty]||it.name)}`,`<p>${have?`Du trägst ${esc(have.name)}. Achte auf diese Werte:`:'Hier hast du noch nichts. Achte auf diese Werte:'}${lv>L?' '+later(lv):''}</p>`+chg(f.sort((a,b)=>a[0]<b[0]?-1:1)),key)});
+      const ty=typeOf(it);IT.push({w:(lv>L?1000+lv:0)+(have?2-miss/20:1),key,t:step(...tap(it,name,it.base||baseOf(it)||DE[ty]||it.name),`<p>${have?`Du trägst ${esc(have.name)}. Achte auf diese Werte:`:'Hier hast du noch nichts. Achte auf diese Werte:'}${lv>L?' '+later(lv):''}</p>`+chg(f.sort((a,b)=>a[0]<b[0]?-1:1)),key)});
     }
     if(L<60)NOW.push({key:'gear',p:4,t:'Ausrüstung aktuell halten',d:'Alle paar Level eine bessere Waffe, sonst Leben, Resistenzen und Lauftempo'});
-    H.push(sect('Ausrüstung',IT.length?`${IT.length} von ${IT.length+ok} offen`:'',(IT.length?`<p class="hint">${L<60?'Das ist die fertige Ausrüstung, die brauchst du beim Leveln noch nicht. ':''}Zuerst die Uniques, weil der Build auf ihnen aufbauen kann. Bei den anderen Items zählen die Werte, nicht der Name.</p>`+listOf(IT.sort((a,b)=>a.w-b.w)):''),opened['Ausrüstung']));
+    H.push(sect('Ausrüstung',IT.length?`${IT.length} von ${IT.length+ok} offen`:'',(IT.length?`<p class="hint">${L<60?'Das ist die fertige Ausrüstung, die brauchst du beim Leveln noch nicht. ':''}Zuerst die Uniques, weil der Build auf ihnen aufbauen kann. Bei den anderen Items zählen die Werte, nicht der Name. Tippe auf ein Item, um alle Werte zu sehen.</p>`+listOf(IT.sort((a,b)=>a.w-b.w)):''),opened['Ausrüstung']));
   }
   /* Werte */
   {
@@ -1142,12 +1144,13 @@ $('hist').addEventListener('click',async e=>{const b=e.target.closest('[data-at]
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(await encode(XML));flash($('copy'),'Kopiert')}catch{flash($('copy'),'Kopieren nicht möglich')}});
 $('sets').addEventListener('change',e=>{sel[e.target.dataset.k]=e.target.value;const id=e.target.id;draw();$(id)?.focus()});
 $('view').addEventListener('click',e=>{
+  const w=e.target.closest('[data-wi]');if(w)return openCmp(PAIRS.findIndex(p=>p.y===WIT[w.dataset.wi]));
   const c=e.target.closest('[data-c]');if(c)return openCmp(+c.dataset.c);
   const b=e.target.closest('[data-i]');if(!b)return;const {it,pic:px}=shown[b.dataset.i],ty=typeOf(it);const im=b.querySelector('img,svg');$('dSim').hidden=!im?.dataset.sim;$('dPic').innerHTML=im?.outerHTML||'';
   $('dlg').className=it.rarity;$('dName').textContent=it.name;$('dBase').textContent=it.base;$('dInfo').textContent=[DE[ty]||ty,...it.info].filter(Boolean).join(', ');
-  const pr=price(it);$('dPrice').textContent=pr?'Ab etwa '+pr:'';$('dPrice').title=PR.league||'';$('dMods').innerHTML=it.mods.map(m=>`<li class="${m.k}">${esc(m.t)}</li>`).join('')||'<li class="imp">Keine Eigenschaften</li>';
+  const pr=price(it);$('dPrice').textContent=pr?'Ab etwa '+pr:'';$('dPrice').title=PR.league||'';$('dBasis').innerHTML=cmpRows(it,null).base.map(o=>`<p><span>${esc(o.l)}</span><b>${esc(o.a)}</b></p>`).join('');$('dMods').innerHTML=it.mods.map(m=>`<li class="${m.k}">${esc(m.t)}</li>`).join('')||'<li class="imp">Keine Eigenschaften</li>';
   dPair=PAIRS.findIndex(p=>p.x&&p.y&&p.x.name===it.name&&JSON.stringify(p.x.mods)===JSON.stringify(it.mods));$('dCmp').hidden=dPair<0;
-  $('dlg').showModal();
+  $('dlg').showModal();$('dlg').focus({preventScroll:true});$('dlg').scrollTop=0;
 });
 $('dCmp').addEventListener('click',()=>{$('dlg').close();openCmp(dPair)});
 $('cPrev').addEventListener('click',()=>openCmp(cAt-1));$('cNext').addEventListener('click',()=>openCmp(cAt+1));$('cClose').addEventListener('click',()=>$('cmp').close());$('cmp').addEventListener('click',e=>{if(e.target===$('cmp'))$('cmp').close()});
