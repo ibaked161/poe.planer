@@ -3,7 +3,7 @@
 Zeigt Builds für Path of Exile 2 an: Code aus Path of Building 2 oder von poe.ninja einfügen, fertig.
 
 - `index.html`: die Seite
-- `tree.json`, `bases.json`: Passivbaum, Item-Typen und Bildpfade (aus Path of Building 2 und RePoE)
+- `tree.json`, `bases.json`, `gems.json`: Passivbaum, Item-Typen, Gemmen und Bildpfade (aus Path of Building 2 und RePoE)
 - `prices.json`: Preise und Bildadressen der Uniques, alle 3 Stunden von poe.ninja geholt
 
 Inoffizielles Fanprojekt, nicht mit Grinding Gear Games verbunden. Spielbilder und Spieldaten gehören Grinding Gear Games.

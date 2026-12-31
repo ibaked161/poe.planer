@@ -135,7 +135,7 @@ dl{margin:0}
 #skills .main h3::after{content:"Hauptskill";margin-left:8px;font-size:13px;background:var(--acc);color:var(--on);border-radius:3px;padding:2px 7px;vertical-align:middle}
 #skills .off{opacity:.6}
 #skills ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line)}
-#skills li{padding:3px 0}#skills span{color:var(--mute);font-size:15px;font-weight:400}
+#skills li{padding:4px 0;display:flex;align-items:center;gap:10px}#skills li>img,#skills li>svg{width:34px;height:34px;flex:none;border-radius:50%;object-fit:contain}.gh{display:flex;align-items:center;gap:12px;margin-bottom:8px}.gh>img,.gh>svg{width:56px;height:56px;flex:none;border-radius:8px;object-fit:contain}#skills span{color:var(--mute);font-size:15px;font-weight:400}
 #notes{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch}
 </style>
 <div class="skills w" id="skillsBox"><section><h2>Skills</h2><div id="skills"></div></section></div>
@@ -151,7 +151,7 @@ dialog ul{list-style:none;padding:12px 0;margin:0 0 14px;border-top:1px solid va
 dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 dialog button{width:100%}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Item-Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt.</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt.</div></footer>
 <dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dClose">Schließen</button></dialog>
 
 <script>
@@ -227,7 +227,7 @@ function parse(xml){
   b.querySelectorAll('PlayerStat').forEach(s=>stats[A(s,'stat')]=parseFloat(A(s,'value')));
   const items={};root.querySelectorAll('Items > Item').forEach(e=>items[A(e,'id')]=parseItem(e));
   const itemSets=[...root.querySelectorAll('Items > ItemSet')].map((s,i)=>({id:A(s,'id'),title:clean(A(s,'title'))||'Set '+(i+1),slots:[...s.querySelectorAll('Slot')].map(x=>({name:A(x,'name'),it:items[A(x,'itemId')]})).filter(x=>x.it)}));
-  const grp=s=>[...s.children].filter(x=>x.nodeName==='Skill').map(k=>({label:clean(A(k,'label')),slot:A(k,'slot'),on:A(k,'enabled')!=='false',act:+A(k,'mainActiveSkill')||1,src:(A(k,'source').match(/^Item:\d+:([^,]+)/)||[])[1]||'',gems:[...k.querySelectorAll('Gem')].filter(g=>A(g,'nameSpec')).map(g=>({n:clean(A(g,'nameSpec')),lv:A(g,'level'),q:+A(g,'quality'),on:A(g,'enabled')!=='false',sup:/SupportGem/.test(A(g,'gemId'))||/^Support/.test(A(g,'skillId'))}))}));
+  const grp=s=>[...s.children].filter(x=>x.nodeName==='Skill').map(k=>({label:clean(A(k,'label')),slot:A(k,'slot'),on:A(k,'enabled')!=='false',act:+A(k,'mainActiveSkill')||1,src:(A(k,'source').match(/^Item:\d+:([^,]+)/)||[])[1]||'',gems:[...k.querySelectorAll('Gem')].filter(g=>A(g,'nameSpec')).map(g=>({id:A(g,'gemId').split('/').pop(),n:clean(A(g,'nameSpec')),lv:A(g,'level'),q:+A(g,'quality'),on:A(g,'enabled')!=='false',sup:/SupportGem/.test(A(g,'gemId'))||/^Support/.test(A(g,'skillId'))}))}));
   const sk=root.querySelector('Skills');
   let skillSets=[...root.querySelectorAll('Skills > SkillSet')].map((s,i)=>({id:A(s,'id'),title:clean(A(s,'title'))||'Set '+(i+1),groups:grp(s)}));
   if(!skillSets.length&&sk)skillSets=[{id:'1',title:'Set 1',groups:grp(sk)}];
@@ -271,7 +271,7 @@ trap:()=>f('M5 31C5 5 43 5 43 31h-6C36 15 12 15 11 31z',D)+f('M9 29l4-9 3 7 4-10
 const T2A={'Body Armour':'body',Boots:'boot',Gloves:'glove',Helmet:'helm',Amulet:'amulet',Belt:'belt',Ring:'ring',Bow:'bow',Buckler:'buckler',Charm:'charm',Claw:'claw','Crest Shield':'shield','Tower Shield':'shield',Targe:'shield',Crossbow:'crossbow',Dagger:'dagger',Flail:'flail',Flask:'flask',Focus:'focus',Jewel:'jewel','One Hand Axe':'axe','Two Hand Axe':'axe','One Hand Mace':'mace','Two Hand Mace':'mace','One Hand Sword':'sword','Two Hand Sword':'sword',"Prospero's Coin":'coin',Quarterstaff:'staff',Staff:'staff','Fishing Rod':'staff',Quiver:'quiver',Sceptre:'sceptre',Spear:'spear',Talisman:'charm',Trap:'trap',Wand:'wand'};
 const DE={'Body Armour':'Körperrüstung',Boots:'Stiefel',Gloves:'Handschuhe',Helmet:'Helm',Amulet:'Amulett',Belt:'Gürtel',Bow:'Bogen',Charm:'Talisman',Claw:'Klaue','Crest Shield':'Wappenschild','Tower Shield':'Turmschild',Crossbow:'Armbrust',Dagger:'Dolch',Flail:'Flegel',Flask:'Flakon',Focus:'Fokus',Jewel:'Juwel','One Hand Axe':'Einhandaxt','Two Hand Axe':'Zweihandaxt','One Hand Mace':'Einhandkolben','Two Hand Mace':'Zweihandkolben','One Hand Sword':'Einhandschwert','Two Hand Sword':'Zweihandschwert',Quarterstaff:'Kampfstab',Staff:'Stab',Quiver:'Köcher',Sceptre:'Zepter',Spear:'Speer',Trap:'Falle',Wand:'Zauberstab'};
 const IMG='https://repoe-fork.github.io/poe2/Art/2DItems/';
-let BASE=null,BL=[],AR=new Map,UA=new Map,SI=new Map,PR={u:{},rates:{}};
+let BASE=null,BL=[],AR=new Map,UA=new Map,SI=new Map,EX=new Map,PR={u:{},rates:{}};
 function baseOf(it){if(!BASE)return '';if(BASE.has(it.base))return it.base;const n=' '+it.name+' ';return BL.find(b=>n.includes(' '+b+' ')||n.includes(' '+b+"'"))||''}
 function artOf(it){
   if(it.rarity==='UNIQUE'||it.rarity==='RELIC'){const p=UA.get(it.name)||PR.u[it.name]?.icon;if(p)return /^https:/.test(p)?(p.startsWith('https://web.poecdn.com/')?p:''):IMG+p+'.webp';return ''}
@@ -282,8 +282,14 @@ const slotArt=n=>/^Weapon 2/.test(n)?'shield':/^Weapon/.test(n)?'sword':/^Helm/.
 function tint(t){for(const [r,c] of [[/ruby|life|garnet|flame|fire/,'#e0554f'],[/sapphire|mana|frost|cold/,'#4d8fe0'],[/emerald|jade|antidote/,'#3fb56e'],[/topaz|gold|amber|citrine/,'#e6b93e'],[/amethyst|chaos/,'#9a63dd'],[/diamond|pearl|thaw/,'#d4eef5']])if(r.test(t.toLowerCase()))return c;return '#7fa3a8'}
 const draw0=(it,slot)=>{const k=it&&T2A[typeOf(it)]||slotArt(slot);return `<svg viewBox="0 0 48 48" aria-hidden="true">${ART[k](tint(it?it.base+' '+it.name:''))}</svg>`};
 const FB=new Map;
-const pic=(it,slot)=>{const a=it&&artOf(it),d=draw0(it,slot);if(!a)return d;FB.set(a,d);return `<img src="${esc(a)}" alt="" referrerpolicy="no-referrer">`};
+const imgTag=(u,alt,cls='')=>{FB.set(u,alt);return `<img src="${esc(u)}" alt="" ${cls}referrerpolicy="no-referrer">`};
+/* Erst das Original, dann ein ähnliches Bild, zuletzt das gezeichnete Symbol */
+const pic=(it,slot)=>{const d=draw0(it,slot),a=it&&artOf(it);if(!a&&!(it&&it.rarity!=='UNIQUE'&&EX.has(baseOf(it))))return d;
+  const sim=a?imgTag(a,d,similar(it)?'data-sim="1" ':''):d,x=it.rarity!=='UNIQUE'&&it.rarity!=='RELIC'&&EX.get(baseOf(it));return x?imgTag(IMG+x+'.webp',sim):sim};
 addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&FB.has(t.getAttribute('src')))t.outerHTML=FB.get(t.getAttribute('src'))},true);
+let GI=new Map,GN=new Map;
+const gemPic=x=>{const g=GI.get(x.id)||GN.get(x.n),c={r:'#d9605a',g:'#4fb878',b:'#5b8fe0'}[g?.[3]]||'#8b959c',d=`<svg viewBox="0 0 48 48" aria-hidden="true">${ci(24,24,21,'#0b0e11')+ci(24,24,17,c)+f('M24 11l10 13-10 13-10-13z','#fff4')}</svg>`;
+  if(!g?.[2])return d;const a='https://repoe-fork.github.io/poe2/Art/'+g[2].split('/').map(encodeURIComponent).join('/')+'.webp';FB.set(a,d);return `<img src="${esc(a)}" alt="" loading="lazy" referrerpolicy="no-referrer">`};
 const similar=it=>it.rarity!=='UNIQUE'&&it.rarity!=='RELIC'&&!AR.get(baseOf(it))&&SI.has(baseOf(it));
 const price=it=>{const p=it.rarity==='UNIQUE'&&PR.u[it.name];if(!p||!(p.v>0))return '';const ex=p.v*(PR.rates.exalted||0);return p.v>=1||!ex?p.v.toLocaleString('de-DE',{maximumFractionDigits:1})+' Divine':(ex<10?ex.toLocaleString('de-DE',{maximumFractionDigits:1}):nf(ex))+' Exalted'};
 const DOLL=[['w1','Weapon 1','Waffe'],['he','Helmet','Helm'],['w2','Weapon 2','Nebenhand'],['bo','Body Armour','Rüstung'],['gl','Gloves','Handschuhe'],['am','Amulet','Amulett'],['bt','Boots','Stiefel'],['r1','Ring 1','Ring links'],['be','Belt','Gürtel'],['r2','Ring 2','Ring rechts']];
@@ -316,7 +322,7 @@ function draw(){
     const act=g.gems.filter(x=>!x.sup),head=act[g.act-1]||act[0],rest=g.gems.filter(x=>x!==head);
     const inf=x=>`<span>${[x.lv&&!x.sup?'Level '+esc(x.lv):'',x.q?nf(x.q)+' % Qualität':'',x.on?'':'aus'].filter(Boolean).join(', ')}</span>`;
     const isMain=i+1===B.main&&ss.id===(B.act.skillSets||ss.id);
-    return `<div class="card ${isMain?'main':''} ${g.on?'':'off'}"><h3>${esc(head?head.n:g.label||'Unterstützung')}</h3><p>${head?inf(head):''}${g.src?`<span>${head?', ':''}durch ${esc(g.src)}</span>`:''}${g.on?'':'<span> Deaktiviert</span>'}</p>${rest.length?`<ul>${rest.map(x=>`<li>${esc(x.n)} ${inf(x)}</li>`).join('')}</ul>`:''}</div>`}).join('')||'<p>In diesem Set sind keine Skills.</p>';
+    return `<div class="card ${isMain?'main':''} ${g.on?'':'off'}"><div class="gh">${head?gemPic(head):''}<div><h3>${esc(head?head.n:g.label||'Unterstützung')}</h3><p>${head?inf(head):''}${g.src?`<span>${head?', ':''}durch ${esc(g.src)}</span>`:''}${g.on?'':'<span> Deaktiviert</span>'}</p></div></div>${rest.length?`<ul>${rest.map(x=>`<li>${gemPic(x)}<div>${esc(x.n)} ${inf(x)}</div></li>`).join('')}</ul>`:''}</div>`}).join('')||'<p>In diesem Set sind keine Skills.</p>';
   treeShow(sp);
   $('notes').textContent=B.notes;$('notesBox').hidden=!B.notes;
 }
@@ -416,7 +422,8 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,.
 const ro=new ResizeObserver(paint);ro.observe(cv);
 const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
 getJ('tree.json').then(a=>{TN=new Map(a.map(n=>[n[0],n]));const s=spec;spec=null;treeShow(s)}).catch(()=>{$('tMsg').textContent='Der Baum konnte nicht geladen werden. Lade die Seite neu.'});
-getJ('bases.json').then(a=>{UA=new Map(a.find(x=>x[0]==='@unique')[1]);a=a.filter(x=>x[0]!=='@unique');BASE=new Map(a.flatMap(([t,b])=>b.map(n=>[n[0],t])));AR=new Map(a.flatMap(x=>x[1]).map(x=>[x[0],x[1]]));SI=new Map(a.flatMap(x=>x[1]).filter(x=>x[2]).map(x=>[x[0],x[2]]));BL=[...BASE.keys()].sort((x,y)=>y.length-x.length);if(B)draw()}).catch(()=>{});
+getJ('bases.json').then(a=>{UA=new Map(a.find(x=>x[0]==='@unique')[1]);a=a.filter(x=>x[0]!=='@unique');BASE=new Map(a.flatMap(([t,b])=>b.map(n=>[n[0],t])));AR=new Map(a.flatMap(x=>x[1]).map(x=>[x[0],x[1]]));EX=new Map(a.flatMap(x=>x[1]).filter(x=>x[3]).map(x=>[x[0],x[3]]));SI=new Map(a.flatMap(x=>x[1]).filter(x=>x[2]).map(x=>[x[0],x[2]]));BL=[...BASE.keys()].sort((x,y)=>y.length-x.length);if(B)draw()}).catch(()=>{});
+getJ('gems.json').then(a=>{GI=new Map(a.map(g=>[g[0],g]));GN=new Map(a.map(g=>[g[1],g]));if(B)draw()}).catch(()=>{});
 getJ('prices.json').then(p=>{PR=p;if(B)draw()}).catch(()=>{});
 
 /* ---------- Speichern und Verlauf ---------- */
@@ -548,7 +555,7 @@ $('hist').addEventListener('click',async e=>{const b=e.target.closest('[data-at]
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(await encode(XML));flash($('copy'),'Kopiert')}catch{flash($('copy'),'Kopieren nicht möglich')}});
 $('sets').addEventListener('change',e=>{sel[e.target.dataset.k]=e.target.value;const id=e.target.id;draw();$(id)?.focus()});
 $('view').addEventListener('click',e=>{
-  const b=e.target.closest('[data-i]');if(!b)return;const {it,pic:px}=shown[b.dataset.i],ty=typeOf(it);$('dSim').hidden=!similar(it)||!px.includes('<img');$('dPic').innerHTML=px.replace(/<small.*/,'');
+  const b=e.target.closest('[data-i]');if(!b)return;const {it,pic:px}=shown[b.dataset.i],ty=typeOf(it);const im=b.querySelector('img,svg');$('dSim').hidden=!im?.dataset.sim;$('dPic').innerHTML=im?.outerHTML||'';
   $('dlg').className=it.rarity;$('dName').textContent=it.name;$('dBase').textContent=it.base;$('dInfo').textContent=[DE[ty]||ty,...it.info].filter(Boolean).join(', ');
   const pr=price(it);$('dPrice').textContent=pr?'Ab etwa '+pr:'';$('dPrice').title=PR.league||'';$('dMods').innerHTML=it.mods.map(m=>`<li class="${m.k}">${esc(m.t)}</li>`).join('')||'<li class="imp">Keine Eigenschaften</li>';
   $('dlg').showModal();
