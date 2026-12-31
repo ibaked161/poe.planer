@@ -33,7 +33,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .UNIQUE,.RELIC{--r:var(--unique)}.RARE{--r:var(--rare)}.MAGIC{--r:var(--magic)}.NORMAL{--r:var(--normal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="lang.js?v=202612311313"></script>
+<script src="lang.js?v=202612311325"></script>
 </head>
 <body>
 <style>
@@ -205,7 +205,7 @@ dl{margin:0}
 <div class="w treebox"><section class="card"><h2 class="fh"><button data-f="baum" aria-expanded="true">Passivbaum<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2>
 <div class="tb"><p id="tMsg">Baum wird geladen</p><button id="zi" aria-label="Vergrößern">+</button><button id="zo" aria-label="Verkleinern">−</button><button id="zf">Ganzer Build</button><button id="za">Aszendenz</button></div>
 <canvas id="cv" role="img" aria-label="Passivbaum mit den gewählten Knoten. Die wichtigen Knoten stehen darunter als Liste."></canvas>
-<div class="leg" id="leg" hidden><span style="--c:#50e5b3">hast du</span><span style="--c:#ffb44a">noch nehmen</span><span style="--c:#f97774">zurücksetzen</span></div><div id="nInfo" aria-live="polite"></div><div id="nList"></div></section></div>
+<div class="leg" id="leg" hidden><span style="--c:#50e5b3">hast du</span><span style="--c:#ffb44a">noch nehmen</span><span style="--c:#f97774">zurücksetzen</span></div><div id="nInfo" aria-live="polite"></div><div id="todo"></div><div id="nList"></div></section></div>
 
 <style>
 .skills{padding-block:12px}.skills>section:not(.fold){padding-top:16px}.skills>.fold{background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:16px}
@@ -236,9 +236,11 @@ dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 .cp{height:92px;display:grid;place-items:center;margin-top:6px}.cp img{max-width:88px;max-height:92px;object-fit:contain}.cp svg{width:64px;height:64px}
 #cBody h4{font-size:15px;font-weight:600;color:var(--ink);text-align:left;margin:18px 0 2px}#cBody .vs{grid-template-columns:4.750rem minmax(0,1fr) 4.750rem;align-items:center}#cBody .vs b:first-child{text-align:left}
 .vp{cursor:pointer}.vd{width:100%;min-height:44px;margin-top:6px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;justify-content:flex-start;font-size:14px;font-weight:400;text-align:left;background:none;border:0;color:var(--mute);position:relative;padding-right:30px}.vd i{font-style:normal}.vd b{font-weight:600}.vd .hi{color:var(--acc)}.vd .hi2{color:#ffcf8a}.vd svg{position:absolute;right:6px;top:50%;width:18px;height:18px;margin-top:-9px}
+#todo button{display:block;width:100%;height:auto;text-align:left;font-weight:400;font-size:15px;line-height:1.450;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+#todo b{display:block;color:var(--ink);font-weight:600;font-size:16px}#todo span{display:block}#todo summary span{display:inline}#todo em{font-style:normal;color:var(--acc)}#todo em.w{color:#ffcf8a}#todo i{font-style:normal;margin:0 6px}#todo small{display:block;color:#ffcf8a;font-size:14px}#todo button p{margin:4px 0 0}#todo h4{font-size:15px;font-weight:600;margin:6px 0 0;grid-column:1/-1}#todo .tn{color:var(--mute);font-size:14px;margin:0;grid-column:1/-1}#todo .far{opacity:.720}
 dialog button{width:100%}#dCmp{margin-bottom:10px}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311313</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311325</div></footer>
 <dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dCmp" hidden>Mit Wunsch-Build vergleichen</button><button id="dClose">Schließen</button></dialog>
 
 <dialog id="cmp" aria-labelledby="cSlot"><div class="cn"><button id="cPrev" aria-label="Voriges Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button><h2 id="cSlot"></h2><button id="cNext" aria-label="Nächstes Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></div><div id="cScroll"><div id="cHead"></div><div id="cBody"></div></div><button id="cClose">Schließen</button></dialog>
@@ -495,6 +497,19 @@ function sayNode(n){
   if(!n){b.textContent='Tippe auf einen Knoten, um zu sehen, was er gibt.';return paint()}
   const i=need.has(n[0])&&goalSpec?info(n,goalSpec):info(n);b.innerHTML=`<b>${esc(i.name)}</b>${esc(i.st.join('\n')||'Keine eigenen Werte')}\n<span>${need.has(n[0])?'Fehlt dir noch zum Wunsch-Build':drop.has(n[0])?'Hat der Wunsch-Build nicht, zurücksetzen':on.has(n[0])?'Gewählt':'Nicht gewählt'}</span>`;paint();
 }
+/* Dauerhafte Belohnungen: Knoten, Akt (0 = Endgame), Gebiet, Gebietslevel, wie man sie bekommt */
+const QUEST=[[34570,1,"Clearfell",2,"Beira of the Rotten Pack besiegen","Kill Beira of the Rotten Pack"],[46213,1,"Freythorn",11,"The King in the Mists besiegen, dann den Schädel benutzen","Kill The King in the Mists, then use the skull"],[17386,1,"Ogham Manor",15,"Candlemass, the Living Rite besiegen","Kill Candlemass, the Living Rite"],[22820,2,"Valley of the Titans",21,"Kabala Clan Relic und Sun Clan Relic zum Altar bringen","Bring the Kabala and Sun Clan Relics to the altar"],[49308,2,"The Spires of Deshar",30,"Den Schrein der Sisters of Garukhan benutzen","Use the Sisters of Garukhan shrine"],[52660,3,"The Venom Crypts",35,"Corpse-snake Venom aus einer Leiche holen und zu Servi bringen","Take the Corpse-snake Venom from a corpse to Servi"],[49123,3,"Jiquani's Machinarium",37,"Blackjaw, the Remnant besiegen","Kill Blackjaw, the Remnant"],[14354,3,"The Azak Bog",40,"Ignagduk, the Bog Witch besiegen, dann den Schädel benutzen","Kill Ignagduk, the Bog Witch, then use the skull"],[61963,4,"Whakapanu Island",46,"Great White One besiegen und die Shark Fin zu Kaimana bringen","Kill the Great White One and bring the Shark Fin to Kaimana"],[64768,4,"Abandoned Prison",46,"Schlüssel im Gefängnis finden und damit die Statue in der Kapelle benutzen","Find the key in the prison, then use the statue in the chapel"],[9654,4,"Eye of Hinekora",46,"Am Ende des Gebiets Navali die Ehre erweisen","Pay respects to Navali near the end of the area"],[7855,4,"Halls of the Dead",47,"Die Prüfung von Ngamahu abschließen","Complete the Test of Ngamahu"],[61559,4,"Halls of the Dead",47,"Die Prüfung von Tasalio abschließen","Complete the Test of Tasalio"],[30762,4,"Halls of the Dead",47,"Die Prüfung von Tawhoa abschließen","Complete the Test of Tawhoa"],[48343,5,"The Cisterns",55,"Mit Elwynian reden, die Roach Nests am Waterwheel zerstören, dann das Fläschchen trinken","Talk to Elwynian, destroy the Roach Nests on the Waterwheel, then drink the vial"],[55625,5,"Blighted Crypt",58,"Heart of the Blight zerstören, dann den Schädel benutzen","Destroy the Heart of the Blight, then use the skull"],[7753,0,"Expedition",78,"Verisium Remnant mit zehn Runenplätzen suchen, diesen Boon wählen, alle Wellen schaffen","Find a Verisium Remnant with ten rune slots, choose this boon and clear all waves"],[44745,0,"Expedition",78,"Verisium Remnant mit zehn Runenplätzen suchen, diesen Boon wählen, alle Wellen schaffen","Find a Verisium Remnant with ten rune slots, choose this boon and clear all waves"],[57906,0,"Expedition",78,"Verisium Remnant mit zehn Runenplätzen suchen, diesen Boon wählen, alle Wellen schaffen","Find a Verisium Remnant with ten rune slots, choose this boon and clear all waves"]];
+function drawTodo(){
+  const T=$('todo');if(!TN||!spec||sample||VW||!B){T.innerHTML='';return}
+  const have=new Set(spec.ids),miss=QUEST.filter(q=>TN.has(q[0])&&!have.has(q[0])),en=LANG==='en',lv=+B.level||0;
+  const row=q=>{const n=TN.get(q[0]),w=goalSpec?.vars?.[q[0]],far=q[1]&&q[3]>lv+3,op=n[8]||[];
+    return `<button data-n="${n[0]}" class="${far?'far':''}"><b>${esc(n[4])}</b><span data-raw>${op.length?op.map(o=>`<em${w===o[0]?' class="w"':''}>${esc(o[2].join(', '))}</em>`).join(`<i>${en?'or':'oder'}</i>`):`<em>${esc(n[5].join(', '))}</em>`}${w&&op.some(o=>o[0]===w)?`<small>${en?'The target build uses the highlighted one':'Der Wunsch-Build nutzt das Markierte'}</small>`:''}</span><p data-raw>${esc(q[1]?(en?'Act ':'Akt ')+q[1]+', '+q[2]+' (Level '+q[3]+')':(en?'Expedition from area level ':'Expedition ab Gebietslevel ')+q[3])}<br>${esc(en?q[5]:q[4])}</p></button>`};
+  const a=miss.filter(q=>q[1]),z=miss.filter(q=>!q[1]),all=QUEST.length;
+  const h=miss.length?(a.length?a.map(row).join(''):'<p class="tn">Aus der Kampagne hast du alles.</p>')+(z.length?'<h4>Erst im Endgame</h4>'+z.map(row).join(''):'')+'<p class="tn">Stand ist dein letzter Code. Verpasst ist nichts, du kannst jederzeit zurückreisen.</p>':'<p class="tn">Du hast alle dauerhaften Belohnungen.</p>';
+  T.innerHTML=`<details class="grp" data-g="todo" ${FOLD['g:todo']===1?'':'open'}><summary>Quest-Belohnungen noch zu holen<span>${miss.length}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></summary><div>${h}</div></details>`;
+}
+$('todo').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)goNode(+b.dataset.n)});
+$('todo').addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g)keepFold('g:'+g,e.target.open?0:1)},true);
 function treeShow(sp){
   const old=spec;spec=sp||null;if(!TN||!sp)return;
   on=new Set(sp.ids);vis=[...TN.values()].filter(n=>!n[6]||n[6]===B.asc);
@@ -504,6 +519,7 @@ function treeShow(sp){
   $('tMsg').textContent=sample?'Der Beispiel-Build hat keinen Passivbaum.':`${al.filter(n=>!n[6]&&n[3]<5).length} Passivpunkte, ${asc.length} in der Aszendenz`+(sp.ver&&sp.ver!=='1_0'?`. Der Build nutzt den älteren Baum ${sp.ver.replace('_','.')}, einzelne Knoten können abweichen.`:miss?`. ${miss} Knoten sind unbekannt.`:'');
   const grp=[['Aszendenz',asc.filter(n=>n[3]===2)],['Schlüsselknoten',al.filter(n=>n[3]===3)],['Große Knoten',al.filter(n=>n[3]===2&&!n[6])],['Belohnungen aus Quests',al.filter(n=>n[3]===7)]];
   $('nList').innerHTML=sample?'':grp.filter(g=>g[1].length).map(([t,a])=>`<details class="grp" data-g="${t}" ${FOLD['g:'+t]===0?'open':''}><summary>${t}<span>${a.length}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></summary><div>`+a.map(n=>{const i=info(n);return `<button data-n="${n[0]}"><b>${esc(i.name)}</b>${esc(i.st.join('\n'))}</button>`}).join('')+'</div></details>').join('');
+  drawTodo();
   if(old!==sp){pick=null;$('nInfo').textContent='Tippe auf einen Knoten, um zu sehen, was er gibt.';fit(sample?vis.map(n=>n[0]):sp.ids)}else paint();
 }
 const zoom=(f,x=cv.clientWidth/2,y=cv.clientHeight/2)=>{const z=Math.max(.008,Math.min(.6,V.z*f)),dx=x-cv.clientWidth/2,dy=y-cv.clientHeight/2;V.x+=dx/V.z-dx/z;V.y+=dy/V.z-dy/z;V.z=z;paint()};
@@ -531,7 +547,7 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(()=>later2&&cv.clientWidth?fit(later2):paint());ro.observe(cv);
-const VER='202612311313',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202612311325',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
@@ -836,7 +852,7 @@ async function drawWay(){
     H.push(sect('Skills',li.length?`${li.length} von ${li.length+okN.length} offen`:'',(li.length?`${li.some(x=>x.w<200)?'<p class="hint">Du brauchst nicht gleich alle Supports. Setz die oberen zuerst ein, sobald ein Skill Platz hat.</p>':''}`+listOf(li.sort((a,b)=>a.w-b.w)):'')+(okN.length?`<p class="hint">Passt schon: ${esc(okN.join(', '))}</p>`:'')+(extra.length?`<p class="hint">Nutzt der Wunsch-Build nicht: ${esc(extra.join(', '))}</p>`:''),opened.Skills));
   }
   /* Passivbaum */
-  need=new Set;drop=new Set;goalSpec=gt||null;
+  need=new Set;drop=new Set;goalSpec=gt||null;drawTodo();
   if(TN&&gt&&mt){
     const K=i=>TN.get(i),plain=i=>K(i)&&!K(i)[6]&&K(i)[3]<5,A=new Set(mt.ids),T=new Set(gt.ids);
     const add=gt.ids.filter(i=>plain(i)&&!A.has(i)),del=mt.ids.filter(i=>plain(i)&&!T.has(i));
