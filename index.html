@@ -33,7 +33,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .UNIQUE,.RELIC{--r:var(--unique)}.RARE{--r:var(--rare)}.MAGIC{--r:var(--magic)}.NORMAL{--r:var(--normal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="lang.js?v=202612311555"></script>
+<script src="lang.js?v=202612311559"></script>
 </head>
 <body>
 <style>
@@ -104,7 +104,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 @media(min-width:860px){.cols{grid-template-columns:1.15fr 1fr}}
 .doll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;grid-template-areas:"w1 he w2" "w1 bo w2" "gl am bt" "r1 be r2"}
 .slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:108px;padding:8px 5px;border:1px solid color-mix(in srgb,var(--r,var(--line)) 38%,var(--line));background:color-mix(in srgb,var(--r,var(--panel)) 7%,var(--panel));color:var(--r,var(--mute));font-size:14px;line-height:1.15;text-align:center;overflow-wrap:anywhere;hyphens:auto}
-.slot img{width:76px;height:76px;object-fit:contain;flex:none}#doll [style*=':w'] img{width:88px;height:150px}.more .slot img{width:56px;height:56px}.slot svg{width:56px;height:56px;flex:none}#doll [style*=':w'] svg{width:84px;height:84px}.slot:disabled svg{filter:grayscale(1);opacity:.35}.more .slot svg{width:42px;height:42px}
+.slot img{width:76px;height:76px;object-fit:contain;flex:none}.doll [style*=':w'] img{width:88px;height:150px}.more .slot img{width:56px;height:56px}.slot svg{width:56px;height:56px;flex:none}.doll [style*=':w'] svg{width:84px;height:84px}.slot:disabled svg{filter:grayscale(1);opacity:.35}.more .slot svg{width:42px;height:42px}
 .slot:disabled{cursor:default;opacity:.65}
 .more{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}
 .more .slot{min-height:56px}.more small{color:var(--mute);font-size:13px}
@@ -172,7 +172,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 #vs h4{font-size:15px;font-weight:600;margin:18px 0 4px}#vs .vk b{color:var(--ink);font-weight:600}
 .sk{border-bottom:1px solid #1d2227}.sk summary{display:flex;align-items:center;gap:12px;min-height:58px;cursor:pointer;list-style:none}.sk summary::-webkit-details-marker{display:none}.sk summary>img,.sk summary>svg:first-child{width:36px;height:36px;border-radius:6px;object-fit:contain;flex:none}.sk summary b{flex:1;min-width:0;font-weight:600}.sk em{font-style:normal;font-size:14px;color:#ffcf8a;white-space:nowrap}.sk em.ok{color:var(--acc)}.sk em.no{color:var(--mute)}.sk summary>svg:last-child{width:20px;height:20px;color:var(--mute);flex:none;transition:transform .18s}.sk[open]>summary>svg:last-child{transform:rotate(180deg)}
 .sk>div{padding:0 0 14px 48px}.sl{color:var(--mute);font-size:15px;margin:0 0 8px}.sp h5{font-size:14px;font-weight:600;margin:10px 0 2px;color:var(--mute)}.sp:first-child h5{margin-top:0}.sp ul{list-style:none;margin:0;padding:0}.sp li{padding:3px 0 3px 22px;position:relative}.sp li::before{position:absolute;left:2px;font-weight:700}.sp.add li::before,.sp.sel li::before{content:"+";color:#ffcf8a}.sp.sel li{color:var(--mute)}.sp.out li::before{content:"−";color:var(--bad)}.sp.ok li::before{content:"✓";color:var(--acc)}.sp.ok li{color:var(--mute)}
-#vs .slot{min-height:96px}#vs .slot img{width:60px;height:60px}#vs .slot svg{width:48px;height:48px}
+:is(#vs,#eqDuo) .slot{min-height:96px}:is(#vs,#eqDuo) .slot img{width:60px;height:60px}:is(#vs,#eqDuo) .slot svg{width:48px;height:48px}
 .vn{border:1px dashed var(--line);border-radius:8px;color:var(--mute);display:grid;place-items:center;font-size:14px;padding:10px;text-align:center}
 .vl{background:var(--panel);border-radius:8px;padding:10px 12px;font-size:15px}.vl p{color:var(--mute);font-size:14px}.vl ul{list-style:none;margin:0;padding:0}.vl li{padding:3px 0;color:var(--mute)}.vl li.x{color:var(--ink)}.vl button{all:unset;cursor:pointer;display:block;width:100%;padding:5px 0}.vl button:focus-visible{outline:3px solid var(--acc)}
 .vk{color:var(--mute);font-size:14px;margin:0 0 10px}
@@ -180,7 +180,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 <div class="w" id="vsBox" hidden><section class="card"><h2 class="fh"><button data-f="vs" aria-expanded="true">Gegenüberstellung<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div class="vh" id="vsHead"></div><div id="vs"></div></section></div>
 <div class="w" id="histBox" hidden><section class="card"><h2 class="fh"><button data-f="verlauf" aria-expanded="true">Verlauf<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div id="hist"></div></section></div>
 <div class="w cols">
-<section class="card"><h2 class="fh"><button data-f="items" aria-expanded="true">Ausrüstung<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div class="doll" id="doll"></div><div class="more" id="more"></div></section>
+<section class="card"><h2 class="fh"><button data-f="items" aria-expanded="true">Ausrüstung<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div class="sw3" id="eqSw" role="group" aria-label="Ansicht" hidden><button data-m="cmp">Vergleich</button><button data-m="me">Meine</button><button data-m="his">Seine</button></div><div id="eqDuo" hidden></div><div id="eqHis" hidden><div class="doll"></div><div class="more"></div></div><div class="doll" id="doll"></div><div class="more" id="more"></div></section>
 
 <style>
 dl{margin:0}
@@ -205,7 +205,7 @@ dl{margin:0}
 .cvw{position:relative}#nInfo:empty{display:none}#nInfo{position:absolute;left:8px;right:8px;bottom:8px;max-height:58%;overflow-y:auto;overscroll-behavior:contain;background:#12161bfa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;white-space:pre-line;display:flex;gap:12px;align-items:flex-start;line-height:1.400;font-size:15px}
 #nInfo>div{min-width:0;flex:1}#nInfo b{display:block;font-size:17px;padding-right:36px}#nInfo span{color:var(--mute)}#nInfo button{position:absolute;right:2px;top:2px;width:44px;height:44px;padding:0;background:none;border:0;color:var(--mute);display:grid;place-items:center}#nInfo button svg{width:20px;height:20px}
 #nHint{color:var(--mute);font-size:14px;margin:10px 0 12px}
-.ni{flex:none;width:44px;height:44px;border-radius:50%;background-image:url(icons.webp?v=202612311555);background-size:2600% auto;border:2px solid var(--line)}
+.ni{flex:none;width:44px;height:44px;border-radius:50%;background-image:url(icons.webp?v=202612311559);background-size:2600% auto;border:2px solid var(--line)}
 
 .grp{border-top:1px solid var(--line)}.grp summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-weight:600;list-style:none}.grp summary::-webkit-details-marker{display:none}.grp summary span{margin-left:auto;color:var(--mute);font-weight:500;font-size:14px}.grp>div{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));padding-bottom:14px}
 #nList button{text-align:left;background:var(--panel);white-space:pre-line;font-weight:400;font-size:14px;color:var(--mute);line-height:1.4}
@@ -219,20 +219,21 @@ dl{margin:0}
 
 <style>
 .skills{padding-block:12px}.skills>section:not(.fold){padding-top:16px}.skills>.fold{background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:16px}
-#duoSw{display:flex;gap:4px;padding:4px;background:var(--panel);border-radius:10px;margin-bottom:12px}#duoSw[hidden]{display:none}#duoSw button{flex:1;justify-content:center;background:none;border:0;border-radius:7px;color:var(--mute);min-height:44px}#duoSw [aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:700}
-#duo{display:grid;gap:12px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}#duo[hidden],#skills[hidden]{display:none}#duo>.dl{grid-column:1/-1;color:var(--mute);font-size:15px;margin:0}#duo .card{padding:14px 12px}#duo h3{font-size:18px;font-weight:600;margin:0}#duo .gh{margin-bottom:10px}#duo .gh>img,#duo .gh>svg{width:44px;height:44px}
+.sw3{display:flex;gap:4px;padding:4px;background:var(--panel);border-radius:10px;margin-bottom:12px}.sw3[hidden]{display:none}.sw3 button{flex:1;justify-content:center;background:none;border:0;border-radius:7px;color:var(--mute);min-height:44px}.sw3 [aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:700}
+#duo{display:grid;gap:12px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}#duo[hidden],.skl[hidden],.doll[hidden],.more[hidden]{display:none}#duo>.dl{grid-column:1/-1;color:var(--mute);font-size:15px;margin:0}#duo .card{padding:14px 12px}#duo h3{font-size:18px;font-weight:600;margin:0}#duo .gh{margin-bottom:10px}#duo .gh>img,#duo .gh>svg{width:44px;height:44px}
+.ea{color:var(--acc);font-weight:600}.eb{color:#ffcf8a}
 .dg{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.dg>*{min-width:0;padding:6px 8px;background:var(--panel)}.dg>.dh{border-radius:8px 8px 0 0;padding-top:9px;font-size:14px;line-height:1.350}.dg>.dh b{display:block;font-weight:600;color:var(--acc)}.dg>.dh:nth-child(2) b{color:#ffcf8a}.dg>.dh span{color:var(--mute);display:block}.dg>.dh i{font-style:normal;color:var(--ink);font-weight:600;display:block}.dg>.dz{border-radius:0 0 8px 8px;padding:0 0 6px}
 .ds{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.250;overflow-wrap:break-word}.ds>div{min-width:0;flex:1}.ds>img,.ds>svg{width:28px;height:28px;flex:none;border-radius:50%;object-fit:contain}.ds.eq{color:var(--acc)}.ds.eq>img,.ds.eq>svg{box-shadow:0 0 0 2px var(--acc)}.ds.nw{color:#ffcf8a;font-weight:500}.ds.nw>img,.ds.nw>svg{box-shadow:0 0 0 2px #ffb44a}
-#skills{display:grid;gap:12px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-#skills h3{font-size:18px;font-weight:600;margin-bottom:4px}
-#skills .main h3::after{content:"Hauptskill";margin-left:8px;font-size:13px;background:var(--acc);color:var(--on);border-radius:3px;padding:2px 7px;vertical-align:middle}
-html[lang=en] #skills .main h3::after{content:"Main skill"}
-#skills .off{opacity:.6}
-#skills ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line)}
-#skills li{padding:4px 0;display:flex;align-items:center;gap:10px}#skills li>img,#skills li>svg{width:34px;height:34px;flex:none;border-radius:50%;object-fit:contain}.gh{display:flex;align-items:center;gap:12px;margin-bottom:8px}.gh>img,.gh>svg{width:56px;height:56px;flex:none;border-radius:8px;object-fit:contain}#skills span{color:var(--mute);font-size:15px;font-weight:400}
+.skl{display:grid;gap:12px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.skl h3{font-size:18px;font-weight:600;margin-bottom:4px}
+.skl .main h3::after{content:"Hauptskill";margin-left:8px;font-size:13px;background:var(--acc);color:var(--on);border-radius:3px;padding:2px 7px;vertical-align:middle}
+html[lang=en] .skl .main h3::after{content:"Main skill"}
+.skl .off{opacity:.6}
+.skl ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line)}
+.skl li{padding:4px 0;display:flex;align-items:center;gap:10px}.skl li>img,.skl li>svg{width:34px;height:34px;flex:none;border-radius:50%;object-fit:contain}.gh{display:flex;align-items:center;gap:12px;margin-bottom:8px}.gh>img,.gh>svg{width:56px;height:56px;flex:none;border-radius:8px;object-fit:contain}.skl span{color:var(--mute);font-size:15px;font-weight:400}
 #notes{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch}
 </style>
-<div class="skills w" id="skillsBox"><section><h2 class="fh"><button data-f="skills" aria-expanded="true">Skills<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div id="duoSw" role="group" aria-label="Ansicht" hidden><button data-duo="1">Vergleich</button><button data-duo="0">Nur meine</button></div><div id="duo" hidden></div><div id="skills"></div></section></div>
+<div class="skills w" id="skillsBox"><section><h2 class="fh"><button data-f="skills" aria-expanded="true">Skills<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div class="sw3" id="skSw" role="group" aria-label="Ansicht" hidden><button data-m="cmp">Vergleich</button><button data-m="me">Meine</button><button data-m="his">Seine</button></div><div id="duo" hidden></div><div class="skl" id="skHis" hidden></div><div class="skl" id="skills"></div></section></div>
 <div class="w" id="notesBox"><section class="card"><h2 class="fh"><button data-f="notizen" aria-expanded="true">Notizen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><p id="notes"></p></section></div>
 </main>
 
@@ -254,7 +255,7 @@ dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 #todo b{display:block;color:var(--ink);font-weight:600;font-size:16px}#todo span{display:block}#todo summary span{display:inline}#todo em{font-style:normal;color:var(--acc)}#todo em.w{color:#ffcf8a}#todo i{font-style:normal;margin:0 6px}#todo small{display:block;color:#ffcf8a;font-size:14px}#todo button p{margin:4px 0 0}#todo h4{font-size:15px;font-weight:600;margin:6px 0 0;grid-column:1/-1}#todo .tn{color:var(--mute);font-size:14px;margin:0;grid-column:1/-1}#todo .far{opacity:.720}
 dialog button{width:100%}#dCmp{margin-bottom:10px}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}#dBasis:empty{display:none}#dBasis{margin:0 0 14px}#dBasis p{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}#dBasis span{color:var(--mute);text-align:left}#dBasis b{font-weight:600}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311555</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311559</div></footer>
 <dialog id="dlg" tabindex="-1" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><div id="dBasis"></div><ul id="dMods"></ul><button id="dCmp" hidden>Mit Wunsch-Build vergleichen</button><button id="dClose">Schließen</button></dialog>
 
 <dialog id="cmp" aria-labelledby="cSlot"><div class="cn"><button id="cPrev" aria-label="Voriges Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button><h2 id="cSlot"></h2><button id="cNext" aria-label="Nächstes Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></div><div id="cScroll"><div id="cHead"></div><div id="cBody"></div></div><button id="cClose">Schließen</button></dialog>
@@ -404,6 +405,17 @@ let WB=new Map,PAIRS=[],WIT=[];
 let CUR=null,B=null,XML='',sel={},shown=[],sample=false;
 const cur=k=>B[k].find(x=>x.id===sel[k])||B[k][0];
 const slotBtn=(it,label,extra,area)=>{shown.push({it,pic:extra});return `<button class="slot ${it.rarity}" data-i="${shown.length-1}" ${area?`style="grid-area:${area}"`:''} aria-label="${esc(label+': '+it.name)}">${extra}<span>${esc(it.name)}</span></button>`};
+const eqHtml=(slots,jw)=>{const known=DOLL.map(d=>d[1]);return[
+  DOLL.map(([a,n,l])=>{const s=slots.find(x=>x.name===n);return s?slotBtn(s.it,l,pic(s.it,n),a):`<button class="slot" disabled style="grid-area:${a}">${pic(null,n)}<span>${l} leer</span></button>`}).join(''),
+  slots.filter(s=>!known.includes(s.name)).concat((jw||[]).map(it=>({name:'Jewel',it}))).map(s=>slotBtn(s.it,de(s.name),pic(s.it,s.name)+`<small>${esc(de(s.name))}</small>`)).join('')]};
+function skHtml(P,ss){
+  return (ss?.groups||[]).map((g,i)=>{
+    if(!g.gems.length)return '';
+    const act=g.gems.filter(x=>!x.sup),head=act[g.act-1]||act[0],rest=g.gems.filter(x=>x!==head);
+    const inf=x=>`<span>${[x.lv&&!x.sup?'Level '+esc(x.lv):'',x.q?nf(x.q)+' % Qualität':'',x.on?'':'aus'].filter(Boolean).join(', ')}</span>`;
+    const isMain=i+1===P.main&&ss.id===(P.act.skillSets||ss.id);
+    return `<div class="card ${isMain?'main':''} ${g.on?'':'off'}"><div class="gh">${head?gemPic(head):''}<div><h3>${esc(head?head.n:g.label||'Unterstützung')}</h3><p>${head?inf(head):''}${g.src?`<span>${head?', ':''}durch ${esc(g.src)}</span>`:''}${g.on?'':'<span> Deaktiviert</span>'}</p></div></div>${rest.length?`<ul>${rest.map(x=>`<li>${gemPic(x)}<div>${esc(x.n)} ${inf(x)}</div></li>`).join('')}</ul>`:''}</div>`}).join('')||'<p>In diesem Set sind keine Skills.</p>';
+}
 function draw(){
   shown=[];PAIRS=[];
   $('cls').textContent=CUR?.e.char||(VW&&getWish().find(x=>x.id===VW)?.name)||(B.asc&&B.asc!=='None'?B.asc:B.cls||'Build');
@@ -411,9 +423,8 @@ function draw(){
   $('sub').textContent=[CUR?.e.char&&B.asc!=='None'?B.asc:'',B.asc&&B.asc!=='None'?B.cls:'','Level '+B.level,VW?'Wunsch-Build':sample?'nur ein Beispiel mit erfundenen Werten':CUR&&CUR.at<CUR.e.hist.length-1?'älterer Stand vom '+when(CUR.e.hist[CUR.at].t):''].filter(Boolean).join(', ');
   $('copy').hidden=sample;headState();
   $('sets').innerHTML=[['itemSets','Ausrüstung'],['skillSets','Skills'],['specs','Passivbaum']].filter(([k])=>B[k].length>1).map(([k,l])=>`<label>${l}<select id="s-${k}" data-k="${k}">${B[k].map(x=>`<option value="${esc(x.id)}" ${x===cur(k)?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label>`).join('');
-  const slots=cur('itemSets')?.slots||[],known=DOLL.map(d=>d[1]);
-  $('doll').innerHTML=DOLL.map(([a,n,l])=>{const s=slots.find(x=>x.name===n);return s?slotBtn(s.it,l,pic(s.it,n),a):`<button class="slot" disabled style="grid-area:${a}">${pic(null,n)}<span>${l} leer</span></button>`}).join('');
-  $('more').innerHTML=slots.filter(s=>!known.includes(s.name)).concat((sp?.jewels||[]).map(it=>({name:'Jewel',it}))).map(s=>slotBtn(s.it,de(s.name),pic(s.it,s.name)+`<small>${esc(de(s.name))}</small>`)).join('');
+  const slots=cur('itemSets')?.slots||[];
+  [$('doll').innerHTML,$('more').innerHTML]=eqHtml(slots,sp?.jewels);
   const S=B.stats,has=k=>Number.isFinite(S[k]);
   const dps=['FullDPS','CombinedDPS','TotalDPS'].find(k=>S[k]>0);
   const mg=B.skillSets.find(x=>x.id===B.act.skillSets)||B.skillSets[0],mm=mg?.groups[B.main-1],ma=mm?.gems.filter(x=>!x.sup)||[],mainName=(ma[mm?.act-1]||ma[0])?.n;
@@ -424,12 +435,7 @@ function draw(){
     `<dl class="big">${big.map(([k,l])=>`<div><dt>${esc(l)}</dt><dd>${nf(S[k])}</dd></div>`).join('')}</dl><dl class="res">${res.map(([k,l,c])=>{const v=S[k+'Resist'];return `<div><dt>${l}</dt><i><b style="width:${Math.max(0,Math.min(100,v))}%;background:${c}"></b></i><dd>${nf(v)} %</dd></div>`}).join('')}</dl><dl>${list.map(([k,l])=>`<div class="st"><dt>${l}</dt><dd>${nf(S[k])}</dd></div>`).join('')}</dl><p class="note">Berechnet von Path of Building beim Export. Beim Wechseln der Sets ändern sich diese Werte nicht.</p>`
     :'<p class="note">Dieser Code enthält keine berechneten Werte.</p>';
   const ss=cur('skillSets'),gs=ss?.groups||[];
-  $('skills').innerHTML=gs.map((g,i)=>{
-    if(!g.gems.length)return '';
-    const act=g.gems.filter(x=>!x.sup),head=act[g.act-1]||act[0],rest=g.gems.filter(x=>x!==head);
-    const inf=x=>`<span>${[x.lv&&!x.sup?'Level '+esc(x.lv):'',x.q?nf(x.q)+' % Qualität':'',x.on?'':'aus'].filter(Boolean).join(', ')}</span>`;
-    const isMain=i+1===B.main&&ss.id===(B.act.skillSets||ss.id);
-    return `<div class="card ${isMain?'main':''} ${g.on?'':'off'}"><div class="gh">${head?gemPic(head):''}<div><h3>${esc(head?head.n:g.label||'Unterstützung')}</h3><p>${head?inf(head):''}${g.src?`<span>${head?', ':''}durch ${esc(g.src)}</span>`:''}${g.on?'':'<span> Deaktiviert</span>'}</p></div></div>${rest.length?`<ul>${rest.map(x=>`<li>${gemPic(x)}<div>${esc(x.n)} ${inf(x)}</div></li>`).join('')}</ul>`:''}</div>`}).join('')||'<p>In diesem Set sind keine Skills.</p>';
+  $('skills').innerHTML=skHtml(B,ss);
   treeShow(sp);
   drawFind();drawWay();
   $('notes').textContent=B.notes;$('notesBox').hidden=!B.notes;
@@ -456,7 +462,7 @@ const RAD=[30,30,52,80,58,90,46,46];
 /* Symbole aus dem Spiel: ein Sammelbild, einmal rund ausgeschnitten */
 const IC=56,ICN=26,ATT={str:585,dex:583,int:584};let sheet=null;
 const icOf=n=>n[3]===1&&spec?.attr[n[0]]&&on.has(n[0])?ATT[spec.attr[n[0]]]:n[9]??-1;
-{const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.beginPath();for(let i=0;i<im.width/IC*(im.height/IC);i++){const a=i%ICN*IC+IC/2,b=(i/ICN|0)*IC+IC/2;x.moveTo(a+IC/2,b);x.arc(a,b,IC/2,0,7)}x.clip();x.drawImage(im,0,0);sheet=c;paint()};im.src='icons.webp?v=202612311555'}
+{const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.beginPath();for(let i=0;i<im.width/IC*(im.height/IC);i++){const a=i%ICN*IC+IC/2,b=(i/ICN|0)*IC+IC/2;x.moveTo(a+IC/2,b);x.arc(a,b,IC/2,0,7)}x.clip();x.drawImage(im,0,0);sheet=c;paint()};im.src='icons.webp?v=202612311559'}
 const icon=n=>{const i=icOf(n);return i<0?'':`<i class="ni" style="background-position:${i%ICN/(ICN-1)*100}% ${(i/ICN|0)/(ICR-1)*100}%"></i>`},ICR=24;
 /* Werte kurz: „15% increased Damage“ wird „+15% Damage“ */
 const brev=t=>t.replace(/(\d[\d.]*)% increased /g,'+$1% ').replace(/(\d[\d.]*)% reduced /g,'−$1% ').replace(/^(\+\d[\d.]*%?) to /,'$1 ');
@@ -607,7 +613,7 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(()=>later2&&cv.clientWidth?fit(later2):paint());ro.observe(cv);
-const VER='202612311555',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202612311559',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
@@ -983,7 +989,7 @@ async function drawWay(){
   const restOpen=[...document.querySelectorAll('#way details[data-s]')].filter(d=>d.querySelector('.rest[open]')).map(d=>d.dataset.s);
   $('way').innerHTML=H.join('');
   restOpen.forEach(t=>document.querySelector(`#way details[data-s="${t}"] .rest`)?.setAttribute('open',''));
-  drawFit(me,G,{ms,gs,mt,gt});drawVs(c.e,me,G,{mi,ms,mt,gi,gs,gt},wishName(g.code,G));drawDuo(me,G,ms,gs);
+  drawFit(me,G,{ms,gs,mt,gt});drawVs(c.e,me,G,{mi,ms,mt,gi,gs,gt},wishName(g.code,G));{const [a,b]=eqHtml(gi?.slots||[],gt?.jewels);$('eqHis').children[0].innerHTML=a;$('eqHis').children[1].innerHTML=b;$('skHis').innerHTML=skHtml(G,gs)}drawDuo(me,G,ms,gs);
   $('leg').hidden=!(need.size||drop.size);$('wayTree').hidden=!(need.size||drop.size);paint();
 }
 /* ---------- Build-Suche: baut nur einen Link zur Suche auf poe.ninja ---------- */
@@ -1079,12 +1085,12 @@ function openCmp(i){
   $('cPrev').disabled=i<1;$('cNext').disabled=i>=PAIRS.length-1;if(!$('cmp').open)$('cmp').showModal();$('cScroll').scrollTop=0;
 }
 /* ---------- Skills nebeneinander: links meine, rechts Wunsch-Build ---------- */
-let duoOn=1;try{duoOn=localStorage.getItem('poe2duo')==='0'?0:1}catch{}
+const VIEW={eq:'me',sk:'cmp'};try{const o=localStorage.getItem('poe2duo');if(o==='0')VIEW.sk='me';else if(o?.[0]==='{'){const v=JSON.parse(o);for(const k in VIEW)if(['cmp','me','his'].includes(v[k]))VIEW[k]=v[k]}}catch{}
+const PARTS={eq:{cmp:['eqDuo'],me:['doll','more'],his:['eqHis']},sk:{cmp:['duo'],me:['skills'],his:['skHis']}};
 function duoView(has){
-  $('duoSw').hidden=!has;$('duo').hidden=!has||!duoOn;$('skills').hidden=!!has&&!!duoOn;
-  document.querySelectorAll('#duoSw button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.duo===duoOn));
+  for(const k in PARTS){const m=has?VIEW[k]:'me';$(k+'Sw').hidden=!has;for(const v in PARTS[k])PARTS[k][v].forEach(i=>$(i).hidden=v!==m);$(k+'Sw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
 }
-$('duoSw').addEventListener('click',e=>{const b=e.target.closest('[data-duo]');if(!b)return;duoOn=+b.dataset.duo;try{localStorage.setItem('poe2duo',duoOn)}catch{}duoView(true)});
+for(const k in PARTS)$(k+'Sw').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;VIEW[k]=b.dataset.m;try{localStorage.setItem('poe2duo',JSON.stringify(VIEW))}catch{}duoView(true)});
 const bySkill=set=>{const o=new Map;for(const x of set?.groups||[]){if(!x.on)continue;const a=x.gems.filter(y=>!y.sup),h=a[x.act-1]||a[0];if(!h)continue;const sup=x.gems.filter(y=>y.sup),old=o.get(h.n);if(!old||sup.length>old.sup.length)o.set(h.n,{h,sup})}return o};
 function drawDuo(me,G,ms,gs){
   const A=bySkill(ms),C=bySkill(gs),ma=mainOf(me),mc=mainOf(G),names=[...[...A.keys()].filter(n=>C.has(n)),...[...C.keys()].filter(n=>!A.has(n)),...[...A.keys()].filter(n=>!C.has(n))];
@@ -1119,7 +1125,8 @@ function drawVs(e,me,G,{mi,ms,mt,gi,gs,gt},gn){
     {const [a,b]=[m['Ring 1']?.name,m['Ring 2']?.name],[c,d]=[w['Ring 1']?.name,w['Ring 2']?.name];if((a&&a===d||b&&b===c)&&a!==c&&b!==d)[w['Ring 1'],w['Ring 2']]=[w['Ring 2'],w['Ring 1']]}
     PAIRS=[];
     const h=all.map(n=>{const x=m[n],y=w[n],q=x&&y&&x.name===y.name&&JSON.stringify(x.mods)===JSON.stringify(y.mods);if(q)same++;return `<p class="vt">${esc(DOLL.find(d=>d[1]===n)?.[2]||de(n))}${q?'<i>gleich</i>':x&&y&&x.rarity==='UNIQUE'&&x.name===y.name?'<i>gleiches Unique</i>':''}</p>`+`<div class="vp" data-c="${PAIRS.push({n,l:DOLL.find(d=>d[1]===n)?.[2]||de(n),x,y,lv:+me.level})-1}">${two(cell(x,n),cell(y,n))}${q||!x||!y?'':brief(x,y)}</div>`}).join('');
-    H.push(grp('Ausrüstung',`${same} von ${all.length} gleich`,'<p class="vk">Tippe auf ein Item für seine Werte oder auf „Vergleich“ für beide nebeneinander.</p>'+h));
+    const hint='<p class="vk">Tippe auf ein Item für seine Werte oder auf „Vergleich“ für beide nebeneinander.</p>';
+    H.push(grp('Ausrüstung',`${same} von ${all.length} gleich`,hint+h));$('eqDuo').innerHTML=hint+two('<b class="ea">Du</b>','<b class="ea eb">Wunsch-Build</b>')+h;
   }
   /* Skills: pro Skill nur, was zu tun ist */
   {
@@ -1199,7 +1206,7 @@ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.write
 $('sets').addEventListener('change',e=>{sel[e.target.dataset.k]=e.target.value;const id=e.target.id;draw();$(id)?.focus()});
 $('view').addEventListener('click',e=>{
   if(e.target.closest('.vd'))return openCmp(+e.target.closest('[data-c]').dataset.c);
-  const b=e.target.closest('[data-i],[data-wi]');if(!b)return;const gw=b.dataset.wi,it=gw?WIT[gw]:shown[b.dataset.i].it,ty=typeOf(it),src=gw?b.closest('li'):b,inVs=gw||b.closest('#vs');const im=src.querySelector('img,svg');$('dSim').hidden=!im?.dataset.sim;$('dPic').innerHTML=im?.outerHTML||'';
+  const b=e.target.closest('[data-i],[data-wi]');if(!b)return;const gw=b.dataset.wi,it=gw?WIT[gw]:shown[b.dataset.i].it,ty=typeOf(it),src=gw?b.closest('li'):b,inVs=gw||b.closest('#vs,#eqDuo,#eqHis');const im=src.querySelector('img,svg');$('dSim').hidden=!im?.dataset.sim;$('dPic').innerHTML=im?.outerHTML||'';
   $('dlg').className=it.rarity;$('dName').textContent=it.name;$('dBase').textContent=it.base;$('dInfo').textContent=[DE[ty]||ty,...it.info].filter(Boolean).join(', ');
   const pr=price(it);$('dPrice').textContent=pr?'Ab etwa '+pr:'';$('dPrice').title=PR.league||'';$('dBasis').innerHTML=cmpRows(it,null).base.map(o=>`<p><span>${esc(o.l)}</span><b>${esc(o.a)}</b></p>`).join('');$('dMods').innerHTML=it.mods.map(m=>`<li class="${m.k}">${esc(m.t)}</li>`).join('')||'<li class="imp">Keine Eigenschaften</li>';
   dPair=PAIRS.findIndex(p=>p.x&&p.y&&p.x.name===it.name&&JSON.stringify(p.x.mods)===JSON.stringify(it.mods));$('dCmp').hidden=dPair<0||!!inVs;
