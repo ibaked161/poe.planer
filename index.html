@@ -33,7 +33,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .UNIQUE,.RELIC{--r:var(--unique)}.RARE{--r:var(--rare)}.MAGIC{--r:var(--magic)}.NORMAL{--r:var(--normal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="lang.js?v=202612311305"></script>
+<script src="lang.js?v=202612311313"></script>
 </head>
 <body>
 <style>
@@ -238,7 +238,7 @@ dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 .vp{cursor:pointer}.vd{width:100%;min-height:44px;margin-top:6px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;justify-content:flex-start;font-size:14px;font-weight:400;text-align:left;background:none;border:0;color:var(--mute);position:relative;padding-right:30px}.vd i{font-style:normal}.vd b{font-weight:600}.vd .hi{color:var(--acc)}.vd .hi2{color:#ffcf8a}.vd svg{position:absolute;right:6px;top:50%;width:18px;height:18px;margin-top:-9px}
 dialog button{width:100%}#dCmp{margin-bottom:10px}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311305</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311313</div></footer>
 <dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dCmp" hidden>Mit Wunsch-Build vergleichen</button><button id="dClose">Schließen</button></dialog>
 
 <dialog id="cmp" aria-labelledby="cSlot"><div class="cn"><button id="cPrev" aria-label="Voriges Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button><h2 id="cSlot"></h2><button id="cNext" aria-label="Nächstes Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></div><div id="cScroll"><div id="cHead"></div><div id="cBody"></div></div><button id="cClose">Schließen</button></dialog>
@@ -531,7 +531,7 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(()=>later2&&cv.clientWidth?fit(later2):paint());ro.observe(cv);
-const VER='202612311305',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202612311313',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
@@ -670,7 +670,7 @@ const closeSaved=()=>overview(false);
   let x0=0,y0=0,dir=0,on2=false,t0=0,dx=0;
   const end=ok=>{if(dir!==1){dir=0;return}dir=0;const v=dx/(Date.now()-t0+1),go=ok&&(on2?!(dx<-60||v<-.4):dx>70||v>.4);overview(go)};
   document.addEventListener('touchstart',e=>{
-    if(document.querySelector('dialog[open]'))return;
+    if(document.querySelector('dialog[open]')){dir=2;return}
     on2=root.classList.contains('ov');dir=e.touches.length>1||$('dlg').open||e.target.closest?.('canvas')||e.target.matches?.('input,textarea,select')&&e.target===document.activeElement?2:0;
     x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();dx=0},{passive:true});
   document.addEventListener('touchmove',e=>{
