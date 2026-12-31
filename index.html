@@ -61,6 +61,12 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .head{padding-block:18px 16px}
 .head h1{font-size:32px}
 .head .sub{color:var(--mute);margin:4px 0 14px}
+#upBox{margin-top:12px}#upBox ol{margin:0 0 12px;padding-left:22px}#upMsg:not(:empty){margin-top:10px}#ask{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}#ask p{margin-bottom:10px}
+#linkForm{display:grid;gap:8px}#linkForm input{min-height:44px;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500}
+#hist{display:grid;gap:14px}#hist h3{font-size:16px;letter-spacing:0;display:flex;justify-content:space-between;gap:10px;align-items:center}#hist h3 button{min-height:36px;padding:4px 12px;font-size:14px;background:var(--panel)}
+#hist ul{list-style:none;margin:6px 0 0;padding:0 0 0 12px;border-left:2px solid var(--line);font-size:15px}#hist li{padding:2px 0}#hist .up{color:var(--acc)}#hist .dn{color:var(--bad)}
+#histBox{padding-bottom:12px}
 #sets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 #sets label{display:grid;font-size:14px;color:var(--mute);flex:1 1 150px}
 #sets select{width:100%;color:var(--ink)}
@@ -76,9 +82,18 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 <main id="view">
 <div class="w head">
 <h1 id="cls"></h1><p class="sub" id="sub"></p>
-<div class="row"><button id="save">Speichern</button><button id="copy">Code kopieren</button></div>
+<div class="row"><button class="go" id="upd" aria-expanded="false" aria-controls="upBox">Aktualisieren</button><button class="go" id="merge"></button><button id="save">Speichern</button><button id="copy">Code kopieren</button></div>
+<section class="card" id="upBox" hidden>
+<h2>Charakter aktualisieren</h2>
+<form id="linkForm"><label for="linkIn">Link zu deiner Charakterseite auf poe.ninja</label><input id="linkIn" type="url" inputmode="url" autocomplete="off" placeholder="https://poe.ninja/poe2/profile/…"><button class="go">Link speichern</button></form>
+<div id="upSteps"><ol><li>Charakterseite öffnen und dort auf „Copy PoB code“ tippen, bis „Copied“ erscheint.</li><li>Hierher zurückkommen und auf „Einfügen“ tippen.</li></ol>
+<div class="row"><a class="btn" id="upLink" target="_blank" rel="noopener noreferrer">Charakterseite öffnen</a><button class="go" id="paste">Einfügen</button><button id="linkEdit">Link ändern</button></div></div>
+<div id="ask" hidden><p id="askT"></p><div class="row"><button class="go" id="askY">Trotzdem aktualisieren</button><button id="askN">Abbrechen</button></div></div>
+<p id="upMsg" role="status"></p>
+</section>
 <div id="sets"></div>
 </div>
+<div class="w" id="histBox" hidden><section class="card"><h2>Verlauf</h2><div id="hist"></div></section></div>
 <div class="w cols">
 <section class="card"><h2>Ausrüstung</h2><div class="doll" id="doll"></div><div class="more" id="more"></div></section>
 
@@ -273,15 +288,15 @@ const similar=it=>it.rarity!=='UNIQUE'&&it.rarity!=='RELIC'&&!AR.get(baseOf(it))
 const price=it=>{const p=it.rarity==='UNIQUE'&&PR.u[it.name];if(!p||!(p.v>0))return '';const ex=p.v*(PR.rates.exalted||0);return p.v>=1||!ex?p.v.toLocaleString('de-DE',{maximumFractionDigits:1})+' Divine':(ex<10?ex.toLocaleString('de-DE',{maximumFractionDigits:1}):nf(ex))+' Exalted'};
 const DOLL=[['w1','Weapon 1','Waffe'],['he','Helmet','Helm'],['w2','Weapon 2','Nebenhand'],['bo','Body Armour','Rüstung'],['gl','Gloves','Handschuhe'],['am','Amulet','Amulett'],['bt','Boots','Stiefel'],['r1','Ring 1','Ring links'],['be','Belt','Gürtel'],['r2','Ring 2','Ring rechts']];
 const de=n=>n.replace(/^Weapon (\d) Swap/,'Zweitwaffe $1').replace('Flask','Flakon').replace('Charm','Talisman').replace(/^Jewel.*/,'Juwel');
-let B=null,XML='',sel={},shown=[],sample=false;
+let CUR=null,B=null,XML='',sel={},shown=[],sample=false;
 const cur=k=>B[k].find(x=>x.id===sel[k])||B[k][0];
 const slotBtn=(it,label,extra,area)=>{shown.push({it,pic:extra});return `<button class="slot ${it.rarity}" data-i="${shown.length-1}" ${area?`style="grid-area:${area}"`:''} aria-label="${esc(label+': '+it.name)}">${extra}<span>${esc(it.name)}</span></button>`};
 function draw(){
   shown=[];
-  $('cls').textContent=B.asc&&B.asc!=='None'?B.asc:B.cls||'Build';
+  $('cls').textContent=CUR?.e.char||(B.asc&&B.asc!=='None'?B.asc:B.cls||'Build');
   const sp=cur('specs');
-  $('sub').textContent=[B.asc&&B.asc!=='None'?B.cls:'','Level '+B.level,sample?'nur ein Beispiel mit erfundenen Werten':''].filter(Boolean).join(', ');
-  $('save').hidden=$('copy').hidden=sample;
+  $('sub').textContent=[CUR?.e.char&&B.asc!=='None'?B.asc:'',B.asc&&B.asc!=='None'?B.cls:'','Level '+B.level,sample?'nur ein Beispiel mit erfundenen Werten':CUR&&CUR.at<CUR.e.hist.length-1?'älterer Stand vom '+when(CUR.e.hist[CUR.at].t):''].filter(Boolean).join(', ');
+  $('copy').hidden=sample;headState();
   $('sets').innerHTML=[['itemSets','Ausrüstung'],['skillSets','Skills'],['specs','Passivbaum']].filter(([k])=>B[k].length>1).map(([k,l])=>`<label>${l}<select id="s-${k}" data-k="${k}">${B[k].map(x=>`<option value="${esc(x.id)}" ${x===cur(k)?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label>`).join('');
   const slots=cur('itemSets')?.slots||[],known=DOLL.map(d=>d[1]);
   $('doll').innerHTML=DOLL.map(([a,n,l])=>{const s=slots.find(x=>x.name===n);return s?slotBtn(s.it,l,pic(s.it,n),a):`<button class="slot" disabled style="grid-area:${a}">${pic(null,n)}<span>${l} leer</span></button>`}).join('');
@@ -404,32 +419,132 @@ getJ('tree.json').then(a=>{TN=new Map(a.map(n=>[n[0],n]));const s=spec;spec=null
 getJ('bases.json').then(a=>{UA=new Map(a.find(x=>x[0]==='@unique')[1]);a=a.filter(x=>x[0]!=='@unique');BASE=new Map(a.flatMap(([t,b])=>b.map(n=>[n[0],t])));AR=new Map(a.flatMap(x=>x[1]).map(x=>[x[0],x[1]]));SI=new Map(a.flatMap(x=>x[1]).filter(x=>x[2]).map(x=>[x[0],x[2]]));BL=[...BASE.keys()].sort((x,y)=>y.length-x.length);if(B)draw()}).catch(()=>{});
 getJ('prices.json').then(p=>{PR=p;if(B)draw()}).catch(()=>{});
 
-/* ---------- Speichern ---------- */
-const getSaved=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?a:[]}catch{return[]}};
-const setSaved=a=>{try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch{return false}};
+/* ---------- Speichern und Verlauf ---------- */
+/* Ein Eintrag: {id,name,char,link,hist:[{t,code}]}, der neueste Stand steht hinten */
+const MAX=20,LAST='poe2last';
+const getSaved=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));if(!Array.isArray(a))return[];
+  return a.map((x,i)=>x.hist?x:{id:'alt'+i+'-'+String(x.code).slice(-12),name:x.name,char:'',link:'',hist:[{t:0,code:x.code}]})}catch{return[]}};
+function setSaved(a){
+  for(;;){
+    try{localStorage.setItem(KEY,JSON.stringify(a));return true}
+    catch{const m=a.reduce((p,x)=>x.hist.length>p.hist.length?x:p,a[0]);if(!m||m.hist.length<3)return false;m.hist.splice(1,1)}
+  }
+}
+const setLast=id=>{try{id?localStorage.setItem(LAST,id):localStorage.removeItem(LAST)}catch{}};
+const getLast=()=>{try{return localStorage.getItem(LAST)}catch{return null}};
+const when=t=>t?new Date(t).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'einem früheren Tag';
+const ascOf=b=>b.asc&&b.asc!=='None'?b.asc:b.cls;
+let match=null;
+const titleOf=x=>x.char||x.name;
+function headState(){
+  $('upd').hidden=!CUR;$('save').hidden=sample||!!CUR;
+  const m=!sample&&!CUR&&match;$('merge').hidden=!m;if(m)$('merge').textContent='Neuer Stand von '+titleOf(m);
+  if(!CUR){$('upBox').hidden=true;$('upd').setAttribute('aria-expanded',false)}
+}
+function changes(a,b){
+  const o=[],num=(l,x,y,u='')=>{x=Math.round(x);y=Math.round(y);if(Number.isFinite(x)&&Number.isFinite(y)&&x!==y)o.push([y>x?'up':'dn',`${l} ${nf(x)}${u} → ${nf(y)}${u}`])};
+  num('Level',+a.level,+b.level);
+  if(ascOf(a)!==ascOf(b))o.push(['',`${ascOf(a)} → ${ascOf(b)}`]);
+  const ms=p=>{const g=(p.skillSets.find(x=>x.id===p.act.skillSets)||p.skillSets[0])?.groups||[],m=g[p.main-1],c=m?.gems.filter(x=>!x.sup)||[];return{g,n:(c[m?.act-1]||c[0])?.n}};
+  const A=ms(a),C=ms(b),S=a.stats,T=b.stats,dk=['FullDPS','CombinedDPS','TotalDPS'].find(k=>S[k]>0&&T[k]>0);
+  if(dk&&(dk==='FullDPS'||A.n===C.n))num(dk==='FullDPS'?'Schaden/s':'Schaden/s mit '+C.n,S[dk],T[dk]);
+  for(const [k,l,u] of [['TotalEHP','Effektives Leben'],['Life','Leben'],['EnergyShield','Energieschild'],['Mana','Mana'],['Spirit','Geist'],['Armour','Rüstung'],['Evasion','Ausweichen'],['FireResist','Feuer',' %'],['ColdResist','Kälte',' %'],['LightningResist','Blitz',' %'],['ChaosResist','Chaos',' %']])num(l,S[k],T[k],u);
+  const is=p=>{const m={};((p.itemSets.find(x=>x.id===p.act.itemSets)||p.itemSets[0])?.slots||[]).forEach(x=>m[x.name]=x.it);return m},I=is(a),J=is(b);
+  const lab=n=>DOLL.find(d=>d[1]===n)?.[2]||de(n);
+  for(const n of new Set([...Object.keys(I),...Object.keys(J)])){
+    const x=I[n],y=J[n];
+    if(!y)o.push(['',`${lab(n)}: ${x.name} abgelegt`]);
+    else if(!x)o.push(['',`${lab(n)}: ${y.name} angelegt`]);
+    else if(x.name!==y.name||x.base!==y.base)o.push(['',`${lab(n)}: ${x.name} → ${y.name}`]);
+    else if(JSON.stringify(x.mods)!==JSON.stringify(y.mods))o.push(['',`${lab(n)}: ${y.name} verändert`]);
+  }
+  const sk=G=>{const m=new Map;for(const g of G)for(const x of g.gems)if(!x.sup)m.set(x.n,Math.max(m.get(x.n)||0,+x.lv||0));return m},X=sk(A.g),Y=sk(C.g);
+  for(const [n,l] of Y)if(!X.has(n))o.push(['',`Neuer Skill: ${n}`]);else if(X.get(n)!==l)num(n+' Level',X.get(n),l);
+  for(const n of X.keys())if(!Y.has(n))o.push(['',`Skill entfernt: ${n}`]);
+  const tr=p=>new Set((p.specs.find(x=>x.id===p.act.specs)||p.specs[0])?.ids||[]),N=tr(a),M2=tr(b);
+  const plus=[...M2].filter(i=>!N.has(i)),minus=[...N].filter(i=>!M2.has(i));
+  if(plus.length||minus.length)o.push(['','Passivbaum: '+[plus.length?plus.length+' neu':'',minus.length?minus.length+' entfernt':''].filter(Boolean).join(', ')]);
+  return o;
+}
+const PC=new Map;
+async function parsed(code){if(!PC.has(code))PC.set(code,parse(await decode(code)));return PC.get(code)}
+async function drawHist(){
+  const c=CUR;$('histBox').hidden=!c||c.e.hist.length<2;if(!c||c.e.hist.length<2)return;
+  const h=c.e.hist,ps=await Promise.all(h.map(x=>parsed(x.code).catch(()=>null)));if(CUR!==c)return;
+  $('hist').innerHTML=h.map((x,i)=>{
+    const ch=i&&ps[i]&&ps[i-1]?changes(ps[i-1],ps[i]):null;
+    return `<div><h3><span>${i?'':'Erster Stand, '}${esc(when(x.t))}</span>${i===c.at?'<small>wird angezeigt</small>':`<button data-at="${i}">Ansehen</button>`}</h3>${ch?`<ul>${ch.map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join('')||'<li>Nur kleine Unterschiede</li>'}</ul>`:''}</div>`}).reverse().join('');
+}
+async function openEntry(e,at=e.hist.length-1){
+  const xml=await decode(e.hist[at].code);CUR={e,at};match=null;
+  try{show(xml)}catch(x){CUR=null;throw x}
+  setLast(e.id);$('upMsg').textContent='';$('ask').hidden=true;upView();drawHist();
+}
+function showNew(xml){
+  const p=parse(xml);CUR=null;
+  match=getSaved().map(e=>({e})).find(({e})=>e.cls===ascOf(p)&&+p.level>=(e.level||0))?.e||null;
+  show(xml);setLast(null);drawHist();
+}
+function upView(edit){
+  const l=CUR?.e.link;$('linkForm').hidden=!!l&&!edit;$('upSteps').hidden=!l||!!edit;$('linkIn').value=l||'';
+  if(l)$('upLink').href=l;else $('upLink').removeAttribute('href');
+}
+function store(e){const a=getSaved(),i=a.findIndex(x=>x.id===e.id);if(i<0)a.unshift(e);else a[i]=e;const ok=setSaved(a);drawSaved();return ok}
+async function addState(e,xml){
+  const code=await encode(xml),p=parse(xml),last=await parsed(e.hist.at(-1).code);
+  if(!changes(last,p).length){await openEntry(e);return 'Keine Änderung seit dem letzten Stand.'}
+  e.hist.push({t:Date.now(),code});if(e.hist.length>MAX)e.hist.splice(0,e.hist.length-MAX);
+  e.cls=ascOf(p);e.level=+p.level;const ok=store(e);await openEntry(e);
+  return ok?'Aktualisiert. Was neu ist, steht im Verlauf.':'Der neue Stand wird angezeigt, konnte aber nicht gespeichert werden. Der Speicher ist voll.';
+}
 function drawSaved(){
   const a=getSaved();
-  $('savedList').innerHTML=a.map((x,i)=>`<li><button data-open="${i}">${esc(x.name)}</button><button data-del="${i}" aria-label="${esc(x.name)} löschen">Löschen</button></li>`).join('')||'<li>Noch keine Builds gespeichert. Sie bleiben nur in diesem Browser.</li>';
+  $('savedList').innerHTML=a.map(x=>`<li><button data-open="${esc(x.id)}">${esc(titleOf(x))}${x.level?`<br><small>${esc(x.cls)}, Level ${esc(x.level)}</small>`:''}</button><button data-del="${esc(x.id)}" aria-label="${esc(titleOf(x))} löschen">Löschen</button></li>`).join('')||'<li>Noch keine Builds gespeichert. Sie bleiben nur in diesem Browser.</li>';
 }
 const flash=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=o,1800)};
+const closeSaved=()=>{$('saved').hidden=true;$('savedBtn').setAttribute('aria-expanded',false)};
 
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();msg('');
-  try{const x=await decode($('codeIn').value);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build. Füge einen Code aus Path of Building 2 oder von poe.ninja ein.');show(x);$('codeIn').value='';$('cls').scrollIntoView({block:'center'})}catch(err){msg(err.message)}
+  try{const x=await decode($('codeIn').value);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build. Füge einen Code aus Path of Building 2 oder von poe.ninja ein.');showNew(x);$('codeIn').value='';$('cls').scrollIntoView({block:'center'})}catch(err){msg(err.message)}
 });
 $('savedBtn').addEventListener('click',()=>{const s=$('saved');s.hidden=!s.hidden;if(!s.hidden)scrollTo(0,0);$('savedBtn').setAttribute('aria-expanded',!s.hidden);drawSaved()});
 $('savedList').addEventListener('click',async e=>{
   const t=e.target.closest('button');if(!t)return;const a=getSaved();
-  if(t.dataset.open){try{show(await decode(a[t.dataset.open].code));msg('');$('saved').hidden=true;$('savedBtn').setAttribute('aria-expanded',false)}catch(err){msg(err.message)}}
-  else{a.splice(+t.dataset.del,1);setSaved(a);drawSaved()}
+  if(t.dataset.open){try{await openEntry(a.find(x=>x.id===t.dataset.open));msg('');closeSaved()}catch(err){msg(err.message)}}
+  else if(t.dataset.sure){const id=t.dataset.del;setSaved(a.filter(x=>x.id!==id));if(getLast()===id)setLast(null);if(CUR?.e.id===id){CUR=null;draw();drawHist()}if(match?.id===id){match=null;draw()}drawSaved()}
+  else{t.dataset.sure=1;t.textContent='Wirklich löschen?';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='Löschen'}},4000)}
 });
 $('save').addEventListener('click',async()=>{
-  const a=getSaved(),code=await encode(XML);
-  if(a.some(x=>x.code===code))return flash($('save'),'Schon gespeichert');
-  const g=cur('skillSets')?.groups[B.main-1],m=g?.gems.find(x=>!x.sup)?.n;
-  a.unshift({name:[m,$('cls').textContent,'Level '+B.level].filter(Boolean).join(', '),code});
-  flash($('save'),setSaved(a)?'Gespeichert':'Speichern nicht möglich');drawSaved();
+  const code=await encode(XML),g=cur('skillSets')?.groups[B.main-1],m=g?.gems.find(x=>!x.sup)?.n;
+  const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:[m,ascOf(B)].filter(Boolean).join(', '),char:'',link:'',cls:ascOf(B),level:+B.level,hist:[{t:Date.now(),code}]};
+  if(!store(e))return flash($('save'),'Speichern nicht möglich');
+  await openEntry(e);$('upBox').hidden=false;$('upd').setAttribute('aria-expanded',true);$('upMsg').textContent='Gespeichert. Mit dem Link kannst du den Charakter später schnell aktualisieren.';
 });
+$('merge').addEventListener('click',async()=>{const e=match;if(!e)return;const t=await addState(e,XML);$('upBox').hidden=false;$('upd').setAttribute('aria-expanded',true);$('upMsg').textContent=t});
+$('upd').addEventListener('click',()=>{const b=$('upBox');b.hidden=!b.hidden;$('upd').setAttribute('aria-expanded',!b.hidden);$('upMsg').textContent='';upView()});
+$('linkEdit').addEventListener('click',()=>{upView(true);$('linkIn').focus()});
+$('linkForm').addEventListener('submit',e=>{
+  e.preventDefault();let u;try{u=new URL($('linkIn').value.trim())}catch{}
+  const m=u&&u.protocol==='https:'&&u.hostname==='poe.ninja'&&u.pathname.match(/^\/poe2\/(?:profile|builds)\/.*character\/(?:[^/]+\/)*([^/]+?)\/?$/);
+  if(!m){$('upMsg').textContent='Das ist kein Link zu einem PoE2-Charakter. Öffne deinen Charakter auf poe.ninja und kopiere dort die Adresse.';return}
+  let n=m[1];try{n=decodeURIComponent(n)}catch{}
+  CUR.e.link=u.origin+u.pathname;CUR.e.char=n;const ok=store(CUR.e);draw();upView();$('upMsg').textContent=ok?'Link gespeichert.':'Der Link konnte nicht gespeichert werden.';
+});
+let wait=null;
+$('paste').addEventListener('click',async()=>{
+  $('ask').hidden=true;$('upMsg').textContent='';let t;
+  try{t=await navigator.clipboard.readText()}catch{$('upMsg').textContent='Einfügen wurde nicht erlaubt. Füge den Code oben in das Feld ein und tippe danach auf „Neuer Stand“.';return}
+  try{
+    const e=CUR.e,x=await decode(t),p=parse(x),l=await parsed(e.hist.at(-1).code);
+    const why=ascOf(p)!==ascOf(l)?`Der Code ist ein ${ascOf(p)}, gespeichert ist ein ${ascOf(l)}.`:+p.level<+l.level?`Der Code hat Level ${p.level}, gespeichert ist Level ${l.level}.`:'';
+    if(why){wait={e,x};$('askT').textContent=why+' Ist das wirklich derselbe Charakter?';$('ask').hidden=false;return}
+    $('upMsg').textContent=await addState(e,x);
+  }catch(err){$('upMsg').textContent=t.trim()?err.message:'Es ist nichts kopiert. Tippe auf der Charakterseite zuerst auf „Copy PoB code“.'}
+});
+$('askN').addEventListener('click',()=>{wait=null;$('ask').hidden=true});
+$('askY').addEventListener('click',async()=>{const w=wait;wait=null;$('ask').hidden=true;if(w)$('upMsg').textContent=await addState(w.e,w.x)});
+$('hist').addEventListener('click',async e=>{const b=e.target.closest('[data-at]');if(b){await openEntry(CUR.e,+b.dataset.at);$('cls').scrollIntoView({block:'center'})}});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(await encode(XML));flash($('copy'),'Kopiert')}catch{flash($('copy'),'Kopieren nicht möglich')}});
 $('sets').addEventListener('change',e=>{sel[e.target.dataset.k]=e.target.value;const id=e.target.id;draw();$(id)?.focus()});
 $('view').addEventListener('click',e=>{
@@ -447,13 +562,8 @@ const G=[['Lightning Arrow',['Scattershot','Martial Tempo','Lightning Infusion']
 const T={Life:1980,EnergyShield:410,Mana:640,Spirit:130,Evasion:9850,Str:74,Dex:268,Int:91,FireResist:75,ColdResist:75,LightningResist:76,ChaosResist:25,TotalEHP:14300,FullDPS:186000};
 const DEMO=`<PathOfBuilding2><Build level="88" className="Ranger" ascendClassName="Deadeye" mainSocketGroup="1">${Object.entries(T).map(([k,v])=>`<PlayerStat stat="${k}" value="${v}"/>`).join('')}</Build><Tree activeSpec="1"><Spec nodes="${Array.from({length:111},(_,i)=>i+1)}"/></Tree><Skills activeSkillSet="1"><SkillSet id="1">${G.map(([n,s])=>`<Skill enabled="true" mainActiveSkill="1"><Gem nameSpec="${esc(n)}" level="19" quality="20" enabled="true"/>${s.map(x=>`<Gem nameSpec="${x}" skillId="Support" level="1" enabled="true"/>`).join('')}</Skill>`).join('')}</SkillSet></Skills><Items activeItemSet="1">${I.map(([,r,n,b,m],i)=>`<Item id="${i+1}">Rarity: ${r}\n${n}\n${b}\nItem Level: 80\nImplicits: 0\n${m.join('\n')}</Item>`).join('')}<ItemSet id="1">${I.map(([s],i)=>`<Slot name="${s}" itemId="${i+1}"/>`).join('')}</ItemSet></Items></PathOfBuilding2>`;
 
-function start(d){
-  try{d?.xml?show(d.xml,d.sample):show(DEMO,true)}catch{show(DEMO,true)}
-  if(d?.draft)$('codeIn').value=d.draft;
-}
-const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({xml:XML,sample,draft:$('codeIn').value}));
-hot?.ready?hot.ready(start):start(hot?.data??{});
+show(DEMO,true);
+{const id=getLast(),e=id&&getSaved().find(x=>x.id===id);if(e)openEntry(e).catch(()=>{})}
 }
 </script>
 </body>
