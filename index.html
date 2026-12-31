@@ -138,6 +138,19 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:8px}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
 </style>
 <div class="w" id="wayBox" hidden><section class="card"><h2 class="fh"><button data-f="weg" aria-expanded="true">Dein Weg zum Wunsch-Build<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><p class="sub" id="wayName"></p><div id="waySets"></div><div id="now"></div><div id="way"></div><div id="wayFoot"><button id="wayTree">Im Baum zeigen</button><button id="wayNew">Anderer Wunsch-Build</button><button id="wayDel">Wunsch-Build entfernen</button></div></section></div>
+<style>
+#vsBox{padding-bottom:12px}
+.vh,.vr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.vh{position:sticky;top:var(--bar,65px);z-index:2;background:var(--deep);padding:8px 0;margin-bottom:4px;font-weight:600;line-height:1.25;border-bottom:1px solid var(--line)}.vh span:first-child{color:var(--acc)}.vh span:last-child{color:#ffcf8a}.vh small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+#vs .grp:first-child{border-top:0}#vs .grp>div{display:block}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.300fr) minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid #1d2227;font-variant-numeric:tabular-nums}.vs span{color:var(--mute);text-align:center;font-size:15px}.vs b{font-weight:600}.vs b:last-child{text-align:right}.vs .hi{color:var(--acc)}.vs .hi2{color:#ffcf8a}
+.vt{color:var(--mute);font-size:15px;margin:12px 0 6px;display:flex;align-items:center;gap:8px}.vt b{color:var(--ink);font-weight:600;font-size:16px}.vt i{margin-left:auto;font-style:normal;color:var(--acc);font-size:14px}.vt img,.vt svg{width:32px;height:32px;object-fit:contain;border-radius:6px}
+#vs .slot{min-height:96px}#vs .slot img{width:60px;height:60px}#vs .slot svg{width:48px;height:48px}
+.vn{border:1px dashed var(--line);border-radius:8px;color:var(--mute);display:grid;place-items:center;font-size:14px;padding:10px;text-align:center}
+.vl{background:var(--panel);border-radius:8px;padding:10px 12px;font-size:15px}.vl p{color:var(--mute);font-size:14px}.vl ul{list-style:none;margin:0;padding:0}.vl li{padding:3px 0;color:var(--mute)}.vl li.x{color:var(--ink)}.vl button{all:unset;cursor:pointer;display:block;width:100%;padding:5px 0}.vl button:focus-visible{outline:3px solid var(--acc)}
+.vk{color:var(--mute);font-size:14px;margin:0 0 10px}
+</style>
+<div class="w" id="vsBox" hidden><section class="card"><h2 class="fh"><button data-f="vs" aria-expanded="true">Gegenüberstellung<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div class="vh" id="vsHead"></div><div id="vs"></div></section></div>
 <div class="w" id="histBox" hidden><section class="card"><h2 class="fh"><button data-f="verlauf" aria-expanded="true">Verlauf<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div id="hist"></div></section></div>
 <div class="w cols">
 <section class="card"><h2 class="fh"><button data-f="items" aria-expanded="true">Ausrüstung<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div class="doll" id="doll"></div><div class="more" id="more"></div></section>
@@ -196,7 +209,7 @@ dialog ul{list-style:none;padding:12px 0;margin:0 0 14px;border-top:1px solid va
 dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 dialog button{width:100%}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311155</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311208</div></footer>
 <dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dClose">Schließen</button></dialog>
 
 <script>
@@ -485,7 +498,7 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(()=>later2&&cv.clientWidth?fit(later2):paint());ro.observe(cv);
-const VER='202612311155',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202612311208',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
@@ -734,7 +747,7 @@ const chg=a=>a.length?`<ul class="ch">${a.map(([k,t])=>`<li class="${k}">${esc(t
 const sect=(t,left,body,open)=>`<details ${open?'open':''} data-s="${t}"><summary>${t}<small class="${left?'':'ok'}">${left||'geschafft'}</small></summary>${body}</details>`;
 const opened={Skills:true};
 async function drawWay(){
-  const run=++wayRun,c=CUR,g=c?.e.goal,off=()=>{if(TN)vis=[...TN.values()].filter(n=>!n[6]||n[6]===B.asc);need=new Set;drop=new Set;goalSpec=null;$('wayBox').hidden=$('leg').hidden=true};
+  const run=++wayRun,c=CUR,g=c?.e.goal,off=()=>{if(TN)vis=[...TN.values()].filter(n=>!n[6]||n[6]===B.asc);need=new Set;drop=new Set;goalSpec=null;$('wayBox').hidden=$('vsBox').hidden=$('leg').hidden=true};
   if(!g){off();paint();return}
   let G;try{G=await parsed(g.code)}catch{off();return}
   if(run!==wayRun||CUR!==c)return;
@@ -827,8 +840,53 @@ async function drawWay(){
   const restOpen=[...document.querySelectorAll('#way details[data-s]')].filter(d=>d.querySelector('.rest[open]')).map(d=>d.dataset.s);
   $('way').innerHTML=H.join('');
   restOpen.forEach(t=>document.querySelector(`#way details[data-s="${t}"] .rest`)?.setAttribute('open',''));
+  drawVs(c.e,me,G,{mi,ms,mt,gi,gs,gt},wishName(g.code,G));
   $('leg').hidden=!(need.size||drop.size);$('wayTree').hidden=!(need.size||drop.size);paint();
 }
+/* ---------- Gegenüberstellung ---------- */
+function drawVs(e,me,G,{mi,ms,mt,gi,gs,gt},gn){
+  $('vsBox').hidden=false;document.documentElement.style.setProperty('--bar',(document.querySelector('.bar>.w').offsetHeight||64)+'px');
+  $('vsHead').innerHTML=`<span>${esc(titleOf(e))}<small>${esc(ascOf(me))}, Level ${esc(me.level)}</small></span><span>${esc(gn===nameOf(G)?'Wunsch-Build':gn)}<small>${esc(ascOf(G))}, Level ${esc(G.level)}</small></span>`;
+  const grp=(t,n,h)=>`<details class="grp" data-g="vs-${t}" ${FOLD['g:vs-'+t]===0||FOLD['g:vs-'+t]===undefined&&t==='Werte'?'open':''}><summary>${t}<span>${n}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></summary><div>${h}</div></details>`;
+  const two=(a,b)=>`<div class="vr">${a}${b}</div>`,none=t=>`<div class="vn">${t}</div>`,H=[];
+  /* Werte */
+  {
+    const S=me.stats,T=G.stats,k0=p=>['FullDPS','CombinedDPS','TotalDPS'].find(k=>p[k]>0),a=k0(S),b=k0(T);let n=0;
+    const row=(l,x,y,u='')=>{const X=Number.isFinite(x),Y=Number.isFinite(y);if(!X&&!Y||!x&&!y)return '';const p=Math.round(x),q=Math.round(y);if(X&&Y&&q>p)n++;return `<div class="vs"><b class="${X&&(!Y||p>q)?'hi':''}">${X?nf(x)+u:'–'}</b><span>${esc(l)}</span><b class="${Y&&(!X||q>p)?'hi2':''}">${Y?nf(y)+u:'–'}</b></div>`};
+    const h=[row('Level',+me.level,+G.level),row('Schaden/s',S[a],T[b]),...[['TotalEHP','Effektives Leben'],['Life','Leben'],['EnergyShield','Energieschild'],['Mana','Mana'],['Spirit','Geist'],['Armour','Rüstung'],['Evasion','Ausweichen'],['FireResist','Feuer',' %'],['ColdResist','Kälte',' %'],['LightningResist','Blitz',' %'],['ChaosResist','Chaos',' %'],['Str','Stärke'],['Dex','Geschick'],['Int','Intelligenz']].map(([k,l,u])=>row(l,S[k],T[k],u))].join('');
+    const m1=mainOf(me),m2=mainOf(G);
+    H.push(grp('Werte',n?n+' niedriger':'',h+(a&&b&&m1!==m2?`<p class="vk" style="margin-top:10px">Der Schaden gilt links für ${esc(m1||'einen anderen Skill')} und rechts für ${esc(m2||'einen anderen Skill')}, er ist also nur grob vergleichbar.</p>`:'')));
+  }
+  /* Ausrüstung */
+  {
+    const m=Object.fromEntries((mi?.slots||[]).map(x=>[x.name,x.it])),w=Object.fromEntries((gi?.slots||[]).map(x=>[x.name,x.it])),all=[...new Set([...DOLL.map(d=>d[1]),...Object.keys(m),...Object.keys(w)])].filter(n=>m[n]||w[n]);let same=0;
+    const cell=(it,n)=>it?slotBtn(it,DOLL.find(d=>d[1]===n)?.[2]||de(n),pic(it,n)):none('leer');
+    const h=all.map(n=>{const x=m[n],y=w[n],q=x&&y&&x.name===y.name&&JSON.stringify(x.mods)===JSON.stringify(y.mods);if(q)same++;return `<p class="vt">${esc(DOLL.find(d=>d[1]===n)?.[2]||de(n))}${q?'<i>gleich</i>':x&&y&&x.rarity==='UNIQUE'&&x.name===y.name?'<i>gleiches Unique</i>':''}</p>`+two(cell(x,n),cell(y,n))}).join('');
+    H.push(grp('Ausrüstung',`${same} von ${all.length} gleich`,'<p class="vk">Tippe auf ein Item, um seine Eigenschaften zu sehen.</p>'+h));
+  }
+  /* Skills */
+  {
+    const col=set=>{const o=new Map;for(const x of set?.groups||[]){if(!x.on)continue;const a=x.gems.filter(y=>!y.sup),h=a[x.act-1]||a[0];if(!h)continue;const sup=x.gems.filter(y=>y.sup).map(y=>y.n),old=o.get(h.n);if(!old||sup.length>old.sup.length)o.set(h.n,{h,sup})}return o};
+    const A=col(ms),C=col(gs),names=[...new Set([...C.keys(),...A.keys()])];let same=0;
+    const cell=(x,y,t)=>x?`<div class="vl"><p>Level ${esc(x.h.lv||'?')}</p><ul>${x.sup.map(n=>`<li class="${y?.sup.includes(n)?'':'x'}">${esc(n)}</li>`).join('')||'<li>ohne Supports</li>'}</ul></div>`:none(t);
+    names.sort((a,b)=>(A.has(b)&&C.has(b))-(A.has(a)&&C.has(a)));
+    const h=names.map(n=>{const x=A.get(n),y=C.get(n),q=x&&y&&x.sup.length===y.sup.length&&x.sup.every(z=>y.sup.includes(z));if(q)same++;return `<p class="vt">${gemPic((x||y).h)}<b>${esc(n)}</b>${q?'<i>gleich</i>':''}</p>`+two(cell(x,y,'hast du nicht'),cell(y,x,'nutzt er nicht'))}).join('');
+    H.push(grp('Skills',`${same} von ${names.length} gleich`,'<p class="vk">Weiß sind Supports, die nur auf einer Seite stecken.</p>'+h));
+  }
+  /* Knoten */
+  if(TN&&mt&&gt){
+    const big=(sp,asc)=>sp.ids.map(i=>TN.get(i)).filter(n=>n&&(asc?n[6]&&n[3]===2:!n[6]&&(n[3]===2||n[3]===3)));
+    const part=(t,asc)=>{
+      const a=big(mt,asc),b=big(gt,asc),B2=new Set(b.map(n=>n[0])),A2=new Set(a.map(n=>n[0])),both=a.filter(n=>B2.has(n[0])).length;if(!a.length&&!b.length)return;
+      const col=(l,o,sp)=>`<div class="vl"><p>${l.length} insgesamt</p><ul>${l.slice().sort((x,y)=>o.has(x[0])-o.has(y[0])).map(n=>`<li class="${o.has(n[0])?'':'x'}"><button data-n="${n[0]}">${esc(info(n,sp).name)}</button></li>`).join('')}</ul></div>`;
+      H.push(grp(t,`${both} gemeinsam`,'<p class="vk">Weiß hat nur diese Seite, grau habt ihr beide. Tippe auf einen Namen, um ihn im Baum zu sehen.</p>'+two(col(a,B2,mt),col(b,A2,gt))));
+    };
+    part('Aszendenz',true);part('Große Knoten',false);
+  }
+  $('vs').innerHTML=H.join('');
+}
+$('vs').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)goNode(+b.dataset.n)});
+$('vs').addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g)keepFold('g:'+g,e.target.open?0:1)},true);
 async function setGoal(e,xml){
   const code=await encode(xml);if(e.hist.at(-1).code===code||!changes(await parsed(e.hist.at(-1).code),parse(xml)).length)throw Error('Das ist dein eigener Charakter. Setz den Code von einem anderen Build ein.');
   e.goal={code,sel:{}};addWish(code,parse(xml));const ok=store(e);
