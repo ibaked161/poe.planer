@@ -16,7 +16,10 @@
 html{scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 "DM Sans",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,.brand,.big dd{font-family:"Space Grotesk","DM Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
-h2{font-size:20px;margin-bottom:14px}
+h2{font-size:20px;margin-bottom:14px} 
+.fh button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:44px;margin:-10px 0;padding:0;background:none;border:0;border-radius:4px;font:inherit;font-size:inherit;letter-spacing:inherit;text-align:left}
+.fh svg,.grp summary svg{width:24px;height:24px;flex:none;color:var(--mute);transition:transform .18s}.fh [aria-expanded=true] svg,.grp[open]>summary svg{transform:rotate(180deg)}
+.fold>:not(.fh){display:none!important}.fold>.fh{margin-bottom:0}
 .card{background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:16px;margin:0}
 p{margin:0}
 .w{max-width:1100px;margin:auto;padding-inline:16px}
@@ -134,10 +137,10 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 #waySets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#waySets label{display:grid;font-size:14px;color:var(--mute);flex:1 1 140px}#waySets select{width:100%;color:var(--ink)}
 .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:8px}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
 </style>
-<div class="w" id="wayBox" hidden><section class="card"><h2>Dein Weg zum Wunsch-Build</h2><p class="sub" id="wayName"></p><div id="waySets"></div><div id="now"></div><div id="way"></div><div id="wayFoot"><button id="wayTree">Im Baum zeigen</button><button id="wayNew">Anderer Wunsch-Build</button><button id="wayDel">Wunsch-Build entfernen</button></div></section></div>
-<div class="w" id="histBox" hidden><section class="card"><h2>Verlauf</h2><div id="hist"></div></section></div>
+<div class="w" id="wayBox" hidden><section class="card"><h2 class="fh"><button data-f="weg" aria-expanded="true">Dein Weg zum Wunsch-Build<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><p class="sub" id="wayName"></p><div id="waySets"></div><div id="now"></div><div id="way"></div><div id="wayFoot"><button id="wayTree">Im Baum zeigen</button><button id="wayNew">Anderer Wunsch-Build</button><button id="wayDel">Wunsch-Build entfernen</button></div></section></div>
+<div class="w" id="histBox" hidden><section class="card"><h2 class="fh"><button data-f="verlauf" aria-expanded="true">Verlauf<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div id="hist"></div></section></div>
 <div class="w cols">
-<section class="card"><h2>Ausrüstung</h2><div class="doll" id="doll"></div><div class="more" id="more"></div></section>
+<section class="card"><h2 class="fh"><button data-f="items" aria-expanded="true">Ausrüstung<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div class="doll" id="doll"></div><div class="more" id="more"></div></section>
 
 <style>
 dl{margin:0}
@@ -151,7 +154,7 @@ dl{margin:0}
 .res dt{color:var(--mute)}.res dd{margin:0;text-align:right;font-weight:700}
 .note{color:var(--mute);font-size:15px;margin-top:12px}
 </style>
-<section class="card"><h2>Werte</h2><div id="stats"></div></section>
+<section class="card"><h2 class="fh"><button data-f="werte" aria-expanded="true">Werte<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div id="stats"></div></section>
 </div>
 
 <style>
@@ -160,18 +163,18 @@ dl{margin:0}
 .tb{display:flex;gap:8px;margin:0 0 12px;align-items:center;flex-wrap:wrap}.tb p{flex:1 1 100%;color:var(--mute)}
 .tb button{min-width:44px;background:var(--panel)}
 #nInfo{min-height:76px;padding:12px 0;white-space:pre-line}#nInfo b{display:block;font-size:17px}#nInfo span{color:var(--mute)}
-#nList{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
-#nList h3{grid-column:1/-1;font-size:16px;margin-top:10px}
+
+.grp{border-top:1px solid var(--line)}.grp summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-weight:600;list-style:none}.grp summary::-webkit-details-marker{display:none}.grp summary span{margin-left:auto;color:var(--mute);font-weight:500;font-size:14px}.grp>div{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));padding-bottom:14px}
 #nList button{text-align:left;background:var(--panel);white-space:pre-line;font-weight:400;font-size:14px;color:var(--mute);line-height:1.4}
 #nList b{display:block;color:var(--ink);font-size:16px;font-weight:600}
 </style>
-<div class="w treebox"><section class="card"><h2>Passivbaum</h2>
+<div class="w treebox"><section class="card"><h2 class="fh"><button data-f="baum" aria-expanded="true">Passivbaum<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2>
 <div class="tb"><p id="tMsg">Baum wird geladen</p><button id="zi" aria-label="Vergrößern">+</button><button id="zo" aria-label="Verkleinern">−</button><button id="zf">Ganzer Build</button><button id="za">Aszendenz</button></div>
 <canvas id="cv" role="img" aria-label="Passivbaum mit den gewählten Knoten. Die wichtigen Knoten stehen darunter als Liste."></canvas>
 <div class="leg" id="leg" hidden><span style="--c:#50e5b3">hast du</span><span style="--c:#ffb44a">noch nehmen</span><span style="--c:#f97774">zurücksetzen</span></div><div id="nInfo" aria-live="polite"></div><div id="nList"></div></section></div>
 
 <style>
-.skills{padding-block:28px 12px}
+.skills{padding-block:12px}.skills>section:not(.fold){padding-top:16px}.skills>.fold{background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:16px}
 #skills{display:grid;gap:12px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 #skills h3{font-size:18px;font-weight:600;margin-bottom:4px}
 #skills .main h3::after{content:"Hauptskill";margin-left:8px;font-size:13px;background:var(--acc);color:var(--on);border-radius:3px;padding:2px 7px;vertical-align:middle}
@@ -180,8 +183,8 @@ dl{margin:0}
 #skills li{padding:4px 0;display:flex;align-items:center;gap:10px}#skills li>img,#skills li>svg{width:34px;height:34px;flex:none;border-radius:50%;object-fit:contain}.gh{display:flex;align-items:center;gap:12px;margin-bottom:8px}.gh>img,.gh>svg{width:56px;height:56px;flex:none;border-radius:8px;object-fit:contain}#skills span{color:var(--mute);font-size:15px;font-weight:400}
 #notes{white-space:pre-wrap;overflow-wrap:anywhere;max-width:70ch}
 </style>
-<div class="skills w" id="skillsBox"><section><h2>Skills</h2><div id="skills"></div></section></div>
-<div class="w" id="notesBox"><section class="card"><h2>Notizen</h2><p id="notes"></p></section></div>
+<div class="skills w" id="skillsBox"><section><h2 class="fh"><button data-f="skills" aria-expanded="true">Skills<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><div id="skills"></div></section></div>
+<div class="w" id="notesBox"><section class="card"><h2 class="fh"><button data-f="notizen" aria-expanded="true">Notizen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><p id="notes"></p></section></div>
 </main>
 
 <style>
@@ -193,7 +196,7 @@ dialog ul{list-style:none;padding:12px 0;margin:0 0 14px;border-top:1px solid va
 dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 dialog button{width:100%}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311146</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311155</div></footer>
 <dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dClose">Schließen</button></dialog>
 
 <script>
@@ -375,6 +378,14 @@ function show(xml,isSample){
 function gear(f){$('gear').hidden=!f;$('gearBtn').setAttribute('aria-expanded',f)}
 function msg(t){if(t)scrollTo(0,0);$('msg').textContent=t;$('msg').hidden=!t}
 
+/* ---------- Auf- und Zuklappen ---------- */
+let FOLD={};try{FOLD=JSON.parse(localStorage.getItem('poe2fold'))||{}}catch{}
+const keepFold=(k,v)=>{FOLD[k]=v;try{localStorage.setItem('poe2fold',JSON.stringify(FOLD))}catch{}};
+const fold=(k,shut)=>{const b=document.querySelector(`[data-f="${k}"]`);b.setAttribute('aria-expanded',!shut);b.closest('.fh').parentElement.classList.toggle('fold',!!shut)};
+const unfold=k=>{if(FOLD[k]){keepFold(k,0);fold(k,0)}};
+document.querySelectorAll('[data-f]').forEach(b=>{fold(b.dataset.f,FOLD[b.dataset.f]);b.addEventListener('click',()=>{const k=b.dataset.f,v=FOLD[k]?0:1;keepFold(k,v);fold(k,v)})});
+$('nList').addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g)keepFold('g:'+g,e.target.open?0:1)},true);
+
 /* ---------- Passivbaum ---------- */
 const cv=$('cv'),cx=cv.getContext('2d'),V={x:0,y:0,z:.02};
 const window_spec=()=>spec;
@@ -388,7 +399,9 @@ const info=(n,spec=window_spec())=>{
   const j=spec.sock[n[0]];if(n[3]===4&&j){name='Juwel: '+j.name;st=j.mods.map(m=>m.t)}
   return{name,st};
 };
+let later2=null;
 function fit(ids){
+  if(!cv.clientWidth){later2=ids;return}later2=null;
   const p=ids.map(i=>TN.get(i)).filter(Boolean);if(!p.length)return;
   const X=p.map(n=>n[1]),Y=p.map(n=>n[2]),a=Math.min(...X),b=Math.max(...X),c=Math.min(...Y),d=Math.max(...Y);
   V.x=(a+b)/2;V.y=(c+d)/2;V.z=Math.min(cv.clientWidth/(b-a+900),cv.clientHeight/(d-c+900),.4);paint();
@@ -444,7 +457,7 @@ function treeShow(sp){
   $('za').hidden=!asc.length&&!CUR?.e.goal;
   $('tMsg').textContent=sample?'Der Beispiel-Build hat keinen Passivbaum.':`${al.filter(n=>!n[6]&&n[3]<5).length} Passivpunkte, ${asc.length} in der Aszendenz`+(sp.ver&&sp.ver!=='1_0'?`. Der Build nutzt den älteren Baum ${sp.ver.replace('_','.')}, einzelne Knoten können abweichen.`:miss?`. ${miss} Knoten sind unbekannt.`:'');
   const grp=[['Aszendenz',asc.filter(n=>n[3]===2)],['Schlüsselknoten',al.filter(n=>n[3]===3)],['Große Knoten',al.filter(n=>n[3]===2&&!n[6])],['Belohnungen aus Quests',al.filter(n=>n[3]===7)]];
-  $('nList').innerHTML=sample?'':grp.filter(g=>g[1].length).map(([t,a])=>`<h3>${t}</h3>`+a.map(n=>{const i=info(n);return `<button data-n="${n[0]}"><b>${esc(i.name)}</b>${esc(i.st.join('\n'))}</button>`}).join('')).join('');
+  $('nList').innerHTML=sample?'':grp.filter(g=>g[1].length).map(([t,a])=>`<details class="grp" data-g="${t}" ${FOLD['g:'+t]===0?'open':''}><summary>${t}<span>${a.length}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></summary><div>`+a.map(n=>{const i=info(n);return `<button data-n="${n[0]}"><b>${esc(i.name)}</b>${esc(i.st.join('\n'))}</button>`}).join('')+'</div></details>').join('');
   if(old!==sp){pick=null;$('nInfo').textContent='Tippe auf einen Knoten, um zu sehen, was er gibt.';fit(sample?vis.map(n=>n[0]):sp.ids)}else paint();
 }
 const zoom=(f,x=cv.clientWidth/2,y=cv.clientHeight/2)=>{const z=Math.max(.008,Math.min(.6,V.z*f)),dx=x-cv.clientWidth/2,dy=y-cv.clientHeight/2;V.x+=dx/V.z-dx/z;V.y+=dy/V.z-dy/z;V.z=z;paint()};
@@ -452,7 +465,7 @@ $('zi').addEventListener('click',()=>zoom(1.6));$('zo').addEventListener('click'
 $('zf').addEventListener('click',()=>TN&&fit(sample?vis.map(n=>n[0]):spec.ids));
 $('za').addEventListener('click',()=>TN&&fit(vis.filter(n=>n[6]).map(n=>n[0])));
 $('nList').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;goNode(+b.dataset.n)});
-function goNode(id){const n=TN.get(id);if(!n)return;V.x=n[1];V.y=n[2];V.z=Math.max(V.z,.12);sayNode(n);cv.scrollIntoView({block:'center'})}
+function goNode(id){const n=TN.get(id);if(!n)return;unfold('baum');if(later2)later2=null;V.x=n[1];V.y=n[2];V.z=Math.max(V.z,.12);sayNode(n);cv.scrollIntoView({block:'center'})}
 const pt=new Map;let moved=0;
 const loc=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);if(!pt.size)moved=0;pt.set(e.pointerId,loc(e))});
@@ -471,8 +484,8 @@ cv.addEventListener('pointerup',e=>{
 });
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
-const ro=new ResizeObserver(paint);ro.observe(cv);
-const VER='202612311146',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const ro=new ResizeObserver(()=>later2&&cv.clientWidth?fit(later2):paint());ro.observe(cv);
+const VER='202612311155',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
@@ -819,7 +832,7 @@ async function drawWay(){
 async function setGoal(e,xml){
   const code=await encode(xml);if(e.hist.at(-1).code===code||!changes(await parsed(e.hist.at(-1).code),parse(xml)).length)throw Error('Das ist dein eigener Charakter. Setz den Code von einem anderen Build ein.');
   e.goal={code,sel:{}};addWish(code,parse(xml));const ok=store(e);
-  await openEntry(e);if(!ok)msg('Der Wunsch-Build wird angezeigt, konnte aber nicht gespeichert werden. Der Speicher ist voll.');$('wayBox').scrollIntoView({block:'start'});
+  await openEntry(e);if(!ok)msg('Der Wunsch-Build wird angezeigt, konnte aber nicht gespeichert werden. Der Speicher ist voll.');unfold('weg');$('wayBox').scrollIntoView({block:'start'});
 }
 let gm=0,gb=false;
 /* Wunsch-Build gehört zum offenen Charakter, sonst zum gezeigten Build, sonst zu einem neuen ab Level 1 */
@@ -836,7 +849,7 @@ async function takeGoal(){
 $('goalIn').addEventListener('input',()=>{clearTimeout(gm);gm=setTimeout(takeGoal,250)});
 $('wayNew').addEventListener('click',()=>{gear(true);$('goalIn').focus({preventScroll:true})});
 $('wayDel').addEventListener('click',()=>{if(!CUR)return;delete CUR.e.goal;store(CUR.e);draw()});
-$('wayTree').addEventListener('click',()=>{const a=[...need,...drop].filter(i=>!TN.get(i)?.[6]);fit(a.length?a:[...need,...drop]);cv.scrollIntoView({block:'center'})});
+$('wayTree').addEventListener('click',()=>{unfold('baum');const a=[...need,...drop].filter(i=>!TN.get(i)?.[6]);fit(a.length?a:[...need,...drop]);cv.scrollIntoView({block:'center'})});
 $('asGoal').addEventListener('click',async()=>{const e=own;if(!e)return;msg('');try{await setGoal(e,XML)}catch(err){msg(err.message)}});
 $('waySets').addEventListener('change',e=>{
   if(e.target.id==='g-lv'&&CUR?.e.goal){CUR.e.goal.lv=Math.max(+B.level||1,Math.min(100,Math.round(+e.target.value)||1));store(CUR.e);drawWay();return}
