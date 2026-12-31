@@ -43,7 +43,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 #goalIn{border-color:#8a6a3a}
 @media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
 </style>
-<header class="bar"><div class="w"><span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.500l7.500 2.800v6.200c0 4.800-3.200 8-7.500 10-4.300-2-7.500-5.200-7.500-10V5.300z"/><path d="M12 7l3.500 4-3.500 5.500L8.500 11z"/></svg>PoE2 Builds</span><button type="button" id="savedBtn" aria-expanded="false" aria-controls="saved">Gespeichert</button></div></header>
+<header class="bar"><div class="w"><span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.500l7.500 2.800v6.200c0 4.800-3.200 8-7.500 10-4.300-2-7.500-5.200-7.500-10V5.300z"/><path d="M12 7l3.500 4-3.500 5.500L8.500 11z"/></svg>PoE2 Builds</span><button type="button" id="savedBtn" aria-expanded="false" aria-controls="over">Übersicht</button></div></header>
 <div class="top"><div class="w">
 <div class="two"><form id="form">
 <label for="codeIn">Mein Charakter</label>
@@ -57,11 +57,22 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 </div></div>
 
 <style>
-#saved{padding-block:4px 8px}
-#saved li{display:flex;gap:8px;margin-top:8px}#saved ul{list-style:none;margin:0;padding:0}
-#saved li button:first-child{flex:1;text-align:left}
+#shade{position:fixed;inset:0;z-index:20;background:#000a;opacity:0;pointer-events:none;transition:opacity .22s}
+#over{position:fixed;inset:0 auto 0 0;z-index:21;width:min(420px,92vw);background:var(--bg);border-right:1px solid var(--line);transform:translateX(-102%);visibility:hidden;transition:transform .22s ease-out,visibility 0s .22s;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.ov #over{transform:none;visibility:visible;transition:transform .22s ease-out}.ov #shade{opacity:1;pointer-events:auto}.ov body{overflow:hidden}
+.drag #over{visibility:visible;transition:none}.drag #shade{transition:none}
+.oh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.oh h2{margin:0;font-size:24px}
+#over h3{font-size:17px;margin:20px 0 8px}#over ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pc{background:var(--deep);border:1px solid var(--line);border-radius:8px;overflow:hidden}.pc.on{border-color:var(--acc)}.pc.wish{border-color:#5c4a30}.pc.wish.on{border-color:#ffb44a}
+.pc .open{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:0;padding:12px}
+.pc .open>img,.pc .open>svg{width:44px;height:56px;object-fit:contain;flex:none}.pc b{display:block;font-size:17px;font-weight:600}.pc small{display:block;color:var(--mute);font-size:14px;font-weight:400}.pc small.goal{color:#ffcf8a}
+.pc .act{display:flex;flex-wrap:wrap;gap:0 4px;border-top:1px solid var(--line);padding:0 6px}.pc .act button{background:none;border:0;font-size:14px;padding:8px 6px;color:var(--mute)}.pc .act .cmp{color:#ffcf8a}
+.pc form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}.pc form input{flex:1;min-height:44px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.none{color:var(--mute);font-size:15px}
 </style>
-<div id="saved" hidden><div class="w"><ul id="savedList"></ul></div></div>
+<div id="shade"></div>
+<aside id="over" aria-label="Übersicht" inert><div class="oh"><h2>Übersicht</h2><button id="ovX">Schließen</button></div>
+<h3>Meine Charaktere</h3><ul id="savedList"></ul><h3>Wunsch-Builds</h3><ul id="wishList"></ul></aside>
 
 <style>
 .head{padding-block:18px 16px}
@@ -179,7 +190,7 @@ dialog ul{list-style:none;padding:12px 0;margin:0 0 14px;border-top:1px solid va
 dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 dialog button{width:100%}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311125</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311141</div></footer>
 <dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dClose">Schließen</button></dialog>
 
 <script>
@@ -327,9 +338,9 @@ const cur=k=>B[k].find(x=>x.id===sel[k])||B[k][0];
 const slotBtn=(it,label,extra,area)=>{shown.push({it,pic:extra});return `<button class="slot ${it.rarity}" data-i="${shown.length-1}" ${area?`style="grid-area:${area}"`:''} aria-label="${esc(label+': '+it.name)}">${extra}<span>${esc(it.name)}</span></button>`};
 function draw(){
   shown=[];
-  $('cls').textContent=CUR?.e.char||(B.asc&&B.asc!=='None'?B.asc:B.cls||'Build');
+  $('cls').textContent=CUR?.e.char||(VW&&getWish().find(x=>x.id===VW)?.name)||(B.asc&&B.asc!=='None'?B.asc:B.cls||'Build');
   const sp=cur('specs');
-  $('sub').textContent=[CUR?.e.char&&B.asc!=='None'?B.asc:'',B.asc&&B.asc!=='None'?B.cls:'','Level '+B.level,sample?'nur ein Beispiel mit erfundenen Werten':CUR&&CUR.at<CUR.e.hist.length-1?'älterer Stand vom '+when(CUR.e.hist[CUR.at].t):''].filter(Boolean).join(', ');
+  $('sub').textContent=[CUR?.e.char&&B.asc!=='None'?B.asc:'',B.asc&&B.asc!=='None'?B.cls:'','Level '+B.level,VW?'Wunsch-Build':sample?'nur ein Beispiel mit erfundenen Werten':CUR&&CUR.at<CUR.e.hist.length-1?'älterer Stand vom '+when(CUR.e.hist[CUR.at].t):''].filter(Boolean).join(', ');
   $('copy').hidden=sample;headState();
   $('sets').innerHTML=[['itemSets','Ausrüstung'],['skillSets','Skills'],['specs','Passivbaum']].filter(([k])=>B[k].length>1).map(([k,l])=>`<label>${l}<select id="s-${k}" data-k="${k}">${B[k].map(x=>`<option value="${esc(x.id)}" ${x===cur(k)?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label>`).join('');
   const slots=cur('itemSets')?.slots||[],known=DOLL.map(d=>d[1]);
@@ -457,7 +468,7 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(paint);ro.observe(cv);
-const VER='202612311125',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202612311141',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
@@ -491,10 +502,10 @@ const setLast=id=>{try{id?localStorage.setItem(LAST,id):localStorage.removeItem(
 const getLast=()=>{try{return localStorage.getItem(LAST)}catch{return null}};
 const when=t=>t?new Date(t).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'einem früheren Tag';
 const ascOf=b=>b.asc&&b.asc!=='None'?b.asc:b.cls;
-let match=null,own=null;
+let match=null,own=null,VW='';
 const titleOf=x=>x.char||x.name;
 function headState(){
-  $('upd').hidden=!CUR;$('goalNow').textContent=CUR?.e.goal?'Ein neuer Code ersetzt den jetzigen Wunsch-Build von '+titleOf(CUR.e)+'.':CUR?'Wird mit '+titleOf(CUR.e)+' verglichen.':sample?'Ohne eigenen Charakter bekommst du einen Plan ab Level 1.':'';$('save').hidden=sample||!!CUR;
+  $('upd').hidden=!CUR;$('goalNow').textContent=CUR?.e.goal?'Ein neuer Code ersetzt den jetzigen Wunsch-Build von '+titleOf(CUR.e)+'.':CUR?'Wird mit '+titleOf(CUR.e)+' verglichen.':sample?'Ohne eigenen Charakter bekommst du einen Plan ab Level 1.':'';$('save').hidden=sample||!!CUR||!!VW;
   $('fresh').hidden=sample||!!CUR;const o=!sample&&!CUR&&own;$('asGoal').hidden=!o;if(o)$('asGoal').textContent='Als Wunsch-Build für '+titleOf(o);
   const m=!sample&&!CUR&&match;$('merge').hidden=!m;if(m)$('merge').textContent='Neuer Stand von '+titleOf(m);
   if(!CUR){$('upBox').hidden=true;$('upd').setAttribute('aria-expanded',false)}
@@ -534,12 +545,12 @@ async function drawHist(){
     return `<div><h3><span>${i?'':'Erster Stand, '}${esc(when(x.t))}</span>${i===c.at?'<small>wird angezeigt</small>':`<button data-at="${i}">Ansehen</button>`}</h3>${ch?`<ul>${ch.map(([k,t])=>`<li class="${k}">${esc(t)}</li>`).join('')||'<li>Nur kleine Unterschiede</li>'}</ul>`:''}</div>`}).reverse().join('');
 }
 async function openEntry(e,at=e.hist.length-1){
-  const xml=await decode(e.hist[at].code);CUR={e,at};match=own=null;
+  const xml=await decode(e.hist[at].code);CUR={e,at};VW='';match=own=null;
   try{show(xml)}catch(x){CUR=null;throw x}
   setLast(e.id);$('upMsg').textContent='';$('ask').hidden=true;upView();drawHist();
 }
 function showNew(xml){
-  const p=parse(xml),before=CUR?.e.id||getLast();CUR=null;
+  const p=parse(xml),before=CUR?.e.id||getLast();CUR=null;VW='';
   {const a=getSaved();own=a.find(x=>x.id===before)||a.find(x=>x.cls===ascOf(p))||null}
   match=getSaved().map(e=>({e})).find(({e})=>(e.cls===ascOf(p)||e.cls===p.cls)&&+p.level>=(e.level||0))?.e||null;
   show(xml);setLast(null);drawHist();
@@ -556,24 +567,82 @@ async function addState(e,xml){
   if(e.goal){e.goal.done={};delete e.goal.lv}e.cls=ascOf(p);e.level=+p.level;const ok=store(e);await openEntry(e);
   return ok?'Aktualisiert auf den neuen Stand. Was neu ist, steht unten im Verlauf.':'Der neue Stand wird angezeigt, konnte aber nicht gespeichert werden. Der Speicher ist voll.';
 }
-function drawSaved(){
-  const a=getSaved();
-  $('savedList').innerHTML=a.map(x=>`<li><button data-open="${esc(x.id)}">${esc(titleOf(x))}${x.level?`<br><small>${esc(x.cls)}, Level ${esc(x.level)}</small>`:''}</button><button data-del="${esc(x.id)}" aria-label="${esc(titleOf(x))} löschen">Löschen</button></li>`).join('')||'<li>Noch keine Builds gespeichert. Sie bleiben nur in diesem Browser.</li>';
+const WKEY='poe2wish';
+/* Alle Wunsch-Builds: {id,name,cls,level,t,code}. Ältere stecken nur im Charakter und werden übernommen */
+function getWish(){
+  let a=[];try{a=JSON.parse(localStorage.getItem(WKEY))||[]}catch{}
+  return Array.isArray(a)?a:[];
 }
+const setWish=a=>{try{localStorage.setItem(WKEY,JSON.stringify(a));return true}catch{return false}};
+function addWish(code,G){
+  const a=getWish();let w=a.find(x=>x.code===code);
+  if(!w){w={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'',cls:ascOf(G),level:+G.level,t:Date.now(),code};a.unshift(w);setWish(a)}
+  return w;
+}
+const wishName=(code,G)=>getWish().find(x=>x.code===code)?.name||nameOf(G);
+const thumb=p=>{const s=(p.itemSets.find(x=>x.id===p.act.itemSets)||p.itemSets[0])?.slots||[],w=s.find(x=>x.name==='Weapon 1');return pic(w?.it||null,'Weapon 1')};
+let edit='',ovRun=0;
+async function drawSaved(){
+  const run=++ovRun,a=getSaved();
+  for(const x of a)if(x.goal&&!getWish().some(w=>w.code===x.goal.code))try{addWish(x.goal.code,await parsed(x.goal.code))}catch{}
+  const W=getWish(),P=new Map;for(const x of [...a.map(x=>x.hist.at(-1).code),...W.map(x=>x.code)])try{P.set(x,await parsed(x))}catch{}
+  if(run!==ovRun)return;
+  const base=CUR?.e||a.find(x=>x.id===getLast())||own,del=(k,id,n)=>`<button data-${k}="${esc(id)}" aria-label="${esc(n)} löschen">Löschen</button>`;
+  $('savedList').innerHTML=a.map(x=>{const p=P.get(x.hist.at(-1).code),g=x.goal&&P.get(x.goal.code);if(!p)return `<li class="pc"><div class="act"><span>${esc(titleOf(x))} ist beschädigt</span>${del('del',x.id,titleOf(x))}</div></li>`;
+    return `<li class="pc ${CUR?.e.id===x.id?'on':''}"><button class="open" data-open="${esc(x.id)}">${thumb(p)}<span><b>${esc(titleOf(x))}</b><small>${esc(ascOf(p))}, Level ${esc(p.level)}</small>${g?`<small class="goal">Ziel: ${esc(wishName(x.goal.code,g))}</small>`:''}</span></button><div class="act">${del('del',x.id,titleOf(x))}</div></li>`}).join('')||'<li class="none">Noch keiner gespeichert. Setz oben unter „Mein Charakter“ einen Code ein.</li>';
+  $('wishList').innerHTML=W.map(w=>{const p=P.get(w.code);if(!p)return `<li class="pc"><div class="act"><span>Wunsch-Build ist beschädigt</span>${del('wdel',w.id,'Wunsch-Build')}</div></li>`;
+    const n=w.name||nameOf(p),by=a.filter(x=>x.goal?.code===w.code).map(titleOf);
+    return `<li class="pc wish ${VW===w.id?'on':''}"><button class="open" data-view="${esc(w.id)}">${thumb(p)}<span><b>${esc(n)}</b><small>${w.name?esc(nameOf(p)):esc(p.cls)}</small>${by.length?`<small class="goal">Ziel von ${esc(by.join(', '))}</small>`:''}</span></button>`+
+      (edit===w.id?`<form data-ren="${esc(w.id)}"><input id="renIn" aria-label="Name" maxlength="60" value="${esc(w.name)}" placeholder="Eigener Name"><button class="go">OK</button></form>`:`<div class="act">${base&&base.goal?.code!==w.code?`<button class="cmp" data-cmp="${esc(w.id)}">Ziel für ${esc(titleOf(base))}</button>`:''}<button data-edit="${esc(w.id)}">Umbenennen</button>${del('wdel',w.id,n)}</div>`)+'</li>'}).join('')||'<li class="none">Noch keine. Setz oben unter „Wunsch-Build“ einen Code ein.</li>';
+}
+const root=document.documentElement,ov=$('over'),shade=$('shade');
+function overview(f){
+  root.classList.remove('drag');ov.style.transform=shade.style.opacity='';
+  root.classList.toggle('ov',f);ov.inert=!f;$('savedBtn').setAttribute('aria-expanded',f);
+  if(f){drawSaved();$('ovX').focus({preventScroll:true})}else{edit='';if(ov.contains(document.activeElement))document.activeElement.blur()}
+}
+const closeSaved=()=>overview(false);
+/* Wischen: nach rechts öffnet, nach links schließt */
+{
+  let x0=0,y0=0,dir=0,on2=false,t0=0,dx=0;
+  const end=ok=>{if(dir!==1){dir=0;return}dir=0;const v=dx/(Date.now()-t0+1),go=ok&&(on2?!(dx<-60||v<-.4):dx>70||v>.4);overview(go)};
+  document.addEventListener('touchstart',e=>{
+    on2=root.classList.contains('ov');dir=e.touches.length>1||$('dlg').open||e.target.closest?.('canvas,input,textarea,select')?2:0;
+    x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();dx=0},{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(dir===2)return;dx=e.touches[0].clientX-x0;const dy=e.touches[0].clientY-y0;
+    if(!dir){if(Math.abs(dx)<12&&Math.abs(dy)<12)return;if(Math.abs(dx)<Math.abs(dy)*1.5||(on2?dx>0:dx<0)){dir=2;return}dir=1;if(!on2)drawSaved();root.classList.add('drag')}
+    e.preventDefault();const w=ov.offsetWidth,p=Math.max(0,Math.min(w,on2?w+dx:dx));ov.style.transform=`translateX(${p-w}px)`;shade.style.opacity=p/w;
+  },{passive:false});
+  document.addEventListener('touchend',()=>end(true));document.addEventListener('touchcancel',()=>{if(dir===1){dir=0;overview(on2)}});
+}
+shade.addEventListener('click',closeSaved);$('ovX').addEventListener('click',()=>{closeSaved();$('savedBtn').focus({preventScroll:true})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('ov'))closeSaved()});
 const flash=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;clearTimeout(b.t);b.t=setTimeout(()=>b.textContent=o,1800)};
-const closeSaved=()=>{$('saved').hidden=true;$('savedBtn').setAttribute('aria-expanded',false)};
 
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();msg('');
   try{const x=await decode($('codeIn').value);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build. Füge einen Code aus Path of Building 2 oder von poe.ninja ein.');showNew(x);$('codeIn').value='';$('cls').scrollIntoView({block:'center'});if(!own)msg('Willst du diesen Build mit einem neuen Charakter spielen? Dann tippe auf „Von Level 1 nachbauen“.');else msg(match?'Ist das dein eigener Charakter? Dann tippe auf „Neuer Stand von '+titleOf(match)+'“. Willst du diesen Build nachbauen, tippe auf „Als Wunsch-Build für '+titleOf(own)+'“.':'Willst du diesen Build nachbauen? Dann tippe auf „Als Wunsch-Build für '+titleOf(own)+'“.')}catch(err){msg(err.message)}
 });
-$('savedBtn').addEventListener('click',()=>{const s=$('saved');s.hidden=!s.hidden;if(!s.hidden)scrollTo(0,0);$('savedBtn').setAttribute('aria-expanded',!s.hidden);drawSaved()});
-$('savedList').addEventListener('click',async e=>{
-  const t=e.target.closest('button');if(!t)return;const a=getSaved();
-  if(t.dataset.open){try{await openEntry(a.find(x=>x.id===t.dataset.open));msg('');closeSaved()}catch(err){msg(err.message)}}
-  else if(t.dataset.sure){const id=t.dataset.del;setSaved(a.filter(x=>x.id!==id));if(getLast()===id)setLast(null);if(CUR?.e.id===id){CUR=null;draw();drawHist()}if(match?.id===id||own?.id===id){match=own=null;draw()}drawSaved()}
-  else{t.dataset.sure=1;t.textContent='Wirklich löschen?';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='Löschen'}},4000)}
+$('savedBtn').addEventListener('click',()=>overview(!root.classList.contains('ov')));
+/* Zweimal tippen zum Löschen */
+const sure=t=>{if(t.dataset.sure)return true;t.dataset.sure=1;t.textContent='Wirklich löschen?';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='Löschen'}},4000);return false};
+ov.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;const d=t.dataset,a=getSaved(),W=getWish();
+  try{
+    if(d.open){await openEntry(a.find(x=>x.id===d.open));msg('');closeSaved();scrollTo(0,0)}
+    else if(d.view){await viewWish(W.find(x=>x.id===d.view));closeSaved();$('cls').scrollIntoView({block:'center'})}
+    else if(d.cmp){const c=CUR?.e||a.find(x=>x.id===getLast())||own,w=W.find(x=>x.id===d.cmp);msg('');closeSaved();if(c)await setGoal(c,await decode(w.code))}
+    else if(d.edit){edit=d.edit;await drawSaved();$('renIn')?.focus()}
+    else if(d.del&&sure(t)){const id=d.del;setSaved(a.filter(x=>x.id!==id));if(getLast()===id)setLast(null);if(match?.id===id||own?.id===id)match=own=null;if(CUR?.e.id===id){CUR=null;show(DEMO,true);drawHist()}else draw();drawSaved()}
+    else if(d.wdel&&sure(t)){
+      const w=W.find(x=>x.id===d.wdel);setWish(W.filter(x=>x!==w));
+      setSaved(a.map(x=>{if(x.goal?.code===w.code)delete x.goal;return x}));if(CUR?.e.goal?.code===w.code)delete CUR.e.goal;
+      if(VW===w.id){VW='';const c=a.find(x=>x.id===getLast());c?await openEntry(c):show(DEMO,true)}else draw();drawSaved()}
+  }catch(err){closeSaved();msg(err.message)}
 });
+ov.addEventListener('submit',e=>{e.preventDefault();const id=e.target.dataset.ren;if(!id)return;const W=getWish(),w=W.find(x=>x.id===id);if(w)w.name=$('renIn').value.trim();setWish(W);edit='';drawSaved();draw()});
+async function viewWish(w){const l=getLast();msg('');showNew(await decode(w.code));setLast(l);VW=w.id;match=null;draw()}
 async function saveNew(){
   const code=await encode(XML),g=cur('skillSets')?.groups[B.main-1],m=g?.gems.find(x=>!x.sup)?.n;
   const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:[m,ascOf(B)].filter(Boolean).join(', '),char:'',link:'',cls:ascOf(B),level:+B.level,hist:[{t:Date.now(),code}]};
@@ -651,7 +720,7 @@ async function drawWay(){
   const gi=pickS('itemSets'),gs=pickS('skillSets'),gt=pickS('specs'),mi=cur('itemSets'),ms=cur('skillSets'),mt=cur('specs');
   $('wayBox').hidden=false;
   ticked=g.done||={};const L=Math.max(+me.level||1,Math.min(100,g.lv||0)),noAsc=ascOf(me)===me.cls,NOW=[],later=n=>n>L?`<span class="lv">ab Level ${n}</span>`:'';
-  $('wayName').textContent=`${titleOf(c.e)}, Level ${L} → ${nameOf(G)}`;
+  $('wayName').textContent=`${titleOf(c.e)}, Level ${L} → ${wishName(g.code,G)}`;
   $('waySets').innerHTML=`<label>Dein Level<input id="g-lv" type="number" inputmode="numeric" min="${esc(me.level)}" max="100" value="${L}"></label>`+[['itemSets','Ausrüstung'],['skillSets','Skills'],['specs','Passivbaum']].filter(([k])=>G[k].length>1).map(([k,l])=>`<label>${l} vom Wunsch-Build<select id="g-${k}" data-g="${k}">${G[k].map(x=>`<option value="${esc(x.id)}" ${x===pickS(k)?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label>`).join('');
   const H=[],sameAsc=ascOf(G)===ascOf(me)||noAsc&&G.cls===me.cls;
   if(TN)vis=[...TN.values()].filter(n=>!n[6]||n[6]===me.asc||sameAsc&&n[6]===G.asc);
@@ -740,7 +809,7 @@ async function drawWay(){
 }
 async function setGoal(e,xml){
   const code=await encode(xml);if(e.hist.at(-1).code===code||!changes(await parsed(e.hist.at(-1).code),parse(xml)).length)throw Error('Das ist dein eigener Charakter. Setz den Code von einem anderen Build ein.');
-  e.goal={code,sel:{}};PC.delete(code);const ok=store(e);
+  e.goal={code,sel:{}};addWish(code,parse(xml));const ok=store(e);
   await openEntry(e);if(!ok)msg('Der Wunsch-Build wird angezeigt, konnte aber nicht gespeichert werden. Der Speicher ist voll.');$('wayBox').scrollIntoView({block:'start'});
 }
 let gm=0,gb=false;
@@ -749,6 +818,7 @@ async function takeGoal(){
   const t=$('goalIn').value;if(gb||!t.trim())return;gb=true;msg('Wunsch-Build wird gelesen');
   try{
     const x=await decode(t);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build.');const G=parse(x);
+    if(!CUR&&VW){const c=getSaved().find(x=>x.id===getLast());c?await openEntry(c):show(DEMO,true)}
     if(!CUR&&!sample)await saveNew();
     msg('');CUR?await setGoal(CUR.e,x):await freshFrom(G,x);
   }catch(err){msg(err.message)}
