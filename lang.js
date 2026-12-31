@@ -38,6 +38,11 @@ const WORDS = {
   'Alle paar Level eine bessere Waffe, sonst Leben, Resistenzen und Lauftempo': 'A better weapon every few levels, otherwise life, resistances and movement speed',
   'gleich': 'same', 'gleiches Unique': 'same unique', 'leer': 'empty', 'ohne Supports': 'no supports', 'hast du nicht': 'you don\u2019t have it', 'nutzt er nicht': 'not used', 'Verderbt': 'Corrupted', 'Gespiegelt': 'Mirrored',
   'Sturmkralle': 'Storm Talon', 'Dornenköcher': 'Thorn Quiver', 'Nebelblick': 'Mist Gaze', 'Aschenmantel': 'Ash Mantle', 'Funkengriff': 'Spark Grip', 'Windspur': 'Wind Trail', 'Tiefenauge': 'Deep Eye', 'Lebendiger Saphirring': 'Vivid Sapphire Ring', 'Seelenschleife': 'Soul Loop',
+  'Besseren Build finden': 'Find a better build', 'Sucht auf poe.ninja Spieler mit deiner Klasse, die bessere Werte haben als du.': 'Searches poe.ninja for players of your class with better stats than you.',
+  'Wichtig ist mir': 'I care most about', 'Schaden': 'Damage', 'Überleben': 'Survival', 'Höchstens Level': 'Maximum level', 'Mindestens so viel wie ich': 'At least as much as I have', 'Egal': 'Any', 'Passende Builds zeigen': 'Show matching builds',
+  'Einen Spieler aus der Liste antippen, die besten stehen oben.': 'Tap a player in the list, the best are at the top.', 'Bei ihm auf „Copy PoB code“ tippen, bis „Copied“ erscheint.': 'Tap “Copy PoB code” there until it says “Copied”.',
+  'Hierher zurückkommen und den Code einsetzen. Der Vergleich startet von selbst.': 'Come back here and paste the code. The comparison starts by itself.', 'Gefundenen Build hier einsetzen': 'Paste the build you found here',
+  'Bringt dir:': 'Gives you:', 'Die Werte sind etwa so gut wie deine.': 'The stats are about as good as yours.',
   'Dafür neuen Charakter ab Level 1 anlegen': 'Create a new level 1 character for it', 'Level': 'Level'
 };
 
@@ -93,6 +98,8 @@ const PHRASES = [
   ['^Ziel: ', 'Target: '], ['^Ziel von ', 'Target of '], ['^Ziel für ', 'Set as target for '], ['ist beschädigt$', 'is damaged'], ['^(.+) löschen$', 'Delete $1'], [' vom Wunsch-Build$', ' of the target build'],
   ['Daten gesichert\\. .*', 'Backup copied. Paste it under “My character” in the new app.'], ['Wiederhergestellt: (\\d+) Charaktere und (\\d+) Wunsch-Builds\\.', 'Restored: $1 characters and $2 target builds.'], ['Diese Sicherung ist beschädigt\\.', 'This backup is damaged.'],
   ['Kopiert alle Charaktere und Wunsch-Builds als Text\\. .*', 'Copies all characters and target builds as text. To restore, paste it above under “My character”.'],
+  ['^(\\d+) von (\\d+) Skills hast du schon, dazu (\\d+) von (\\d+) Passivpunkten\\.', 'You already have $1 of $2 skills and $3 of $4 passive points.'], ['^(\\d+) von (\\d+) Skills hast du schon\\.', 'You already have $1 of $2 skills.'],
+  ['(\\d+)-mal so hoch', '$1 times as high'], ['Effektives Leben (?=[+−\\d])', 'Effective life '], ['Leben (?=[+−\\d])', 'Life '], ['Schaden (?=[+−\\d])', 'Damage '], ['Energieschild (?=[+−\\d])', 'Energy Shield '],
   ['^mit Juwel ', 'with jewel '], ['^Juwel: ', 'Jewel: '], ['^, durch ', ', from '], ['^durch ', 'from '], ['(\\d+) % Qualität', '$1% quality'], ['Qualität (\\S+) %', 'Quality $1%'], ['Itemlevel ', 'Item level '], ['(\\d+) Sockel', '$1 sockets'], [', aus$', ', off'], ['\\(du: (.+?) bis (.+?)\\)', '(you: $1 to $2)'], ['\\(du: ', '(you: '],
   ['Schaden/s mit ', 'DPS with '], ['\\bNeuer ([A-Z])', 'New $1'], [' mit ([A-Z])', ' with $1'], [' leer$', ' empty'], ['^Zweitwaffe ', 'Swap weapon '], ['^Flakon ', 'Flask '], ['^Talisman ', 'Charm '], ['Wunsch-Build', 'target build']
 ].map(([a, b]) => [new RegExp(a, 'g'), b]);

@@ -33,7 +33,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .UNIQUE,.RELIC{--r:var(--unique)}.RARE{--r:var(--rare)}.MAGIC{--r:var(--magic)}.NORMAL{--r:var(--normal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="lang.js?v=202612311214"></script>
+<script src="lang.js?v=202612311240"></script>
 </head>
 <body>
 <style>
@@ -142,7 +142,23 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 #waySets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#waySets label{display:grid;font-size:14px;color:var(--mute);flex:1 1 140px}#waySets select{width:100%;color:var(--ink)}
 .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:8px}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
 </style>
-<div class="w" id="wayBox" hidden><section class="card"><h2 class="fh"><button data-f="weg" aria-expanded="true">Dein Weg zum Wunsch-Build<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><p class="sub" id="wayName"></p><div id="waySets"></div><div id="now"></div><div id="way"></div><div id="wayFoot"><button id="wayTree">Im Baum zeigen</button><button id="wayNew">Anderer Wunsch-Build</button><button id="wayDel">Wunsch-Build entfernen</button></div></section></div>
+<style>
+#findBox{padding-bottom:12px}#findBox .sub{color:var(--mute);margin:-6px 0 14px}
+.fg{display:grid;gap:12px;margin-bottom:14px}.fg label,.fg fieldset{font-size:15px;color:var(--mute)}.fg select,.fg input[type=number]{width:100%;min-height:44px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:4px}
+.fg fieldset{border:0;margin:0;padding:0}.fg legend{padding:0;margin-bottom:4px}.ck{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:0 12px}.fg .ck label{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink)}.ck input{width:22px;height:22px;accent-color:var(--acc);flex:none;margin:0}.ck small{display:block;color:var(--mute);font-size:14px}
+#findBox .btn{width:100%;justify-content:center}#findBox ol{margin:14px 0 10px;padding-left:22px}#find2{width:100%;height:56px;resize:none;background:var(--bg);border:1px dashed #ffb44a;border-radius:8px;padding:12px}
+#fitLine{background:var(--panel);border-radius:8px;padding:12px 14px;margin-bottom:14px}#fitLine b{font-weight:600}#fitLine p+p{color:var(--mute);font-size:15px;margin-top:4px}
+@media(min-width:600px){.fg{grid-template-columns:1fr 1fr}.fg fieldset{grid-column:1/-1}}
+</style>
+<div class="w" id="findBox" hidden><section class="card"><h2 class="fh"><button data-f="such" aria-expanded="true">Besseren Build finden<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2>
+<p class="sub">Sucht auf poe.ninja Spieler mit deiner Klasse, die bessere Werte haben als du.</p>
+<div class="fg"><label>Skill<select id="fSkill"></select></label><label>Wichtig ist mir<select id="fSort"><option value="dps">Schaden</option><option value="ehp">Überleben</option></select></label>
+<label>Höchstens Level<input id="fMax" type="number" inputmode="numeric" min="86" max="100"></label>
+<fieldset><legend>Mindestens so viel wie ich</legend><div class="ck" id="fMin"></div></fieldset></div>
+<a class="btn go" id="fGo" target="_blank" rel="noopener noreferrer">Passende Builds zeigen</a>
+<ol><li>Einen Spieler aus der Liste antippen, die besten stehen oben.</li><li>Bei ihm auf „Copy PoB code“ tippen, bis „Copied“ erscheint.</li><li>Hierher zurückkommen und den Code einsetzen. Der Vergleich startet von selbst.</li></ol>
+<textarea id="find2" aria-label="Gefundenen Build hier einsetzen" placeholder="Gefundenen Build hier einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></section></div>
+<div class="w" id="wayBox" hidden><section class="card"><h2 class="fh"><button data-f="weg" aria-expanded="true">Dein Weg zum Wunsch-Build<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></button></h2><p class="sub" id="wayName"></p><div id="waySets"></div><div id="fitLine"></div><div id="now"></div><div id="way"></div><div id="wayFoot"><button id="wayTree">Im Baum zeigen</button><button id="wayNew">Anderer Wunsch-Build</button><button id="waySeek">Besseren Build finden</button><button id="wayDel">Wunsch-Build entfernen</button></div></section></div>
 <style>
 #vsBox{padding-bottom:12px}
 .vh,.vr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -215,7 +231,7 @@ dialog ul{list-style:none;padding:12px 0;margin:0 0 14px;border-top:1px solid va
 dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 dialog button{width:100%}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311214</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311240</div></footer>
 <dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dClose">Schließen</button></dialog>
 
 <script>
@@ -388,7 +404,7 @@ function draw(){
     const isMain=i+1===B.main&&ss.id===(B.act.skillSets||ss.id);
     return `<div class="card ${isMain?'main':''} ${g.on?'':'off'}"><div class="gh">${head?gemPic(head):''}<div><h3>${esc(head?head.n:g.label||'Unterstützung')}</h3><p>${head?inf(head):''}${g.src?`<span>${head?', ':''}durch ${esc(g.src)}</span>`:''}${g.on?'':'<span> Deaktiviert</span>'}</p></div></div>${rest.length?`<ul>${rest.map(x=>`<li>${gemPic(x)}<div>${esc(x.n)} ${inf(x)}</div></li>`).join('')}</ul>`:''}</div>`}).join('')||'<p>In diesem Set sind keine Skills.</p>';
   treeShow(sp);
-  drawWay();
+  drawFind();drawWay();
   $('notes').textContent=B.notes;$('notesBox').hidden=!B.notes;
 }
 function show(xml,isSample){
@@ -504,14 +520,14 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(()=>later2&&cv.clientWidth?fit(later2):paint());ro.observe(cv);
-const VER='202612311214',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202612311240',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
   if(document.hidden||Date.now()-seen<60000)return;seen=Date.now();
   try{
     const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
-    if(!/^\d{8,14}$/.test(v)||v===VER||document.activeElement?.matches('input,textarea')||$('codeIn').value||$('goalIn').value||$('upIn').value||(!CUR&&!sample))return;
+    if(!/^\d{8,14}$/.test(v)||v===VER||document.activeElement?.matches('input,textarea')||$('codeIn').value||$('goalIn').value||$('find2').value||$('upIn').value||(!CUR&&!sample))return;
     const k='poe2upd',p=JSON.parse(sessionStorage.getItem(k)||'{}');if(p.v===v&&Date.now()-p.t<6e5)return;
     sessionStorage.setItem(k,JSON.stringify({v,t:Date.now()}));
     await fetch(location.pathname,{cache:'reload'});location.reload();
@@ -866,8 +882,42 @@ async function drawWay(){
   const restOpen=[...document.querySelectorAll('#way details[data-s]')].filter(d=>d.querySelector('.rest[open]')).map(d=>d.dataset.s);
   $('way').innerHTML=H.join('');
   restOpen.forEach(t=>document.querySelector(`#way details[data-s="${t}"] .rest`)?.setAttribute('open',''));
-  drawVs(c.e,me,G,{mi,ms,mt,gi,gs,gt},wishName(g.code,G));
+  drawFit(me,G,{ms,gs,mt,gt});drawVs(c.e,me,G,{mi,ms,mt,gi,gs,gt},wishName(g.code,G));
   $('leg').hidden=!(need.size||drop.size);$('wayTree').hidden=!(need.size||drop.size);paint();
+}
+/* ---------- Build-Suche: baut nur einen Link zur Suche auf poe.ninja ---------- */
+const dpsOf=p=>p.stats[['FullDPS','CombinedDPS','TotalDPS'].find(k=>p.stats[k]>0)]||0;
+const FMIN=[['dps','Schaden',dpsOf],['life','Leben',p=>p.stats.Life||0],['ehp','Effektives Leben',p=>p.stats.TotalEHP||0],['energyshield','Energieschild',p=>p.stats.EnergyShield||0]];
+let fFor=null;
+function drawFind(){
+  const show=!sample&&!VW&&+B.level>1&&ascOf(B)!==B.cls;$('findBox').hidden=!show;$('waySeek').hidden=!show;if(!show)return;
+  if(FOLD.such===undefined)fold('such',!!CUR?.e.goal);
+  if(fFor!==B){
+    fFor=B;const g=cur('skillSets')?.groups||[],m=mainOf(B),a=[...new Set(g.filter(x=>x.on).flatMap(x=>x.gems.filter(y=>!y.sup).map(y=>y.n)))].filter(n=>n!==m);
+    $('fSkill').innerHTML=(m?`<option value="${esc(m)}">${esc(m)}</option>`:'')+a.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')+'<option value="">Egal</option>';
+    $('fMax').value=Math.min(100,Math.max(92,+B.level+10));
+    $('fMin').innerHTML=FMIN.map(([k,l,f])=>{const v=Math.round(f(B));return v>1?`<label><input type="checkbox" id="f-${k}" data-k="${k}" data-v="${v}" ${k==='energyshield'?'':'checked'}><span>${l}<small>${nf(v)}</small></span></label>`:''}).join('');
+  }
+  findLink();
+}
+function findLink(){
+  const lg=(CUR?.e.link||'').match(/\/poe2\/(?:profile\/[^/]+|builds)\/([a-z0-9-]+)\/character/)?.[1]||String(PR.league||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const q=new URLSearchParams({class:B.asc}),sk=$('fSkill').value;if(sk)q.set('skills',sk);
+  document.querySelectorAll('#fMin input:checked').forEach(i=>{if(i.dataset.k!=='dps'||!sk||sk===mainOf(B))q.set('min-'+i.dataset.k,i.dataset.v)});
+  const mx=Math.round(+$('fMax').value);if(mx>=86&&mx<100)q.set('max-level',mx);q.set('sort',$('fSort').value);
+  $('fGo').href='https://poe.ninja/poe2/builds'+(lg?'/'+lg:'')+'?'+q;
+}
+$('findBox').addEventListener('input',e=>{if(e.target.id!=='find2')findLink()});
+$('find2').addEventListener('input',()=>{clearTimeout(gm);gm=setTimeout(()=>{$('goalIn').value=$('find2').value;$('find2').value='';$('find2').blur();takeGoal()},250)});
+$('waySeek').addEventListener('click',()=>{keepFold('such',0);fold('such',0);$('findBox').scrollIntoView({block:'start'})});
+/* Kurzurteil: was bringt der Wunsch-Build, wie ähnlich ist er? */
+function drawFit(me,G,{ms,gs,mt,gt}){
+  const pc=(l,x,y)=>{if(!(x>0)||!(y>0))return '';const f=y/x;return f>=1.050?`${l} ${f>=3?nf(f)+'-mal so hoch':'+'+nf((f-1)*100)+' %'}`:f<=.950?`${l} −${nf((1-f)*100)} %`:''};
+  const same=mainOf(me)===mainOf(G),v=[same?pc('Schaden',dpsOf(me),dpsOf(G)):'',pc('Effektives Leben',me.stats.TotalEHP,G.stats.TotalEHP),pc('Leben',me.stats.Life,G.stats.Life),pc('Energieschild',me.stats.EnergyShield,G.stats.EnergyShield)].filter(Boolean);
+  const sk=s=>new Set((s?.groups||[]).filter(x=>x.on).flatMap(x=>x.gems.filter(y=>!y.sup).map(y=>y.n))),a=sk(ms),b=sk(gs),n=[...b].filter(x=>a.has(x)).length;
+  const A=new Set(mt?.ids),p=(gt?.ids||[]).filter(i=>{const k=TN?.get(i);return k&&!k[6]&&k[3]<5}),q=p.filter(i=>A.has(i)).length;
+  $('fitLine').hidden=!a.size;
+  $('fitLine').innerHTML=`<p>${v.length?'<b>Bringt dir:</b> '+esc(v.join(', ')):'Die Werte sind etwa so gut wie deine.'}</p><p>${n} von ${b.size} Skills hast du schon${p.length?`, dazu ${q} von ${p.length} Passivpunkten`:''}.</p>`;
 }
 /* ---------- Gegenüberstellung ---------- */
 function drawVs(e,me,G,{mi,ms,mt,gi,gs,gt},gn){
