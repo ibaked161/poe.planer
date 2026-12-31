@@ -35,20 +35,25 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .bar .w{display:flex;align-items:center;justify-content:space-between;padding-block:10px}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px}.brand svg{width:28px;height:28px;color:var(--acc)}
 .top{padding-block:16px 4px}
-.top form{display:grid;gap:10px}
+.top form,.wish{display:grid;gap:8px;align-content:start}.two{display:grid;gap:16px}.top label{font-weight:600}.wish label{color:#ffcf8a}#goalNow{color:var(--mute);font-size:15px}#msg{margin-top:12px}
 .top textarea{width:100%;height:50px;resize:vertical;background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:12px}
 .top textarea::placeholder{color:var(--mute)}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 #msg{color:var(--bad);font-weight:500}
-@media(min-width:700px){.top form{grid-template-columns:1fr auto;align-items:start}#msg{grid-column:1/-1}}
+#goalIn{border-color:#8a6a3a}
+@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
 </style>
 <header class="bar"><div class="w"><span class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2.500l7.500 2.800v6.200c0 4.800-3.200 8-7.500 10-4.300-2-7.500-5.200-7.500-10V5.300z"/><path d="M12 7l3.500 4-3.500 5.500L8.500 11z"/></svg>PoE2 Builds</span><button type="button" id="savedBtn" aria-expanded="false" aria-controls="saved">Gespeichert</button></div></header>
 <div class="top"><div class="w">
-<form id="form">
-<textarea id="codeIn" aria-label="Code aus Path of Building 2" placeholder="Code aus Path of Building 2 einfügen" spellcheck="false" autocomplete="off"></textarea>
-<div class="row"><button class="go" id="load">Build anzeigen</button></div>
-<p id="msg" role="alert" hidden></p>
+<div class="two"><form id="form">
+<label for="codeIn">Mein Charakter</label>
+<textarea id="codeIn" placeholder="Code hier einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+<button class="go" id="load">Build anzeigen</button>
 </form>
+<div class="wish"><label for="goalIn">Wunsch-Build</label>
+<textarea id="goalIn" placeholder="Code vom Wunsch-Build einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="goalNow"></textarea>
+<p id="goalNow"></p></div></div>
+<p id="msg" role="alert" hidden></p>
 </div></div>
 
 <style>
@@ -84,13 +89,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 <main id="view">
 <div class="w head">
 <h1 id="cls"></h1><p class="sub" id="sub"></p>
-<div class="row"><button class="go" id="upd" aria-expanded="false" aria-controls="upBox">Aktualisieren</button><button id="goalBtn" aria-expanded="false" aria-controls="goalBox">Vorbild</button><button class="go" id="merge"></button><button class="go" id="asGoal"></button><button id="fresh">Von Level 1 nachbauen</button><button id="save">Speichern</button><button id="copy">Code kopieren</button></div>
-<section class="card" id="goalBox" hidden>
-<h2>Vorbild festlegen</h2>
-<p>Setz den Code von einem Build ein, den du nachbauen willst. Die App zeigt dir dann, was dir noch fehlt. Dein eigener Charakter bleibt unverändert.</p>
-<textarea id="goalIn" aria-label="Code vom Vorbild einsetzen" placeholder="Code vom Vorbild hier einsetzen" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
-<p id="goalMsg" role="status"></p>
-</section>
+<div class="row"><button class="go" id="upd" aria-expanded="false" aria-controls="upBox">Aktualisieren</button><button class="go" id="merge"></button><button class="go" id="asGoal"></button><button id="fresh">Von Level 1 nachbauen</button><button id="save">Speichern</button><button id="copy">Code kopieren</button></div>
 <section class="card" id="upBox" hidden>
 <h2>Charakter aktualisieren</h2>
 <form id="linkForm"><label for="linkIn">Link zu deiner Charakterseite auf poe.ninja</label><input id="linkIn" type="url" inputmode="url" autocomplete="off" placeholder="https://poe.ninja/poe2/profile/…"><button class="go">Link speichern</button></form>
@@ -102,7 +101,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 <div id="sets"></div>
 </div>
 <style>
-#goalBox{margin-top:12px}#goalBox p{color:var(--mute)}#goalIn{width:100%;height:64px;resize:none;margin-top:10px;background:var(--bg);border:1px dashed var(--acc);border-radius:8px;padding:12px}#goalMsg:not(:empty){margin-top:10px;color:var(--ink)}
+
 #wayBox{padding-bottom:12px}#wayBox .sub{color:var(--mute);margin:-8px 0 12px}
 #way details{border-top:1px solid var(--line)}#way summary{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:52px;cursor:pointer;font-weight:600;font-size:17px;list-style:none}#way summary::-webkit-details-marker{display:none}
 #way summary small{color:var(--mute);font-weight:500;font-size:14px;text-align:right}#way summary small.ok{color:var(--acc)}
@@ -121,7 +120,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 #waySets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#waySets label{display:grid;font-size:14px;color:var(--mute);flex:1 1 140px}#waySets select{width:100%;color:var(--ink)}
 .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:8px}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
 </style>
-<div class="w" id="wayBox" hidden><section class="card"><h2>Dein Weg zum Vorbild</h2><p class="sub" id="wayName"></p><div id="waySets"></div><div id="now"></div><div id="way"></div><div id="wayFoot"><button id="wayTree">Im Baum zeigen</button><button id="wayNew">Anderes Vorbild</button><button id="wayDel">Vorbild entfernen</button></div></section></div>
+<div class="w" id="wayBox" hidden><section class="card"><h2>Dein Weg zum Wunsch-Build</h2><p class="sub" id="wayName"></p><div id="waySets"></div><div id="now"></div><div id="way"></div><div id="wayFoot"><button id="wayTree">Im Baum zeigen</button><button id="wayNew">Anderer Wunsch-Build</button><button id="wayDel">Wunsch-Build entfernen</button></div></section></div>
 <div class="w" id="histBox" hidden><section class="card"><h2>Verlauf</h2><div id="hist"></div></section></div>
 <div class="w cols">
 <section class="card"><h2>Ausrüstung</h2><div class="doll" id="doll"></div><div class="more" id="more"></div></section>
@@ -180,7 +179,7 @@ dialog ul{list-style:none;padding:12px 0;margin:0 0 14px;border-top:1px solid va
 dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 dialog button{width:100%}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt.</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311125</div></footer>
 <dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dClose">Schließen</button></dialog>
 
 <script>
@@ -420,7 +419,7 @@ function render(){
 function sayNode(n){
   pick=n;const b=$('nInfo');
   if(!n){b.textContent='Tippe auf einen Knoten, um zu sehen, was er gibt.';return paint()}
-  const i=need.has(n[0])&&goalSpec?info(n,goalSpec):info(n);b.innerHTML=`<b>${esc(i.name)}</b>${esc(i.st.join('\n')||'Keine eigenen Werte')}\n<span>${need.has(n[0])?'Fehlt dir noch zum Vorbild':drop.has(n[0])?'Hat das Vorbild nicht, zurücksetzen':on.has(n[0])?'Gewählt':'Nicht gewählt'}</span>`;paint();
+  const i=need.has(n[0])&&goalSpec?info(n,goalSpec):info(n);b.innerHTML=`<b>${esc(i.name)}</b>${esc(i.st.join('\n')||'Keine eigenen Werte')}\n<span>${need.has(n[0])?'Fehlt dir noch zum Wunsch-Build':drop.has(n[0])?'Hat der Wunsch-Build nicht, zurücksetzen':on.has(n[0])?'Gewählt':'Nicht gewählt'}</span>`;paint();
 }
 function treeShow(sp){
   const old=spec;spec=sp||null;if(!TN||!sp)return;
@@ -458,7 +457,20 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(paint);ro.observe(cv);
-const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202612311125',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+/* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
+let seen=0;
+async function checkNew(){
+  if(document.hidden||Date.now()-seen<60000)return;seen=Date.now();
+  try{
+    const v=(await(await fetch('version.txt?'+Date.now(),{cache:'no-store'})).text()).trim();
+    if(!/^\d{8,14}$/.test(v)||v===VER||document.activeElement?.matches('input,textarea')||$('codeIn').value||$('goalIn').value||$('upIn').value||(!CUR&&!sample))return;
+    const k='poe2upd',p=JSON.parse(sessionStorage.getItem(k)||'{}');if(p.v===v&&Date.now()-p.t<6e5)return;
+    sessionStorage.setItem(k,JSON.stringify({v,t:Date.now()}));
+    await fetch(location.pathname,{cache:'reload'});location.reload();
+  }catch{}
+}
+document.addEventListener('visibilitychange',checkNew);addEventListener('pageshow',checkNew);setTimeout(checkNew,1500);
 getJ('tree.json').then(a=>{TN=new Map(a.map(n=>[n[0],n]));const s=spec;spec=null;treeShow(s);drawWay()}).catch(()=>{$('tMsg').textContent='Der Baum konnte nicht geladen werden. Lade die Seite neu.'});
 getJ('bases.json').then(a=>{UA=new Map(a.find(x=>x[0]==='@unique')[1]);LV=new Map(a.find(x=>x[0]==='@level')?.[1]);a=a.filter(x=>x[0][0]!=='@');BASE=new Map(a.flatMap(([t,b])=>b.map(n=>[n[0],t])));AR=new Map(a.flatMap(x=>x[1]).map(x=>[x[0],x[1]]));EX=new Map(a.flatMap(x=>x[1]).filter(x=>x[3]).map(x=>[x[0],x[3]]));SI=new Map(a.flatMap(x=>x[1]).filter(x=>x[2]).map(x=>[x[0],x[2]]));BL=[...BASE.keys()].sort((x,y)=>y.length-x.length);if(B)draw()}).catch(()=>{});
 getJ('gems.json').then(a=>{GI=new Map(a.map(g=>[g[0],g]));GN=new Map(a.map(g=>[g[1],g]));if(B)draw()}).catch(()=>{});
@@ -482,10 +494,10 @@ const ascOf=b=>b.asc&&b.asc!=='None'?b.asc:b.cls;
 let match=null,own=null;
 const titleOf=x=>x.char||x.name;
 function headState(){
-  $('upd').hidden=$('goalBtn').hidden=!CUR;$('goalBtn').textContent=CUR?.e.goal?'Vorbild ändern':'Vorbild';$('save').hidden=sample||!!CUR;
-  $('fresh').hidden=sample||!!CUR;const o=!sample&&!CUR&&own;$('asGoal').hidden=!o;if(o)$('asGoal').textContent='Als Vorbild für '+titleOf(o);
+  $('upd').hidden=!CUR;$('goalNow').textContent=CUR?.e.goal?'Ein neuer Code ersetzt den jetzigen Wunsch-Build von '+titleOf(CUR.e)+'.':CUR?'Wird mit '+titleOf(CUR.e)+' verglichen.':sample?'Ohne eigenen Charakter bekommst du einen Plan ab Level 1.':'';$('save').hidden=sample||!!CUR;
+  $('fresh').hidden=sample||!!CUR;const o=!sample&&!CUR&&own;$('asGoal').hidden=!o;if(o)$('asGoal').textContent='Als Wunsch-Build für '+titleOf(o);
   const m=!sample&&!CUR&&match;$('merge').hidden=!m;if(m)$('merge').textContent='Neuer Stand von '+titleOf(m);
-  if(!CUR){$('goalBox').hidden=true;$('goalBtn').setAttribute('aria-expanded',false);$('upBox').hidden=true;$('upd').setAttribute('aria-expanded',false)}
+  if(!CUR){$('upBox').hidden=true;$('upd').setAttribute('aria-expanded',false)}
 }
 function changes(a,b){
   const o=[],num=(l,x,y,u='')=>{x=Math.round(x);y=Math.round(y);if(Number.isFinite(x)&&Number.isFinite(y)&&x!==y)o.push([y>x?'up':'dn',`${l} ${nf(x)}${u} → ${nf(y)}${u}`])};
@@ -553,7 +565,7 @@ const closeSaved=()=>{$('saved').hidden=true;$('savedBtn').setAttribute('aria-ex
 
 $('form').addEventListener('submit',async e=>{
   e.preventDefault();msg('');
-  try{const x=await decode($('codeIn').value);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build. Füge einen Code aus Path of Building 2 oder von poe.ninja ein.');showNew(x);$('codeIn').value='';$('cls').scrollIntoView({block:'center'});if(!own)msg('Willst du diesen Build mit einem neuen Charakter spielen? Dann tippe auf „Von Level 1 nachbauen“.');else msg(match?'Ist das dein eigener Charakter? Dann tippe auf „Neuer Stand von '+titleOf(match)+'“. Willst du diesen Build nachbauen, tippe auf „Als Vorbild für '+titleOf(own)+'“.':'Willst du diesen Build nachbauen? Dann tippe auf „Als Vorbild für '+titleOf(own)+'“.')}catch(err){msg(err.message)}
+  try{const x=await decode($('codeIn').value);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build. Füge einen Code aus Path of Building 2 oder von poe.ninja ein.');showNew(x);$('codeIn').value='';$('cls').scrollIntoView({block:'center'});if(!own)msg('Willst du diesen Build mit einem neuen Charakter spielen? Dann tippe auf „Von Level 1 nachbauen“.');else msg(match?'Ist das dein eigener Charakter? Dann tippe auf „Neuer Stand von '+titleOf(match)+'“. Willst du diesen Build nachbauen, tippe auf „Als Wunsch-Build für '+titleOf(own)+'“.':'Willst du diesen Build nachbauen? Dann tippe auf „Als Wunsch-Build für '+titleOf(own)+'“.')}catch(err){msg(err.message)}
 });
 $('savedBtn').addEventListener('click',()=>{const s=$('saved');s.hidden=!s.hidden;if(!s.hidden)scrollTo(0,0);$('savedBtn').setAttribute('aria-expanded',!s.hidden);drawSaved()});
 $('savedList').addEventListener('click',async e=>{
@@ -562,14 +574,17 @@ $('savedList').addEventListener('click',async e=>{
   else if(t.dataset.sure){const id=t.dataset.del;setSaved(a.filter(x=>x.id!==id));if(getLast()===id)setLast(null);if(CUR?.e.id===id){CUR=null;draw();drawHist()}if(match?.id===id||own?.id===id){match=own=null;draw()}drawSaved()}
   else{t.dataset.sure=1;t.textContent='Wirklich löschen?';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='Löschen'}},4000)}
 });
-$('save').addEventListener('click',async()=>{
+async function saveNew(){
   const code=await encode(XML),g=cur('skillSets')?.groups[B.main-1],m=g?.gems.find(x=>!x.sup)?.n;
   const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:[m,ascOf(B)].filter(Boolean).join(', '),char:'',link:'',cls:ascOf(B),level:+B.level,hist:[{t:Date.now(),code}]};
-  if(!store(e))return flash($('save'),'Speichern nicht möglich');
-  await openEntry(e);$('upBox').hidden=false;$('upd').setAttribute('aria-expanded',true);$('upMsg').textContent='Gespeichert. Mit dem Link kannst du den Charakter später schnell aktualisieren.';
+  if(!store(e)){flash($('save'),'Speichern nicht möglich');throw Error('Speichern nicht möglich. Der Speicher ist voll.')}
+  await openEntry(e);
+}
+$('save').addEventListener('click',async()=>{try{await saveNew()}catch{return}
+  $('upBox').hidden=false;$('upd').setAttribute('aria-expanded',true);$('upMsg').textContent='Gespeichert. Mit dem Link kannst du den Charakter später schnell aktualisieren.';
 });
 $('merge').addEventListener('click',async()=>{const e=match;if(!e)return;msg('');const t=await addState(e,XML);$('upBox').hidden=false;$('upd').setAttribute('aria-expanded',true);$('upMsg').textContent=t});
-$('upd').addEventListener('click',()=>{const b=$('upBox');goalOpen(false);b.hidden=!b.hidden;$('upd').setAttribute('aria-expanded',!b.hidden);$('upMsg').textContent='';upView()});
+$('upd').addEventListener('click',()=>{const b=$('upBox');b.hidden=!b.hidden;$('upd').setAttribute('aria-expanded',!b.hidden);$('upMsg').textContent='';upView()});
 $('linkEdit').addEventListener('click',()=>{upView(true);$('linkIn').focus()});
 $('linkForm').addEventListener('submit',e=>{
   e.preventDefault();let u;try{u=new URL($('linkIn').value.trim())}catch{}
@@ -596,7 +611,7 @@ async function takeCode(){
 $('upIn').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(takeCode,250)});
 $('askN').addEventListener('click',()=>{wait=null;$('ask').hidden=true});
 $('askY').addEventListener('click',async()=>{const w=wait;wait=null;$('ask').hidden=true;if(w)$('upMsg').textContent=await addState(w.e,w.x)});
-/* ---------- Vorbild ---------- */
+/* ---------- Wunsch-Build ---------- */
 let goalSpec=null,wayRun=0;
 const mainOf=p=>{const g=p.skillSets.find(x=>x.id===p.act.skillSets)||p.skillSets[0],m=g?.groups[p.main-1],a=m?.gems.filter(x=>!x.sup)||[];return(a[m?.act-1]||a[0])?.n};
 const nameOf=p=>[ascOf(p),mainOf(p)?'mit '+mainOf(p):''].filter(Boolean).join(' ')+', Level '+p.level;
@@ -637,11 +652,11 @@ async function drawWay(){
   $('wayBox').hidden=false;
   ticked=g.done||={};const L=Math.max(+me.level||1,Math.min(100,g.lv||0)),noAsc=ascOf(me)===me.cls,NOW=[],later=n=>n>L?`<span class="lv">ab Level ${n}</span>`:'';
   $('wayName').textContent=`${titleOf(c.e)}, Level ${L} → ${nameOf(G)}`;
-  $('waySets').innerHTML=`<label>Dein Level<input id="g-lv" type="number" inputmode="numeric" min="${esc(me.level)}" max="100" value="${L}"></label>`+[['itemSets','Ausrüstung'],['skillSets','Skills'],['specs','Passivbaum']].filter(([k])=>G[k].length>1).map(([k,l])=>`<label>${l} vom Vorbild<select id="g-${k}" data-g="${k}">${G[k].map(x=>`<option value="${esc(x.id)}" ${x===pickS(k)?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label>`).join('');
+  $('waySets').innerHTML=`<label>Dein Level<input id="g-lv" type="number" inputmode="numeric" min="${esc(me.level)}" max="100" value="${L}"></label>`+[['itemSets','Ausrüstung'],['skillSets','Skills'],['specs','Passivbaum']].filter(([k])=>G[k].length>1).map(([k,l])=>`<label>${l} vom Wunsch-Build<select id="g-${k}" data-g="${k}">${G[k].map(x=>`<option value="${esc(x.id)}" ${x===pickS(k)?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label>`).join('');
   const H=[],sameAsc=ascOf(G)===ascOf(me)||noAsc&&G.cls===me.cls;
   if(TN)vis=[...TN.values()].filter(n=>!n[6]||n[6]===me.asc||sameAsc&&n[6]===G.asc);
-  if(G.cls!==me.cls)H.push(`<p class="hint">Achtung: Das Vorbild ist ${esc(G.cls)}, du spielst ${esc(me.cls)}. Du startest im Baum an einer anderen Stelle, vieles passt deshalb nicht.</p>`);
-  else if(!sameAsc)H.push(`<p class="hint">Das Vorbild hat eine andere Aszendenz (${esc(ascOf(G))}). Die Aszendenzpunkte lasse ich weg.</p>`);
+  if(G.cls!==me.cls)H.push(`<p class="hint">Achtung: Der Wunsch-Build ist ${esc(G.cls)}, du spielst ${esc(me.cls)}. Du startest im Baum an einer anderen Stelle, vieles passt deshalb nicht.</p><p><button data-fresh="1">Dafür neuen Charakter ab Level 1 anlegen</button></p>`);
+  else if(!sameAsc)H.push(`<p class="hint">Der Wunsch-Build hat eine andere Aszendenz (${esc(ascOf(G))}). Die Aszendenzpunkte lasse ich weg.</p>`);
   /* Skills */
   {
     const mine=new Map;for(const x of ms?.groups||[]){const h=x.gems.filter(y=>!y.sup);for(const a of h)mine.set(a.n,[...(mine.get(a.n)||[]),x])}
@@ -660,7 +675,7 @@ async function drawWay(){
       else okN.push(h.n);
     }
     const extra=[...mine].filter(([n,x])=>!seen.has(n)&&!x[0].src&&!/PlayerDefault/.test(x[0].gems.find(y=>y.n===n)?.id||'')).map(x=>x[0]);
-    H.push(sect('Skills',li.length?`${li.length} von ${li.length+okN.length} offen`:'',(li.length?`${li.some(x=>x.w<200)?'<p class="hint">Du brauchst nicht gleich alle Supports. Setz die oberen zuerst ein, sobald ein Skill Platz hat.</p>':''}`+listOf(li.sort((a,b)=>a.w-b.w)):'')+(okN.length?`<p class="hint">Passt schon: ${esc(okN.join(', '))}</p>`:'')+(extra.length?`<p class="hint">Nutzt das Vorbild nicht: ${esc(extra.join(', '))}</p>`:''),opened.Skills));
+    H.push(sect('Skills',li.length?`${li.length} von ${li.length+okN.length} offen`:'',(li.length?`${li.some(x=>x.w<200)?'<p class="hint">Du brauchst nicht gleich alle Supports. Setz die oberen zuerst ein, sobald ein Skill Platz hat.</p>':''}`+listOf(li.sort((a,b)=>a.w-b.w)):'')+(okN.length?`<p class="hint">Passt schon: ${esc(okN.join(', '))}</p>`:'')+(extra.length?`<p class="hint">Nutzt der Wunsch-Build nicht: ${esc(extra.join(', '))}</p>`:''),opened.Skills));
   }
   /* Passivbaum */
   need=new Set;drop=new Set;goalSpec=gt||null;
@@ -675,7 +690,7 @@ async function drawWay(){
     const big=del.filter(i=>K(i)[3]===2||K(i)[3]===3).map(i=>info(K(i),mt).name);
     const all=gt.ids.filter(plain).length;let h='';
     if(add.length||del.length){
-      h+=!mineN?`<p class="hint">Der fertige Baum hat ${all} Punkte, die bekommst du nach und nach durch Level und Quests. Geh der Reihe nach vor, „P.“ zeigt die Punkte bis zum nächsten Ziel.</p>`:`<p class="hint">${add.length?`${add.length===1?'Ein Punkt fehlt':add.length+' Punkte fehlen'} dir.`:'Dir fehlt kein Punkt.'}${del.length?` ${del.length===1?'Einen Punkt':del.length+' Punkte'} hat das Vorbild nicht. Die kannst du beim Hooded One gegen Gold zurücksetzen${big.length?', darunter '+esc(big.join(', ')):''}.`:''}${add.length>del.length?` ${add.length-del.length} Punkte bekommst du erst mit weiteren Leveln und Quests.`:''}${add.length?' Geh der Reihe nach vor, „P.“ zeigt die Punkte bis zum nächsten Ziel.':''}</p>`;
+      h+=!mineN?`<p class="hint">Der fertige Baum hat ${all} Punkte, die bekommst du nach und nach durch Level und Quests. Geh der Reihe nach vor, „P.“ zeigt die Punkte bis zum nächsten Ziel.</p>`:`<p class="hint">${add.length?`${add.length===1?'Ein Punkt fehlt':add.length+' Punkte fehlen'} dir.`:'Dir fehlt kein Punkt.'}${del.length?` ${del.length===1?'Einen Punkt':del.length+' Punkte'} hat der Wunsch-Build nicht. Die kannst du beim Hooded One gegen Gold zurücksetzen${big.length?', darunter '+esc(big.join(', ')):''}.`:''}${add.length>del.length?` ${add.length-del.length} Punkte bekommst du erst mit weiteren Leveln und Quests.`:''}${add.length?' Geh der Reihe nach vor, „P.“ zeigt die Punkte bis zum nächsten Ziel.':''}</p>`;
       const rows=R.steps.map(x=>row(x));{const f=rows.find(x=>!ticked[x.key]);if(f)NOW.push({key:f.key,p:.5,t:`Im Passivbaum zu ${esc(f.name)}`,d:`${f.pts===1?'1 Punkt':f.pts+' Punkte'}${f.lv>L?`, reicht etwa ab Level ${f.lv}`:''}`})}
       if(R.rest.length)rows.push({key:'p:rest',t:step(`<span class="num">${R.rest.length} P.</span>`,'Übrige kleine Knoten','<p>Im Baum orange markiert</p>','p:rest')});
       h+=listOf(rows);
@@ -687,7 +702,7 @@ async function drawWay(){
       const S=route(gt.ids.filter(i=>K(i)?.[6]===G.asc),A,gt.ids.filter(i=>K(i)?.[3]===6),x=>x[3]===2);
       if(aa.length&&L>=22){const f=S.steps.map(x=>row(x,true)).find(x=>!ticked[x.key]);if(f)NOW.push({key:f.key,p:1,t:noAsc?`Aszendenz ${esc(G.asc)} freischalten`:'Nächste Aszendenz-Prüfung schaffen',d:`Danach zu ${esc(f.name)}`})}
       const dn=ad.filter(i=>K(i)[3]===2).map(i=>info(K(i),mt).name);
-      H.push(sect('Aszendenz',aa.length||ad.length?`${n-aa.length} von ${n} Punkten`:'',(noAsc&&aa.length?`<p class="hint">Die Aszendenz ${esc(G.asc)} schaltest du mit deiner ersten Prüfung (Trial) in Akt 2 frei. Jede weitere Prüfung bringt 2 Punkte.</p>`:'')+(S.steps.length?listOf(S.steps.map(x=>row(x,true))):'')+(dn.length?`<p class="hint">Hat das Vorbild nicht: ${esc(dn.join(', '))}</p>`:''),opened.Aszendenz));
+      H.push(sect('Aszendenz',aa.length||ad.length?`${n-aa.length} von ${n} Punkten`:'',(noAsc&&aa.length?`<p class="hint">Die Aszendenz ${esc(G.asc)} schaltest du mit deiner ersten Prüfung (Trial) in Akt 2 frei. Jede weitere Prüfung bringt 2 Punkte.</p>`:'')+(S.steps.length?listOf(S.steps.map(x=>row(x,true))):'')+(dn.length?`<p class="hint">Hat der Wunsch-Build nicht: ${esc(dn.join(', '))}</p>`:''),opened.Aszendenz));
     }
     const q=gt.ids.filter(i=>K(i)?.[3]===7&&(!A.has(i)||(gt.vars[i]||'')!==(mt.vars[i]||'')));
     if(q.length)H.push(sect('Quest-Belohnungen',`${q.length} offen`,`<ol class="steps">${q.map(i=>{const x=info(K(i),gt);return step('',esc(x.name),`<p>${esc(x.st.join(' · '))}</p>`)}).join('')}</ol>`,opened['Quest-Belohnungen']));
@@ -725,18 +740,22 @@ async function drawWay(){
 }
 async function setGoal(e,xml){
   const code=await encode(xml);if(e.hist.at(-1).code===code||!changes(await parsed(e.hist.at(-1).code),parse(xml)).length)throw Error('Das ist dein eigener Charakter. Setz den Code von einem anderen Build ein.');
-  e.goal={code,sel:{}};PC.delete(code);const ok=store(e);$('goalBox').hidden=true;$('goalBtn').setAttribute('aria-expanded',false);
-  await openEntry(e);if(!ok)msg('Das Vorbild wird angezeigt, konnte aber nicht gespeichert werden. Der Speicher ist voll.');$('wayBox').scrollIntoView({block:'start'});
+  e.goal={code,sel:{}};PC.delete(code);const ok=store(e);
+  await openEntry(e);if(!ok)msg('Der Wunsch-Build wird angezeigt, konnte aber nicht gespeichert werden. Der Speicher ist voll.');$('wayBox').scrollIntoView({block:'start'});
 }
-let gm=0;
-$('goalIn').addEventListener('input',()=>{clearTimeout(gm);gm=setTimeout(async()=>{
-  const t=$('goalIn').value;if(!t.trim()||!CUR)return;$('goalMsg').textContent='Code wird gelesen';
-  try{const x=await decode(t);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build.');parse(x);await setGoal(CUR.e,x);$('goalMsg').textContent=''}catch(err){$('goalMsg').textContent=err.message}
-  $('goalIn').value='';$('goalIn').blur();
-},250)});
-const goalOpen=f=>{const b=$('goalBox');b.hidden=!f;$('goalBtn').setAttribute('aria-expanded',!!f);$('goalMsg').textContent='';if(f){$('upBox').hidden=true;$('upd').setAttribute('aria-expanded',false)}};
-$('goalBtn').addEventListener('click',()=>goalOpen($('goalBox').hidden));
-$('wayNew').addEventListener('click',()=>{goalOpen(true);$('goalBox').scrollIntoView({block:'center'})});
+let gm=0,gb=false;
+/* Wunsch-Build gehört zum offenen Charakter, sonst zum gezeigten Build, sonst zu einem neuen ab Level 1 */
+async function takeGoal(){
+  const t=$('goalIn').value;if(gb||!t.trim())return;gb=true;msg('Wunsch-Build wird gelesen');
+  try{
+    const x=await decode(t);if(x===DEMO)throw Error('Das ist der Code vom Beispiel-Build.');const G=parse(x);
+    if(!CUR&&!sample)await saveNew();
+    msg('');CUR?await setGoal(CUR.e,x):await freshFrom(G,x);
+  }catch(err){msg(err.message)}
+  $('goalIn').value='';$('goalIn').blur();gb=false;
+}
+$('goalIn').addEventListener('input',()=>{clearTimeout(gm);gm=setTimeout(takeGoal,250)});
+$('wayNew').addEventListener('click',()=>{scrollTo(0,0);$('goalIn').focus({preventScroll:true})});
 $('wayDel').addEventListener('click',()=>{if(!CUR)return;delete CUR.e.goal;store(CUR.e);draw()});
 $('wayTree').addEventListener('click',()=>{const a=[...need,...drop].filter(i=>!TN.get(i)?.[6]);fit(a.length?a:[...need,...drop]);cv.scrollIntoView({block:'center'})});
 $('asGoal').addEventListener('click',async()=>{const e=own;if(!e)return;msg('');try{await setGoal(e,XML)}catch(err){msg(err.message)}});
@@ -744,13 +763,15 @@ $('waySets').addEventListener('change',e=>{
   if(e.target.id==='g-lv'&&CUR?.e.goal){CUR.e.goal.lv=Math.max(+B.level||1,Math.min(100,Math.round(+e.target.value)||1));store(CUR.e);drawWay();return}
  const k=e.target.dataset.g;if(!k||!CUR?.e.goal)return;(CUR.e.goal.sel||={})[k]=e.target.value;store(CUR.e);const id=e.target.id;drawWay().then(()=>$(id)?.focus())});
 $('way').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)return goNode(+b.dataset.n);
+  if(e.target.closest('[data-fresh]')&&CUR?.e.goal){const g=CUR.e.goal.code;parsed(g).then(async G=>freshFrom(G,await decode(g))).catch(err=>msg(err.message));return}
   const t=e.target.closest('.tick');if(!t||!CUR?.e.goal)return;const d=CUR.e.goal.done||={};d[t.dataset.k]?delete d[t.dataset.k]:d[t.dataset.k]=1;store(CUR.e);drawWay()});
-$('fresh').addEventListener('click',async()=>{
-  msg('');const G=B,sp=G.specs.find(x=>x.id===G.act.specs)||G.specs[0],st=sp?.ids.find(i=>TN?.get(i)?.[3]===5),target=XML;
+async function freshFrom(G,target){
+  msg('');const sp=G.specs.find(x=>x.id===G.act.specs)||G.specs[0],st=sp?.ids.find(i=>TN?.get(i)?.[3]===5);
   const xml=`<PathOfBuilding2><Build level="1" className="${esc(G.cls)}" ascendClassName="None" mainSocketGroup="1"/><Tree activeSpec="1"><Spec treeVersion="${esc(sp?.ver||'1_0')}" nodes="${st||''}"/></Tree><Skills activeSkillSet="1"><SkillSet id="1"/></Skills><Items activeItemSet="1"><ItemSet id="1"/></Items></PathOfBuilding2>`;
   const n='Neuer '+ascOf(G),e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,char:n,link:'',cls:G.cls,level:1,hist:[{t:Date.now(),code:await encode(xml)}]};
-  try{await setGoal(e,target)}catch(err){msg(err.message)}
-});
+  await setGoal(e,target);
+}
+$('fresh').addEventListener('click',async()=>{try{await freshFrom(B,XML)}catch(err){msg(err.message)}});
 $('way').addEventListener('toggle',e=>{const d=e.target;if(d.dataset?.s)opened[d.dataset.s]=d.open},true);
 $('hist').addEventListener('click',async e=>{const b=e.target.closest('[data-at]');if(b){await openEntry(CUR.e,+b.dataset.at);$('cls').scrollIntoView({block:'center'})}});
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(await encode(XML));flash($('copy'),'Kopiert')}catch{flash($('copy'),'Kopieren nicht möglich')}});
