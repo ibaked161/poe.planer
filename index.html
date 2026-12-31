@@ -33,7 +33,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .UNIQUE,.RELIC{--r:var(--unique)}.RARE{--r:var(--rare)}.MAGIC{--r:var(--magic)}.NORMAL{--r:var(--normal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="lang.js?v=202612311240"></script>
+<script src="lang.js?v=202612311305"></script>
 </head>
 <body>
 <style>
@@ -229,10 +229,19 @@ dialog::backdrop{background:#0009}
 dialog h3{color:var(--r);font-size:22px}dialog .base{color:var(--r)}dialog .info{color:var(--mute);font-size:15px;margin:8px 0}
 dialog ul{list-style:none;padding:12px 0;margin:0 0 14px;border-top:1px solid var(--line);color:var(--magic)}dialog li{padding:3px 0}
 dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
-dialog button{width:100%}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
+#cmp{border-color:var(--line);width:min(560px,calc(100vw - 16px));padding:14px;height:min(860px,88vh);max-height:none}#cmp[open]{display:flex;flex-direction:column;gap:12px}
+#cmp .cn{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}#cmp h2{font-size:20px;margin:0}#cmp .cn button{width:44px;height:44px;padding:0;display:grid;place-items:center}#cmp .cn svg{width:22px;height:22px}#cmp button:disabled{opacity:.350}
+#cScroll{overflow-y:auto;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#cHead{display:grid;grid-template-columns:1fr 1fr;gap:10px}#cHead>div{background:var(--panel);border:1px solid color-mix(in srgb,var(--r,var(--line)) 45%,transparent);border-radius:8px;padding:10px 8px;min-width:0}#cHead small{color:var(--acc);font-size:14px;font-weight:600}#cHead>div:last-child small{color:#ffcf8a}#cHead h3{font-size:17px;line-height:1.250;margin:6px 0 2px;overflow-wrap:anywhere}#cHead p{color:var(--mute);font-size:14px;margin:0}#cHead p.far{color:#ff9d7a}#cHead p.cpr{color:var(--ink)}
+.cp{height:92px;display:grid;place-items:center;margin-top:6px}.cp img{max-width:88px;max-height:92px;object-fit:contain}.cp svg{width:64px;height:64px}
+#cBody h4{font-size:15px;font-weight:600;color:var(--ink);text-align:left;margin:18px 0 2px}#cBody .vs{grid-template-columns:4.750rem minmax(0,1fr) 4.750rem;align-items:center}#cBody .vs b:first-child{text-align:left}
+.vp{cursor:pointer}.vd{width:100%;min-height:44px;margin-top:6px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;justify-content:flex-start;font-size:14px;font-weight:400;text-align:left;background:none;border:0;color:var(--mute);position:relative;padding-right:30px}.vd i{font-style:normal}.vd b{font-weight:600}.vd .hi{color:var(--acc)}.vd .hi2{color:#ffcf8a}.vd svg{position:absolute;right:6px;top:50%;width:18px;height:18px;margin-top:-9px}
+dialog button{width:100%}#dCmp{margin-bottom:10px}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311240</div></footer>
-<dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dClose">Schließen</button></dialog>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311305</div></footer>
+<dialog id="dlg" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><ul id="dMods"></ul><button id="dCmp" hidden>Mit Wunsch-Build vergleichen</button><button id="dClose">Schließen</button></dialog>
+
+<dialog id="cmp" aria-labelledby="cSlot"><div class="cn"><button id="cPrev" aria-label="Voriges Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button><h2 id="cSlot"></h2><button id="cNext" aria-label="Nächstes Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></div><div id="cScroll"><div id="cHead"></div><div id="cBody"></div></div><button id="cClose">Schließen</button></dialog>
 
 <script>
 {
@@ -281,8 +290,9 @@ function parseItem(el){
     const l=L[i];let m;
     if(m=l.match(/^Implicits:\s*(\d+)/)){imp=+m[1];started=true;continue}
     if(!started){
+      if(m=l.match(/^(Armour|Evasion|Energy Shield|Spirit)(?: Rating)?:\s*(\d+)/)){(it.def||={})[m[1]]=+m[2];continue}
       if(m=l.match(/^(Quality|Item Level|LevelReq|Sockets):\s*(.+)/)){
-        const v=m[2];if(m[1]==='LevelReq')it.lv=parseInt(v)||0;
+        const v=m[2];if(m[1]==='LevelReq')it.lv=parseInt(v)||0;if(m[1]==='Quality')it.q=parseInt(v.replace('+',''))||0;
         if(m[1]!=='Sockets'&&!parseInt(v.replace('+','')))continue;
         it.info.push(m[1]==='Quality'?'Qualität '+v.replace(/^\+|%$/g,'')+' %':m[1]==='Item Level'?'Itemlevel '+v:m[1]==='LevelReq'?'ab Level '+v:v.split(/[\s-]+/).filter(Boolean).length+' Sockel');
       }
@@ -374,11 +384,12 @@ const similar=it=>it.rarity!=='UNIQUE'&&it.rarity!=='RELIC'&&!AR.get(baseOf(it))
 const price=it=>{const p=it.rarity==='UNIQUE'&&PR.u[it.name];if(!p||!(p.v>0))return '';const ex=p.v*(PR.rates.exalted||0);return p.v>=1||!ex?p.v.toLocaleString(LOC,{maximumFractionDigits:1})+' Divine':(ex<10?ex.toLocaleString(LOC,{maximumFractionDigits:1}):nf(ex))+' Exalted'};
 const DOLL=[['w1','Weapon 1','Waffe'],['he','Helmet','Helm'],['w2','Weapon 2','Nebenhand'],['bo','Body Armour','Rüstung'],['gl','Gloves','Handschuhe'],['am','Amulet','Amulett'],['bt','Boots','Stiefel'],['r1','Ring 1','Ring links'],['be','Belt','Gürtel'],['r2','Ring 2','Ring rechts']];
 const de=n=>n.replace(/^Weapon (\d) Swap/,'Zweitwaffe $1').replace('Flask','Flakon').replace('Charm','Talisman').replace(/^Jewel.*/,'Juwel');
+let WB=new Map,PAIRS=[];
 let CUR=null,B=null,XML='',sel={},shown=[],sample=false;
 const cur=k=>B[k].find(x=>x.id===sel[k])||B[k][0];
 const slotBtn=(it,label,extra,area)=>{shown.push({it,pic:extra});return `<button class="slot ${it.rarity}" data-i="${shown.length-1}" ${area?`style="grid-area:${area}"`:''} aria-label="${esc(label+': '+it.name)}">${extra}<span>${esc(it.name)}</span></button>`};
 function draw(){
-  shown=[];
+  shown=[];PAIRS=[];
   $('cls').textContent=CUR?.e.char||(VW&&getWish().find(x=>x.id===VW)?.name)||(B.asc&&B.asc!=='None'?B.asc:B.cls||'Build');
   const sp=cur('specs');
   $('sub').textContent=[CUR?.e.char&&B.asc!=='None'?B.asc:'',B.asc&&B.asc!=='None'?B.cls:'','Level '+B.level,VW?'Wunsch-Build':sample?'nur ein Beispiel mit erfundenen Werten':CUR&&CUR.at<CUR.e.hist.length-1?'älterer Stand vom '+when(CUR.e.hist[CUR.at].t):''].filter(Boolean).join(', ');
@@ -520,7 +531,7 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(()=>later2&&cv.clientWidth?fit(later2):paint());ro.observe(cv);
-const VER='202612311240',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202612311305',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
@@ -535,7 +546,7 @@ async function checkNew(){
 }
 document.addEventListener('visibilitychange',checkNew);addEventListener('pageshow',checkNew);setTimeout(checkNew,1500);
 getJ('tree.json').then(a=>{TN=new Map(a.map(n=>[n[0],n]));const s=spec;spec=null;treeShow(s);drawWay()}).catch(()=>{$('tMsg').textContent='Der Baum konnte nicht geladen werden. Lade die Seite neu.'});
-getJ('bases.json').then(a=>{UA=new Map(a.find(x=>x[0]==='@unique')[1]);LV=new Map(a.find(x=>x[0]==='@level')?.[1]);a=a.filter(x=>x[0][0]!=='@');BASE=new Map(a.flatMap(([t,b])=>b.map(n=>[n[0],t])));AR=new Map(a.flatMap(x=>x[1]).map(x=>[x[0],x[1]]));EX=new Map(a.flatMap(x=>x[1]).filter(x=>x[3]).map(x=>[x[0],x[3]]));SI=new Map(a.flatMap(x=>x[1]).filter(x=>x[2]).map(x=>[x[0],x[2]]));BL=[...BASE.keys()].sort((x,y)=>y.length-x.length);if(B)draw()}).catch(()=>{});
+getJ('bases.json').then(a=>{UA=new Map(a.find(x=>x[0]==='@unique')[1]);LV=new Map(a.find(x=>x[0]==='@level')?.[1]);WB=new Map(a.find(x=>x[0]==='@weapon')?.[1]);a=a.filter(x=>x[0][0]!=='@');BASE=new Map(a.flatMap(([t,b])=>b.map(n=>[n[0],t])));AR=new Map(a.flatMap(x=>x[1]).map(x=>[x[0],x[1]]));EX=new Map(a.flatMap(x=>x[1]).filter(x=>x[3]).map(x=>[x[0],x[3]]));SI=new Map(a.flatMap(x=>x[1]).filter(x=>x[2]).map(x=>[x[0],x[2]]));BL=[...BASE.keys()].sort((x,y)=>y.length-x.length);if(B)draw()}).catch(()=>{});
 getJ('gems.json').then(a=>{GI=new Map(a.map(g=>[g[0],g]));GN=new Map(a.map(g=>[g[1],g]));if(B)draw()}).catch(()=>{});
 getJ('prices.json').then(p=>{PR=p;if(B)draw()}).catch(()=>{});
 
@@ -659,6 +670,7 @@ const closeSaved=()=>overview(false);
   let x0=0,y0=0,dir=0,on2=false,t0=0,dx=0;
   const end=ok=>{if(dir!==1){dir=0;return}dir=0;const v=dx/(Date.now()-t0+1),go=ok&&(on2?!(dx<-60||v<-.4):dx>70||v>.4);overview(go)};
   document.addEventListener('touchstart',e=>{
+    if(document.querySelector('dialog[open]'))return;
     on2=root.classList.contains('ov');dir=e.touches.length>1||$('dlg').open||e.target.closest?.('canvas')||e.target.matches?.('input,textarea,select')&&e.target===document.activeElement?2:0;
     x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();dx=0},{passive:true});
   document.addEventListener('touchmove',e=>{
@@ -919,6 +931,64 @@ function drawFit(me,G,{ms,gs,mt,gt}){
   $('fitLine').hidden=!a.size;
   $('fitLine').innerHTML=`<p>${v.length?'<b>Bringt dir:</b> '+esc(v.join(', ')):'Die Werte sind etwa so gut wie deine.'}</p><p>${n} von ${b.size} Skills hast du schon${p.length?`, dazu ${q} von ${p.length} Passivpunkten`:''}.</p>`;
 }
+/* ---------- Zwei Items Wert für Wert ---------- */
+const n2=v=>v.toLocaleString(LOC,{maximumFractionDigits:2});
+/* Waffenwerte wie in Path of Building: Grundtyp, Qualität und die Eigenschaften der Waffe selbst */
+function weapon(it){
+  const w=it&&WB.get(baseOf(it));if(!w)return null;let [lo,hi,el,cr,sp]=w,inc=0,as=0,ci=0;
+  for(const {t} of it.mods){let m;
+    if(m=t.match(/^Adds ([\d.]+) to ([\d.]+) (Physical|Fire|Cold|Lightning|Chaos) Damage$/)){if(m[3]==='Physical'){lo+=+m[1];hi+=+m[2]}else el+=(+m[1]+ +m[2])/2}
+    else if(m=t.match(/^([\d.]+)% (increased|reduced) (Physical Damage|Attack Speed|Critical Hit Chance)$/)){const v=m[2]==='reduced'?-m[1]:+m[1];m[3][0]==='P'?inc+=v:m[3][0]==='A'?as+=v:ci+=v}
+    else if(m=t.match(/^\+([\d.]+)% to Critical Hit Chance$/))cr+=+m[1];
+    else if(t==='No Physical Damage')lo=hi=0;
+  }
+  const q=1+(it.q||0)/100,p=(Math.round(lo*(1+inc/100)*q)+Math.round(hi*(1+inc/100)*q))/2,r=Math.round(sp*(100+as))/100;
+  return {all:(p+el)*r,phys:p*r,el:el*r,sp:r,cr:cr*(1+ci/100)};
+}
+const resAll=it=>(it?.mods||[]).reduce((s,{t})=>{const m=t.match(/^([+-]?\d+)% to (.+) Resistances?$/);if(!m||/maximum/i.test(m[2]))return s;return s+m[1]*(/all Elemental/i.test(m[2])?3:(m[2].match(/Fire|Cold|Lightning|Chaos/g)||[]).length)},0);
+/* Eigenschaften nach Wortlaut zusammenfassen, damit nur die Zahlen verglichen werden */
+function modMap(it){
+  const M=new Map;
+  for(const {t} of it?.mods||[]){
+    const v=[];let k=t.replace(/[+-]?\d+(?:\.\d+)?/g,x=>{v.push(+x);return '#'});
+    if(/^#% (reduced|less) /.test(k)){v[0]=-v[0];k=k.replace('reduced','increased').replace('less','more')}
+    const o=M.get(k);if(o&&v.length&&!/^#% more /.test(k))v.forEach((x,i)=>o[i]+=x);else M.set(k,v);
+  }
+  return M;
+}
+function modRow(k,a,b){
+  const ad=k.match(/^Adds # to # (.+)$/),m=k.match(/^#(%?) (?:to |(increased|more) )?(.+)$/),one=m&&!/#|^of /.test(m[3]);
+  const f=v=>!v?'–':!v.length?'✓':ad?v.map(n2).join('–'):one?(v[0]<0?'−':'+')+n2(Math.abs(v[0]))+(m[1]?' %':''):v.map(n2).join(' / ');
+  const w=v=>v&&(ad?(v[0]+v[1])/2:v.length===1?v[0]:NaN),low=/Requirements|taken|Cost|on you$|Slow/i.test(k)?-1:1;
+  return {l:ad?ad[1]:one?m[3]+(m[2]==='more'?' (more)':''):k.replace(/#/g,'X'),a:f(a),b:f(b),d:a&&b?((w(b)-w(a))*low||0):0,k,raw:one&&!ad?[a?.[0]||0,b?.[0]||0,m[1]?' %':'']:null};
+}
+function cmpRows(x,y){
+  const base=[],A=weapon(x),C=weapon(y),row=(l,a,b,u='',z=0)=>{a||=0;b||=0;if(a||b)base.push({l,a:a?z?n2(a)+u:nf(a)+u:'–',b:b?z?n2(b)+u:nf(b)+u:'–',d:Math.abs(b-a)<.005?0:b-a,raw:[a,b,u]})};
+  if(A||C){row('Schaden/s der Waffe',A?.all,C?.all);if(A?.el||C?.el){row('davon körperlich',A?.phys,C?.phys);row('davon Element und Chaos',A?.el,C?.el)}row('Angriffe/s',A?.sp,C?.sp,'',1);row('Kritische Trefferchance',A?.cr,C?.cr,' %',1)}
+  for(const [k,l] of [['Armour','Rüstung'],['Evasion','Ausweichen'],['Energy Shield','Energieschild'],['Spirit','Geist']])row(l,x?.def?.[k],y?.def?.[k]);
+  row('Resistenzen zusammen',resAll(x),resAll(y),' %');
+  const a=modMap(x),b=modMap(y),both=[],mine=[],his=[];
+  for(const [k,v] of a)b.has(k)?both.push(modRow(k,v,b.get(k))):mine.push(modRow(k,v));
+  for(const [k,v] of b)if(!a.has(k))his.push(modRow(k,null,v));
+  const bo=o=>/^Bonded/.test(o.k);both.sort((p,q)=>bo(p)-bo(q)||!p.d-!q.d);his.sort((p,q)=>bo(p)-bo(q));mine.sort((p,q)=>bo(p)-bo(q));
+  return {base,both,his,mine};
+}
+/* Kurzfassung unter jedem Paar in der Liste */
+function brief(x,y){
+  const r=cmpRows(x,y),top=[...r.base.filter(o=>!/^davon|^Angriffe|^Krit/.test(o.l)),...[...r.both,...r.his,...r.mine].filter(o=>o.raw&&/^#%? (?:to maximum Life|to Spirit|increased Movement Speed)$/.test(o.k))];
+  const h=top.map(o=>[o.l,o.raw[1]-o.raw[0],o.raw[2]]).filter(o=>Math.abs(o[1])>=.5).slice(0,3).map(([l,d,u])=>`<span><i>${esc(l.replace(/ der Waffe$/,''))}</i> <b class="${d>0?'hi2':'hi'}">${d>0?'+':'−'}${nf(Math.abs(d))+u}</b></span>`).join('');
+  return `<button class="vd">${h||'<span><i>Werte vergleichen</i></span>'}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button>`;
+}
+let cAt=0,dPair=-1;
+function openCmp(i){
+  const p=PAIRS[i];if(!p)return;cAt=i;const {x,y}=p,r=cmpRows(x,y);
+  const head=(it,who)=>{if(!it)return `<div><small>${who}</small><p class="vn">leer</p></div>`;const pr=price(it),far=it.lv>p.lv;
+    return `<div class="${it.rarity}"><small>${who}</small><div class="cp">${pic(it,p.n)}</div><h3>${esc(it.name)}</h3><p>${esc(it.base||DE[typeOf(it)]||'')}</p>${it.lv?`<p class="${far?'far':''}">ab Level ${it.lv}</p>`:''}${pr?`<p class="cpr">${esc(pr)}</p>`:''}</div>`};
+  const line=o=>`<div class="vs"><b class="${o.d<0?'hi':''}">${esc(o.a)}</b><span>${esc(o.l)}</span><b class="${o.d>0?'hi2':''}">${esc(o.b)}</b></div>`,part=(t,l)=>l.length?`<h4>${t}</h4>${l.map(line).join('')}`:'';
+  $('cSlot').textContent=p.l;$('cHead').innerHTML=head(x,'Deins')+head(y,'Wunsch-Build');
+  $('cBody').innerHTML=part('Auf einen Blick',r.base)+part('Haben beide',r.both)+part('Nur beim Wunsch-Build',r.his)+part('Nur bei dir',r.mine)||'<p class="vk">Keine Eigenschaften</p>';
+  $('cPrev').disabled=i<1;$('cNext').disabled=i>=PAIRS.length-1;if(!$('cmp').open)$('cmp').showModal();$('cScroll').scrollTop=0;
+}
 /* ---------- Gegenüberstellung ---------- */
 function drawVs(e,me,G,{mi,ms,mt,gi,gs,gt},gn){
   $('vsBox').hidden=false;document.documentElement.style.setProperty('--bar',(document.querySelector('.bar>.w').offsetHeight||64)+'px');
@@ -937,8 +1007,11 @@ function drawVs(e,me,G,{mi,ms,mt,gi,gs,gt},gn){
   {
     const m=Object.fromEntries((mi?.slots||[]).map(x=>[x.name,x.it])),w=Object.fromEntries((gi?.slots||[]).map(x=>[x.name,x.it])),all=[...new Set([...DOLL.map(d=>d[1]),...Object.keys(m),...Object.keys(w)])].filter(n=>m[n]||w[n]);let same=0;
     const cell=(it,n)=>it?slotBtn(it,DOLL.find(d=>d[1]===n)?.[2]||de(n),pic(it,n)):none('leer');
-    const h=all.map(n=>{const x=m[n],y=w[n],q=x&&y&&x.name===y.name&&JSON.stringify(x.mods)===JSON.stringify(y.mods);if(q)same++;return `<p class="vt">${esc(DOLL.find(d=>d[1]===n)?.[2]||de(n))}${q?'<i>gleich</i>':x&&y&&x.rarity==='UNIQUE'&&x.name===y.name?'<i>gleiches Unique</i>':''}</p>`+two(cell(x,n),cell(y,n))}).join('');
-    H.push(grp('Ausrüstung',`${same} von ${all.length} gleich`,'<p class="vk">Tippe auf ein Item, um seine Eigenschaften zu sehen.</p>'+h));
+    /* Ringe sind austauschbar: gleiche Ringe nebeneinander stellen */
+    {const [a,b]=[m['Ring 1']?.name,m['Ring 2']?.name],[c,d]=[w['Ring 1']?.name,w['Ring 2']?.name];if((a&&a===d||b&&b===c)&&a!==c&&b!==d)[w['Ring 1'],w['Ring 2']]=[w['Ring 2'],w['Ring 1']]}
+    PAIRS=[];
+    const h=all.map(n=>{const x=m[n],y=w[n],q=x&&y&&x.name===y.name&&JSON.stringify(x.mods)===JSON.stringify(y.mods);if(q)same++;return `<p class="vt">${esc(DOLL.find(d=>d[1]===n)?.[2]||de(n))}${q?'<i>gleich</i>':x&&y&&x.rarity==='UNIQUE'&&x.name===y.name?'<i>gleiches Unique</i>':''}</p>`+`<div class="vp" data-c="${PAIRS.push({n,l:DOLL.find(d=>d[1]===n)?.[2]||de(n),x,y,lv:+me.level})-1}">${two(cell(x,n),cell(y,n))}${q||!x||!y?'':brief(x,y)}</div>`}).join('');
+    H.push(grp('Ausrüstung',`${same} von ${all.length} gleich`,'<p class="vk">Tippe auf ein Item, um beide Wert für Wert zu vergleichen.</p>'+h));
   }
   /* Skills */
   {
@@ -1003,11 +1076,15 @@ $('hist').addEventListener('click',async e=>{const b=e.target.closest('[data-at]
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(await encode(XML));flash($('copy'),'Kopiert')}catch{flash($('copy'),'Kopieren nicht möglich')}});
 $('sets').addEventListener('change',e=>{sel[e.target.dataset.k]=e.target.value;const id=e.target.id;draw();$(id)?.focus()});
 $('view').addEventListener('click',e=>{
+  const c=e.target.closest('[data-c]');if(c)return openCmp(+c.dataset.c);
   const b=e.target.closest('[data-i]');if(!b)return;const {it,pic:px}=shown[b.dataset.i],ty=typeOf(it);const im=b.querySelector('img,svg');$('dSim').hidden=!im?.dataset.sim;$('dPic').innerHTML=im?.outerHTML||'';
   $('dlg').className=it.rarity;$('dName').textContent=it.name;$('dBase').textContent=it.base;$('dInfo').textContent=[DE[ty]||ty,...it.info].filter(Boolean).join(', ');
   const pr=price(it);$('dPrice').textContent=pr?'Ab etwa '+pr:'';$('dPrice').title=PR.league||'';$('dMods').innerHTML=it.mods.map(m=>`<li class="${m.k}">${esc(m.t)}</li>`).join('')||'<li class="imp">Keine Eigenschaften</li>';
+  dPair=PAIRS.findIndex(p=>p.x&&p.y&&p.x.name===it.name&&JSON.stringify(p.x.mods)===JSON.stringify(it.mods));$('dCmp').hidden=dPair<0;
   $('dlg').showModal();
 });
+$('dCmp').addEventListener('click',()=>{$('dlg').close();openCmp(dPair)});
+$('cPrev').addEventListener('click',()=>openCmp(cAt-1));$('cNext').addEventListener('click',()=>openCmp(cAt+1));$('cClose').addEventListener('click',()=>$('cmp').close());$('cmp').addEventListener('click',e=>{if(e.target===$('cmp'))$('cmp').close()});
 $('dClose').addEventListener('click',()=>$('dlg').close());
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
