@@ -33,7 +33,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .UNIQUE,.RELIC{--r:var(--unique)}.RARE{--r:var(--rare)}.MAGIC{--r:var(--magic)}.NORMAL{--r:var(--normal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="lang.js?v=202612311648"></script>
+<script src="lang.js?v=202701011423"></script>
 </head>
 <body>
 <style>
@@ -139,6 +139,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 #way summary small{color:var(--mute);font-weight:500;font-size:14px;text-align:right}#way summary small.ok{color:var(--acc)}
 #way ol,#way ul{margin:0;padding:0;list-style:none}#way .steps>li{display:flex;gap:12px;padding:10px 0;align-items:flex-start}#way .steps>li+li{border-top:1px solid #1d2227}
 #way .steps>li>img,#way .steps>li>svg{width:44px;height:44px;flex:none;object-fit:contain;border-radius:6px}
+#way .wg{flex:none;display:block}#way .wg img,#way .wg svg{width:44px;height:44px;object-fit:contain;border-radius:6px}
 #way .wi{flex:none;width:44px;height:44px;min-height:0;padding:0;background:none;border:0}#way .wi img,#way .wi svg{width:44px;height:44px;object-fit:contain;border-radius:6px}#way .done>.wi{opacity:.45}
 #way .num{flex:none;min-width:44px;height:28px;border-radius:8px;background:var(--panel);color:var(--acc);font-weight:700;font-size:14px;display:grid;place-items:center;padding:0 6px}
 #way li b{display:block;font-weight:600}#way li p,#way .hint{color:var(--mute);font-size:15px}#way .hint{padding-bottom:12px}
@@ -175,7 +176,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .vt{color:var(--mute);font-size:15px;margin:12px 0 6px;display:flex;align-items:center;gap:8px}.vt b{color:var(--ink);font-weight:600;font-size:16px}.vt i{margin-left:auto;font-style:normal;color:var(--acc);font-size:14px}.vt img,.vt svg{width:32px;height:32px;object-fit:contain;border-radius:6px}
 #vs h4{font-size:15px;font-weight:600;margin:18px 0 4px}#vs .vk b{color:var(--ink);font-weight:600}
 .sk{border-bottom:1px solid #1d2227}.sk summary{display:flex;align-items:center;gap:12px;min-height:58px;cursor:pointer;list-style:none}.sk summary::-webkit-details-marker{display:none}.sk summary>img,.sk summary>svg:first-child{width:36px;height:36px;border-radius:6px;object-fit:contain;flex:none}.sk summary b{flex:1;min-width:0;font-weight:600}.sk em{font-style:normal;font-size:14px;color:#ffcf8a;white-space:nowrap}.sk em.ok{color:var(--acc)}.sk em.no{color:var(--mute)}.sk summary>svg:last-child{width:20px;height:20px;color:var(--mute);flex:none;transition:transform .18s}.sk[open]>summary>svg:last-child{transform:rotate(180deg)}
-.sk>div{padding:0 0 14px 48px}.sl{color:var(--mute);font-size:15px;margin:0 0 8px}.sp h5{font-size:14px;font-weight:600;margin:10px 0 2px;color:var(--mute)}.sp:first-child h5{margin-top:0}.sp ul{list-style:none;margin:0;padding:0}.sp li{padding:3px 0 3px 22px;position:relative}.sp li::before{position:absolute;left:2px;font-weight:700}.sp.add li::before,.sp.sel li::before{content:"+";color:#ffcf8a}.sp.sel li{color:var(--mute)}.sp.out li::before{content:"−";color:var(--bad)}.sp.ok li::before{content:"✓";color:var(--acc)}.sp.ok li{color:var(--mute)}
+.sk>div{padding:0 0 14px 48px}.sl{color:var(--mute);font-size:15px;margin:0 0 8px}.sp h5{font-size:14px;font-weight:600;margin:10px 0 2px;color:var(--mute)}.sp:first-child h5{margin-top:0}.sp ul{list-style:none;margin:0;padding:0}.sp li{padding:3px 0 3px 22px;position:relative}.sp li::before{position:absolute;left:2px;font-weight:700}.gl{text-decoration:underline;text-decoration-color:#8b959c66;text-underline-offset:4px;padding:6px 0}.sp.add li::before,.sp.sel li::before{content:"+";color:#ffcf8a}.sp.sel li{color:var(--mute)}.sp.out li::before{content:"−";color:var(--bad)}.sp.ok li::before{content:"✓";color:var(--acc)}.sp.ok li{color:var(--mute)}
 :is(#vs,#eqDuo) .slot{min-height:96px}:is(#vs,#eqDuo) .slot img{width:60px;height:60px}:is(#vs,#eqDuo) .slot svg{width:48px;height:48px}
 .vn{border:1px dashed var(--line);border-radius:8px;color:var(--mute);display:grid;place-items:center;font-size:14px;padding:10px;text-align:center}
 .vl{background:var(--panel);border-radius:8px;padding:10px 12px;font-size:15px}.vl p{color:var(--mute);font-size:14px}.vl ul{list-style:none;margin:0;padding:0}.vl li{padding:3px 0;color:var(--mute)}.vl li.x{color:var(--ink)}.vl button{all:unset;cursor:pointer;display:block;width:100%;padding:5px 0}.vl button:focus-visible{outline:3px solid var(--acc)}
@@ -209,7 +210,7 @@ dl{margin:0}
 .cvw{position:relative}#nInfo:empty{display:none}#nInfo{position:absolute;left:8px;right:8px;bottom:8px;max-height:58%;overflow-y:auto;overscroll-behavior:contain;background:#12161bfa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;white-space:pre-line;display:flex;gap:12px;align-items:flex-start;line-height:1.400;font-size:15px}
 #nInfo>div{min-width:0;flex:1}#nInfo b{display:block;font-size:17px;padding-right:36px}#nInfo span{color:var(--mute)}#nInfo button{position:absolute;right:2px;top:2px;width:44px;height:44px;padding:0;background:none;border:0;color:var(--mute);display:grid;place-items:center}#nInfo button svg{width:20px;height:20px}
 #nHint{color:var(--mute);font-size:14px;margin:10px 0 12px}
-.ni{flex:none;width:44px;height:44px;border-radius:50%;background-image:url(icons.webp?v=202612311648);background-size:2600% auto;border:2px solid var(--line)}
+.ni{flex:none;width:44px;height:44px;border-radius:50%;background-image:url(icons.webp?v=202701011423);background-size:2600% auto;border:2px solid var(--line)}
 
 .grp{border-top:1px solid var(--line)}.grp summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-weight:600;list-style:none}.grp summary::-webkit-details-marker{display:none}.grp summary span{margin-left:auto;color:var(--mute);font-weight:500;font-size:14px}.grp>div{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));padding-bottom:14px}
 #nList button{text-align:left;background:var(--panel);white-space:pre-line;font-weight:400;font-size:14px;color:var(--mute);line-height:1.4}
@@ -248,6 +249,8 @@ dialog:focus{outline:none}dialog::backdrop{background:#0009}
 dialog h3{color:var(--r);font-size:22px}dialog .base{color:var(--r)}dialog .info{color:var(--mute);font-size:15px;margin:8px 0}
 dialog ul{list-style:none;padding:12px 0;margin:0 0 14px;border-top:1px solid var(--line);color:var(--magic)}dialog li{padding:3px 0}
 dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
+#gem{border-color:var(--line);text-align:left;width:min(480px,calc(100vw - 24px))}#gem .gt{display:flex;gap:14px;align-items:center;margin-bottom:12px}#gem .gt>img,#gem .gt>svg{width:64px;height:64px;object-fit:contain;flex:none;margin:0}#gem h3{font-size:21px;line-height:1.200;margin:0}#gem .gt p{color:var(--mute);font-size:15px;margin:2px 0 0}#gem h4{font-size:15px;font-weight:600;margin:16px 0 4px}#gem ul{list-style:none;margin:0;padding:0;text-align:left}#gem li{padding:4px 0;color:var(--acc)}#gem .gd{line-height:1.500;margin:0}#gem .gs p{margin:0 0 8px;line-height:1.500}#gem .gs b{color:#ffcf8a;font-weight:600}#gem .gn{color:var(--mute);font-size:14px}#gClose{margin-top:14px}
+[data-gem]{cursor:pointer}summary [data-gem]{pointer-events:none}div[data-gem]:focus-visible,li[data-gem]:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
 #cmp{border-color:var(--line);width:min(560px,calc(100vw - 16px));padding:14px;height:min(860px,88vh);max-height:none}#cmp[open]{display:flex;flex-direction:column;gap:12px}
 #cmp .cn{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}#cmp h2{font-size:20px;margin:0}#cmp .cn button{width:44px;height:44px;padding:0;display:grid;place-items:center}#cmp .cn svg{width:22px;height:22px}#cmp button:disabled{opacity:.350}
 #cScroll{overflow-y:auto;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -259,9 +262,10 @@ dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 #todo b{display:block;color:var(--ink);font-weight:600;font-size:16px}#todo span{display:block}#todo summary span{display:inline}#todo em{font-style:normal;color:var(--acc)}#todo em.w{color:#ffcf8a}#todo i{font-style:normal;margin:0 6px}#todo small{display:block;color:#ffcf8a;font-size:14px}#todo button p{margin:4px 0 0}#todo h4{font-size:15px;font-weight:600;margin:6px 0 0;grid-column:1/-1}#todo .tn{color:var(--mute);font-size:14px;margin:0;grid-column:1/-1}#todo .far{opacity:.720}
 dialog button{width:100%}#dCmp{margin-bottom:10px}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}#dBasis:empty{display:none}#dBasis{margin:0 0 14px}#dBasis p{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}#dBasis span{color:var(--mute);text-align:left}#dBasis b{font-weight:600}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202612311648</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202701011423</div></footer>
 <dialog id="dlg" tabindex="-1" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><div id="dBasis"></div><ul id="dMods"></ul><button id="dCmp" hidden>Mit Wunsch-Build vergleichen</button><button id="dClose">Schließen</button></dialog>
 
+<dialog id="gem" tabindex="-1" aria-labelledby="gName"><div id="gBody"></div><button id="gClose">Schließen</button></dialog>
 <dialog id="cmp" aria-labelledby="cSlot"><div class="cn"><button id="cPrev" aria-label="Voriges Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 6l-6 6 6 6"/></svg></button><h2 id="cSlot"></h2><button id="cNext" aria-label="Nächstes Item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.500 6l6 6-6 6"/></svg></button></div><div id="cScroll"><div id="cHead"></div><div id="cBody"></div></div><button id="cClose">Schließen</button></dialog>
 
 <script>
@@ -409,6 +413,40 @@ let WB=new Map,PAIRS=[],WIT=[];
 let CUR=null,B=null,XML='',sel={},shown=[],sample=false;
 const cur=k=>B[k].find(x=>x.id===sel[k])||B[k][0];
 const slotBtn=(it,label,extra,area)=>{shown.push({it,pic:extra});return `<button class="slot ${it.rarity}" data-i="${shown.length-1}" ${area?`style="grid-area:${area}"`:''} aria-label="${esc(label+': '+it.name)}">${extra}<span>${esc(it.name)}</span></button>`};
+/* ---------- Gem antippen: was es macht und wo man es bekommt ---------- */
+const gk=x=>{const g=GI.get(x.id)||GN.get(x.n);return g?`data-gem="${esc(g[0])}" role="button" tabindex="0"`:''};
+/* Wer Lineage Gems fallen lässt: [wer, wo (deutsch), wo (englisch)] und Namen; Stand 1.0, Ende Dezember 2026 */
+const LSRC=[[["Vessel of Kulemak","Abyss-Endboss","Abyss pinnacle boss"],["Tecrod's Revenge"]],[["Large Abyssal Troves","Truhen bei Abysses auf Karten","chests from Abysses in maps"],["Kurgal's Leash","Kulemak's Dominion","Amanamu's Tithe"]],[["Manoki, the Chosen","Boss auf den Jade Isles","boss of the Jade Isles"],["Rakiata's Flow","Kaom's Madness","Tawhoa's Tending","Tasalio's Rhythm"]],[["Zahmir, the Blade Sovereign","Boss im Sacred Reservoir","boss of the Sacred Reservoir"],["Garukhan's Resolve","Khatal's Rejuvenation","Zarokh's Refrain","Varashta's Blessing"]],[["Zarokh, the Temporal","Endboss der Trial of the Sekhemas","final boss of the Trial of the Sekhemas"],["Zarokh's Revolt","Zarokh's Refrain","Varashta's Blessing"]],[["The Trialmaster","Trial of Chaos","Trial of Chaos"],["Ixchel's Torment"]],[["Maztli und Ytzara","Bosse in der Sealed Vault","bosses of the Sealed Vault"],["Atalui's Bloodletting","Paquate's Pact","Atziri's Allure","Xibaqua's Rending"]],[["Avelyne und Varloch","Bosse in der Derelict Mansion","bosses of the Derelict Mansion"],["Einhar's Beastrite","Ailith's Chimes","Rigwald's Ferocity"]],[["Xesht, We That Are One","Breach-Endboss","Breach pinnacle boss"],["Xoph's Pyre","Esh's Radiance","Tul's Stillness","Uul-Netol's Embrace"]],[["It That Was Esh und It That Was Tul","Breach, Hive Colony","Breach, Hive Colony"],["Esh's Prowess","Tul's Avalanche"]],[["Olroth, Origin of the Fall","Expedition, Obscure Island","Expedition, Obscure Island"],["Uhtred's Exodus","Uhtred's Omen","Uhtred's Augury"]],[["Uhtred, the Stardrinker","Expedition, Secluded Temple","Expedition, Secluded Temple"],["Uhtred's Rite","Uhtred's Constellation"]],[["Medved, the Fallen Seer","Expedition, Sprawling Jungle","Expedition, Sprawling Jungle"],["Vorana's Siege"]],[["The Aberration","Expedition-Endboss","Expedition pinnacle boss"],["Olroth's Conviction"]],[["Atziri, the Red Queen","Endboss in Atziri's Temple","final boss of Atziri's Temple"],["Atziri's Communion","Atziri's Impatience","Zerphi's Infamy"]],[["Atziri's Temple","im Tempel selbst","inside the temple"],["Guatelitzi's Ablation","Hayoxi's Fulmination"]],[["The Raven Trickster","Delirium-Endboss","Delirium pinnacle boss"],["Tangmazu's Thurible","Trickster's Shard"]],[["The Bodach","Ritual-Endboss","Ritual pinnacle boss"],["Mórrigan's Insight","Paquate's Pact"]],[["The Arbiter of Ash","Atlas-Endboss","Atlas pinnacle boss"],["Arbiter's Ignition"]],[["The Arbiter of Divinity","Atlas-Endboss","Atlas pinnacle boss"],["Her Declaration","Prototype Seventeen"]],[["Styrn, Fallen Knight of Aldur","Tomb of the Fallen Knight","Tomb of the Fallen Knight"],["Styrn's Mountain","Styrn's Ferocity"]]],LANY=new Set(["Ahn's Citadel","Arakaali's Lust","Arjun's Medal","Bhatair's Vengeance","Cirel's Cultivation","Daresso's Passion","Dialla's Desire","Doedre's Undoing","Dominus' Grasp","Eonyr's Thunder","Helbrym's Hide","Kalisa's Crescendo","Morgana's Tempest","Oisín's Oath","Ratha's Assault","Romira's Requital","Sione's Temper","Tacati's Ire","Uruk's Smelting","Vilenta's Propulsion"]);
+/* Ab welchem Gebietslevel Uncut Gems der Stufe 1, 2, 3 ... fallen */
+const USUP=[1,16,33,45,55],USKILL=[1,4,7,11,15,19,23,27,32,37,42,47,53,59,62];
+const GTXT={};const gemText=()=>{const k=LANG==='en'?'en':'de';return GTXT[k]||(GTXT[k]=getJ(`geminfo.${k}.json`).catch(e=>{GTXT[k]=null;throw e}))};
+const slug=t=>t.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase();
+const gemPrice=n=>{const p=PR.g||{},k=p[n]!==undefined?n:Object.keys(p).find(x=>slug(x)===slug(n)),v=p[k];if(!(v>0))return '';const ex=v*(PR.rates.exalted||0);return v>=1||!ex?n2(v)+' Divine':(ex<10?n2(ex):nf(ex))+' Exalted'};
+async function openGem(id){
+  const g=GI.get(id);if(!g)return;let t;try{t=(await gemText())[id]}catch{}
+  const en=LANG==='en',L=(d,e)=>en?e:d,[kind,tier,name,desc,st,cost,drop]=t||['',0,g[1],'',[],100,0],def=/PlayerDefault/.test(id),asc=[...(TN?.values()||[])].find(n=>n[5].includes('Grants Skill: '+g[1]));
+  const itm=[...PAIRS.flatMap(p=>[p.x,p.y]),...shown.map(x=>x.it)].find(i=>i?.mods?.some(m=>/^Grants Skill/.test(m.t)&&m.t.endsWith(' '+g[1])));
+  const art=kind==='l'?L('Lineage Support, besonders selten','Lineage support, very rare'):kind==='s'?'Support Gem':kind==='p'?L('Skill mit Spirit, läuft dauerhaft','Spirit skill, always active'):'Skill';
+  let src='';
+  if(!t)src=L('Die Infos konnten nicht geladen werden. Prüfe deine Verbindung und versuch es noch einmal.','The details could not be loaded. Check your connection and try again.');
+  else if(kind==='l'){
+    const who=LSRC.filter(x=>x[1].includes(g[1]));
+    src=LANY.has(g[1])?`<p>${L('Kann bei <b>jedem Monster auf Endgame-Karten</b> fallen. Einen bestimmten Boss dafür gibt es nicht.','Can drop from <b>any monster in endgame maps</b>. There is no specific boss for it.')}</p>`
+      :who.length?who.map(x=>`<p>${L('Fällt bei','Drops from')} <b>${esc(en?x[0][0].replace(' und ',' and '):x[0][0])}</b> (${esc(x[0][en?2:1])}).</p>`).join('')
+      :`<p>${L('Der Fundort ist noch nicht bekannt.','The drop source is not known yet.')}</p>`;
+    src+=`<p>${L('Oder du kaufst es im Spiel über die Currency Exchange.','Or buy it in game on the Currency Exchange.')}${gemPrice(g[1])?` ${L('Preis gerade etwa','Current price is about')} <b>${gemPrice(g[1])}</b>.`:''}</p><p class="gn">${L('Aus einem Uncut Support Gem kannst du es nicht machen. Für den Anfang brauchst du es nicht.','It cannot be cut from an Uncut Support Gem. You do not need it early on.')}</p>`;
+  }else if(tier){
+    const u=kind==='s'?'Uncut Support Gem':kind==='p'?'Uncut Spirit Gem':'Uncut Skill Gem',al=kind==='s'?USUP[tier-1]:USKILL[Math.min(tier,15)-1],a4=al>65;
+    src=`<p>${L('Mach es selbst aus einem','Cut it yourself from an')} <b>${u}</b> ${L('ab Stufe','of level')} <b>${tier}</b>${L('',' or higher')}.</p><p>${L('Die fallen bei Monstern ab Gebietslevel','Those drop from monsters from area level')} ${al}. ${L('Benutze das Uncut Gem im Inventar und wähle dann','Use it from your inventory and then pick')} ${esc(name)} ${L('aus.','.')}</p>`.replace(' .</p>','.</p>');
+  }else src=`<p>${asc?(asc[6]?L('Bekommst du durch die Aszendenz','Comes from the ascendancy')+` <b>${esc(asc[6])}</b>, `:L('Bekommst du im Passivbaum durch','Comes from the passive tree, ')+' ')+L('Knoten','node')+` <b>${esc(asc[4])}</b>.`:def?L('Der normale Angriff deiner Waffe. Den hast du automatisch, sobald du sie trägst.','The basic attack of your weapon. You have it automatically while you wield it.'):itm?`${L('Kommt vom Item','Comes from the item')} <b>${esc(itm.name)}</b>.`:L('Kannst du nicht selbst schneiden. Es kommt durch ein Item, zum Beispiel eine Waffe, oder durch deinen Passivbaum.','Cannot be cut. It comes from an item, such as a weapon, or from your passive tree.')}</p>`;
+  const mult=kind==='s'||kind==='l'?cost===100?'':`<p class="gn">${L('Kosten des Skills','Skill cost')}: ${cost>100?'+':'−'}${Math.abs(cost-100)}${en?'':' '}%</p>`:'';
+  $('gBody').innerHTML=`<div data-raw><div class="gt">${gemPic({id,n:g[1]})}<div><h3 id="gName">${esc(g[1])}</h3><p>${!en&&name&&name!==g[1]?esc(name)+'<br>':''}${art}</p></div></div>${desc?`<h4>${L('Was ist das?','What is it?')}</h4><p class="gd">${esc(desc)}</p>`:''}${st.length?`<h4>${L('Das bringt es','What it gives')}</h4><ul>${st.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${mult}<h4>${L('So bekommst du es','How to get it')}</h4><div class="gs">${src}</div></div>`;
+  $('gBody').querySelectorAll('.gt [data-gem]').forEach(x=>x.removeAttribute('data-gem'));
+  $('gem').showModal();$('gem').focus({preventScroll:true});$('gem').scrollTop=0;
+}
+document.addEventListener('click',e=>{const x=e.target.closest('[data-gem]');if(x&&!x.closest('summary'))openGem(x.dataset.gem)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('[data-gem]')){e.preventDefault();openGem(e.target.dataset.gem)}});
+$('gClose').addEventListener('click',()=>$('gem').close());$('gem').addEventListener('click',e=>{if(e.target===$('gem'))$('gem').close()});
 const eqHtml=(slots,jw)=>{const known=DOLL.map(d=>d[1]);return[
   DOLL.map(([a,n,l])=>{const s=slots.find(x=>x.name===n);return s?slotBtn(s.it,l,pic(s.it,n),a):`<button class="slot" disabled style="grid-area:${a}">${pic(null,n)}<span>${l} leer</span></button>`}).join(''),
   slots.filter(s=>!known.includes(s.name)).concat((jw||[]).map(it=>({name:'Jewel',it}))).map(s=>slotBtn(s.it,de(s.name),pic(s.it,s.name)+`<small>${esc(de(s.name))}</small>`)).join('')]};
@@ -418,7 +456,7 @@ function skHtml(P,ss){
     const act=g.gems.filter(x=>!x.sup),head=act[g.act-1]||act[0],rest=g.gems.filter(x=>x!==head);
     const inf=x=>`<span>${[x.lv&&!x.sup?'Level '+esc(x.lv):'',x.q?nf(x.q)+' % Qualität':'',x.on?'':'aus'].filter(Boolean).join(', ')}</span>`;
     const isMain=i+1===P.main&&ss.id===(P.act.skillSets||ss.id);
-    return `<div class="card ${isMain?'main':''} ${g.on?'':'off'}"><div class="gh">${head?gemPic(head):''}<div><h3>${esc(head?head.n:g.label||'Unterstützung')}</h3><p>${head?inf(head):''}${g.src?`<span>${head?', ':''}durch ${esc(g.src)}</span>`:''}${g.on?'':'<span> Deaktiviert</span>'}</p></div></div>${rest.length?`<ul>${rest.map(x=>`<li>${gemPic(x)}<div>${esc(x.n)} ${inf(x)}</div></li>`).join('')}</ul>`:''}</div>`}).join('')||'<p>In diesem Set sind keine Skills.</p>';
+    return `<div class="card ${isMain?'main':''} ${g.on?'':'off'}"><div class="gh" ${head?gk(head):''}>${head?gemPic(head):''}<div><h3>${esc(head?head.n:g.label||'Unterstützung')}</h3><p>${head?inf(head):''}${g.src?`<span>${head?', ':''}durch ${esc(g.src)}</span>`:''}${g.on?'':'<span> Deaktiviert</span>'}</p></div></div>${rest.length?`<ul>${rest.map(x=>`<li ${gk(x)}>${gemPic(x)}<div>${esc(x.n)} ${inf(x)}</div></li>`).join('')}</ul>`:''}</div>`}).join('')||'<p>In diesem Set sind keine Skills.</p>';
 }
 function draw(){
   shown=[];PAIRS=[];
@@ -467,7 +505,7 @@ const RAD=[30,30,52,80,58,90,46,46];
 /* Symbole aus dem Spiel: ein Sammelbild, einmal rund ausgeschnitten */
 const IC=56,ICN=26,ATT={str:585,dex:583,int:584};let sheet=null;
 const icOf=n=>n[3]===1&&spec?.attr[n[0]]&&on.has(n[0])?ATT[spec.attr[n[0]]]:n[9]??-1;
-{const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.beginPath();for(let i=0;i<im.width/IC*(im.height/IC);i++){const a=i%ICN*IC+IC/2,b=(i/ICN|0)*IC+IC/2;x.moveTo(a+IC/2,b);x.arc(a,b,IC/2,0,7)}x.clip();x.drawImage(im,0,0);sheet=c;paint()};im.src='icons.webp?v=202612311648'}
+{const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.beginPath();for(let i=0;i<im.width/IC*(im.height/IC);i++){const a=i%ICN*IC+IC/2,b=(i/ICN|0)*IC+IC/2;x.moveTo(a+IC/2,b);x.arc(a,b,IC/2,0,7)}x.clip();x.drawImage(im,0,0);sheet=c;paint()};im.src='icons.webp?v=202701011423'}
 const icon=n=>{const i=icOf(n);return i<0?'':`<i class="ni" style="background-position:${i%ICN/(ICN-1)*100}% ${(i/ICN|0)/(ICR-1)*100}%"></i>`},ICR=24;
 /* Werte kurz: „15% increased Damage“ wird „+15% Damage“ */
 const brev=t=>t.replace(/(\d[\d.]*)% increased /g,'+$1% ').replace(/(\d[\d.]*)% reduced /g,'−$1% ').replace(/^(\+\d[\d.]*%?) to /,'$1 ');
@@ -618,7 +656,7 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(()=>later2&&cv.clientWidth?fit(later2):paint());ro.observe(cv);
-const VER='202612311648',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202701011423',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
@@ -927,8 +965,8 @@ async function drawWay(){
       for(const m of ms2)if(sup.length&&!sup.some(q=>fam(q.n)===fam(m.n)))ch.push(['del',m.n+' entfernen']);
       const std=/PlayerDefault/.test(h.id),low=n=>{const f=fam(n)+' I';return L<40&&n!==f&&/ (II|III|IV|V)$/.test(n)&&GN.has(f)?f:n};
       const key='s:'+h.n,tier=GI.get(h.id)?.[4]||0,byAsc=/Ascendancy/.test(h.id),grant=x.src||byAsc||!tier&&GI.has(h.id),lv=byAsc?(noAsc?Math.max(22,L+1):0):grant?0:GEMLV[tier]||0;
-      if(!best&&!std){li.push({w:(lv>L?1000:grant?500:0)+lv,key,t:step(gemPic(h),esc(h.n),`<p>${x.src?'Kommt vom Item '+esc(x.src):byAsc?'Bekommst du durch die Aszendenz '+esc(G.asc):grant?'Diese Gemme kann man nicht selbst schneiden, sie kommt durch ein Item oder den Passivbaum':lv>L?later(lv):'Kannst du jetzt holen'}</p>`+chg(sup.map(q=>['add',low(q.n)===q.n?q.n:q.n+', anfangs reicht '+low(q.n)])),key)});if(!grant&&lv<=L)NOW.push({key,p:lv/100,t:`Hol dir den Skill ${esc(h.n)}`,d:sup.length?'Support zuerst: '+esc(sup.slice(0,2).map(q=>low(q.n)).join(', ')):''})}
-      else if(ch.length){li.push({w:200,key,t:step(gemPic(h),esc(h.n),chg(ch),key)});NOW.push({key,p:2,t:`Supports bei ${esc(h.n)} anpassen`,d:esc(ch.slice(0,2).map(q=>q[1]).join(', '))})}
+      if(!best&&!std){li.push({w:(lv>L?1000:grant?500:0)+lv,key,t:step(`<span class="wg" ${gk(h)}>${gemPic(h)}</span>`,`<span ${gk(h)}>${esc(h.n)}</span>`,`<p>${x.src?'Kommt vom Item '+esc(x.src):byAsc?'Bekommst du durch die Aszendenz '+esc(G.asc):grant?'Diese Gemme kann man nicht selbst schneiden, sie kommt durch ein Item oder den Passivbaum':lv>L?later(lv):'Kannst du jetzt holen'}</p>`+chg(sup.map(q=>['add',low(q.n)===q.n?q.n:q.n+', anfangs reicht '+low(q.n)])),key)});if(!grant&&lv<=L)NOW.push({key,p:lv/100,t:`Hol dir den Skill ${esc(h.n)}`,d:sup.length?'Support zuerst: '+esc(sup.slice(0,2).map(q=>low(q.n)).join(', ')):''})}
+      else if(ch.length){li.push({w:200,key,t:step(`<span class="wg" ${gk(h)}>${gemPic(h)}</span>`,`<span ${gk(h)}>${esc(h.n)}</span>`,chg(ch),key)});NOW.push({key,p:2,t:`Supports bei ${esc(h.n)} anpassen`,d:esc(ch.slice(0,2).map(q=>q[1]).join(', '))})}
       else okN.push(h.n);
     }
     const extra=[...mine].filter(([n,x])=>!seen.has(n)&&!x[0].src&&!/PlayerDefault/.test(x[0].gems.find(y=>y.n===n)?.id||'')).map(x=>x[0]);
@@ -1108,16 +1146,17 @@ function duoView(has){
   for(const k in PARTS){const m=has?VIEW[k]:'me';$(k+'Sw').hidden=!has;for(const v in PARTS[k])PARTS[k][v].forEach(i=>$(i).hidden=v!==m);$(k+'Sw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
 }
 for(const k in PARTS)$(k+'Sw').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;VIEW[k]=b.dataset.m;try{localStorage.setItem('poe2duo',JSON.stringify(VIEW))}catch{}duoView(true)});
+const gl=q=>`<span class="gl" ${gk(q)}>${esc(q.n)}</span>`;
 const bySkill=set=>{const o=new Map;for(const x of set?.groups||[]){if(!x.on)continue;const a=x.gems.filter(y=>!y.sup),h=a[x.act-1]||a[0];if(!h)continue;const sup=x.gems.filter(y=>y.sup),old=o.get(h.n);if(!old||sup.length>old.sup.length)o.set(h.n,{h,sup})}return o};
 function drawDuo(me,G,ms,gs){
   const A=bySkill(ms),C=bySkill(gs),ma=mainOf(me),mc=mainOf(G),names=[...[...A.keys()].filter(n=>C.has(n)),...[...C.keys()].filter(n=>!A.has(n)),...[...A.keys()].filter(n=>!C.has(n))];
   const head=(t,x,no,main)=>`<div class="dh"><b>${t}</b>${x?`<span>Level ${esc(x.h.lv||'?')}${x.h.q?`, ${nf(x.h.q)} % Qualität`:''}</span>`:`<span>${no}</span>`}${main?'<i>Hauptskill</i>':''}</div>`;
-  const cell=(y,c)=>y?`<div class="ds ${c}">${gemPic(y)}<div>${esc(y.n)}</div></div>`:'<div></div>';
-  $('duo').innerHTML='<p class="dl">Grün habt ihr beide, orange fehlt dir noch.</p>'+names.map(n=>{
+  const cell=(y,c)=>y?`<div class="ds ${c}" ${gk(y)}>${gemPic(y)}<div>${esc(y.n)}</div></div>`:'<div></div>';
+  $('duo').innerHTML='<p class="dl">Grün habt ihr beide, orange fehlt dir noch. Tippe auf ein Gem, um zu sehen, was es macht und wo du es bekommst.</p>'+names.map(n=>{
     const x=A.get(n),y=C.get(n),R=[],u=new Set,q2=[];
     for(const q of y?.sup||[]){const e=x?.sup.find(z=>z.n===q.n&&!u.has(z))||x?.sup.find(z=>fam(z.n)===fam(q.n)&&!u.has(z)&&!y.sup.some(k=>k.n===z.n));if(e){u.add(e);R.push([e,q,e.n===q.n])}else q2.push(q)}
     const p2=(x?.sup||[]).filter(z=>!u.has(z));R.sort((a,b)=>b[2]-a[2]);for(let i=0;i<Math.max(p2.length,q2.length);i++)R.push([p2[i],q2[i],false]);
-    return `<section class="card"><div class="gh">${gemPic((x||y).h)}<h3>${esc(n)}</h3></div><div class="dg">${head('Du',x,'hast du nicht',x&&n===ma)}${head('Wunsch-Build',y,'nutzt er nicht',y&&n===mc)}${R.map(([a,b,eq])=>cell(a,eq?'eq':'')+cell(b,eq?'eq':'nw')).join('')}<div class="dz"></div><div class="dz"></div></div></section>`}).join('');
+    return `<section class="card"><div class="gh" ${gk((x||y).h)}>${gemPic((x||y).h)}<h3>${esc(n)}</h3></div><div class="dg">${head('Du',x,'hast du nicht',x&&n===ma)}${head('Wunsch-Build',y,'nutzt er nicht',y&&n===mc)}${R.map(([a,b,eq])=>cell(a,eq?'eq':'')+cell(b,eq?'eq':'nw')).join('')}<div class="dz"></div><div class="dz"></div></div></section>`}).join('');
   duoView(true);
 }
 /* ---------- Gegenüberstellung ---------- */
@@ -1154,12 +1193,12 @@ function drawVs(e,me,G,{mi,ms,mt,gi,gs,gt},gn){
       const x=A.get(n),add=[],up=[],sel=[],ok=[],used=new Set;
       for(const q of y.sup){
         const e=x?.sup.find(z=>z.n===q.n)||x?.sup.find(z=>fam(z.n)===fam(q.n)&&!used.has(z.n));
-        if(e){used.add(e.n);e.n===q.n?ok.push(q.n):up.push(`${esc(e.n)} → ${esc(q.n)}`)}else (rare(q)?sel:add).push(esc(q.n));
+        if(e){used.add(e.n);e.n===q.n?ok.push(q):up.push(`${esc(e.n)} → ${gl(q)}`)}else (rare(q)?sel:add).push(gl(q));
       }
-      const out=(x?.sup||[]).filter(z=>!used.has(z.n)).map(z=>esc(z.n)),todo=add.length+up.length+sel.length;
+      const out=(x?.sup||[]).filter(z=>!used.has(z.n)).map(gl),todo=add.length+up.length+sel.length;
       if(!todo&&!out.length&&x)same++;
       const chip=!x?'<em class="no">fehlt dir</em>':todo?`<em>${todo} einbauen</em>`:out.length?`<em>${out.length} raus</em>`:'<em class="ok">passt</em>';
-      const body=(x?lvl(x,y):'')+part('add',x?'Einbauen':'Seine Supports',[...add,...up])+part('sel','Später einbauen, selten und teuer',sel)+part('out','Kann raus',out)+part('ok','Habt ihr beide',ok.map(esc));
+      const body=(x?lvl(x,y):'')+part('add',x?'Einbauen':'Seine Supports',[...add,...up])+part('sel','Später einbauen, selten und teuer',sel)+part('out','Kann raus',out)+part('ok','Habt ihr beide',ok.map(gl));
       (x?both:mis).push({todo:todo||out.length,t:`<details class="sk"><summary>${gemPic(y.h)}<b>${esc(n)}</b>${chip}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></summary><div>${body||'<p class="sl">Ohne Supports</p>'}</div></details>`});
     }
     both.sort((a,b)=>!a.todo-!b.todo);

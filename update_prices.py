@@ -28,8 +28,23 @@ for t in TYPES:
             out[x["name"]] = {"v": round(v, 4), "icon": x.get("icon") or ""}
     time.sleep(2)
 
+# Lineage Gems laufen ueber die Boerse; klappt das nicht, bleiben die alten Preise stehen
+try:
+    with open("prices.json", encoding="utf-8") as f:
+        gems = json.load(f).get("g", {})
+except (OSError, ValueError):
+    gems = {}
+try:
+    data = get("exchange/current/overview?" + urllib.parse.urlencode({"league": league, "type": "LineageSupportGems"}))
+    names = {i["id"]: i["name"] for i in (data.get("items") or []) + (data["core"].get("items") or []) if i.get("name")}
+    new = {names.get(x["id"], x["id"]): round(x["primaryValue"], 4) for x in data["lines"] if x.get("primaryValue")}
+    if new and data["core"].get("primary") == "divine":
+        gems = new
+except Exception as e:
+    print("Lineage Gems uebersprungen:", e)
+
 if not out:
     raise SystemExit("Keine Daten erhalten, prices.json bleibt unveraendert")
 with open("prices.json", "w", encoding="utf-8") as f:
-    json.dump({"league": league, "rates": rates, "u": dict(sorted(out.items()))}, f, ensure_ascii=False, indent=0)
-print(league, len(out), "Uniques")
+    json.dump({"league": league, "rates": rates, "g": dict(sorted(gems.items())), "u": dict(sorted(out.items()))}, f, ensure_ascii=False, indent=0)
+print(league, len(out), "Uniques", len(gems), "Lineage Gems")
