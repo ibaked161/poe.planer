@@ -33,7 +33,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 .UNIQUE,.RELIC{--r:var(--unique)}.RARE{--r:var(--rare)}.MAGIC{--r:var(--magic)}.NORMAL{--r:var(--normal)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="lang.js?v=202701011423"></script>
+<script src="lang.js?v=202701021112"></script>
 </head>
 <body>
 <style>
@@ -91,7 +91,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 </style>
 <div id="shade"></div>
 <aside id="over" aria-label="Übersicht" inert><div class="oh"><h2>Übersicht</h2><button id="ovX">Schließen</button></div>
-<h3>Meine Charaktere</h3><ul id="savedList"></ul><h3>Wunsch-Builds</h3><ul id="wishList"></ul></aside>
+<h3>Meine Charaktere</h3><ul id="savedList"></ul><h3>Wunsch-Builds</h3><p class="oh" id="wishHint">Tippe auf einen, um ihn als Vorbild zu nehmen. Sie bleiben hier, bis du sie löschst.</p><ul id="wishList"></ul></aside>
 
 <style>
 .head{padding-block:18px 16px}
@@ -139,6 +139,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 #way summary small{color:var(--mute);font-weight:500;font-size:14px;text-align:right}#way summary small.ok{color:var(--acc)}
 #way ol,#way ul{margin:0;padding:0;list-style:none}#way .steps>li{display:flex;gap:12px;padding:10px 0;align-items:flex-start}#way .steps>li+li{border-top:1px solid #1d2227}
 #way .steps>li>img,#way .steps>li>svg{width:44px;height:44px;flex:none;object-fit:contain;border-radius:6px}
+.oh{color:var(--mute);font-size:14px;margin:0 0 10px}
 #way .wg{flex:none;display:block}#way .wg img,#way .wg svg{width:44px;height:44px;object-fit:contain;border-radius:6px}
 #way .wi{flex:none;width:44px;height:44px;min-height:0;padding:0;background:none;border:0}#way .wi img,#way .wi svg{width:44px;height:44px;object-fit:contain;border-radius:6px}#way .done>.wi{opacity:.45}
 #way .num{flex:none;min-width:44px;height:28px;border-radius:8px;background:var(--panel);color:var(--acc);font-weight:700;font-size:14px;display:grid;place-items:center;padding:0 6px}
@@ -151,7 +152,7 @@ button.go{background:var(--acc);color:var(--on);border-color:var(--acc);font-wei
 #now{background:var(--panel);border-radius:8px;padding:14px;margin-bottom:14px}#now h3{font-size:17px;margin-bottom:8px}#now ol{margin:0;padding-left:22px}#now li{padding:4px 0}#now li::marker{color:var(--acc);font-weight:700}#now small{color:var(--mute);font-size:14px;display:block}
 #waySets input{width:100%;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 #wayFoot{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
-#waySets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#waySets label{display:grid;font-size:14px;color:var(--mute);flex:1 1 140px}#waySets select{width:100%;color:var(--ink)}
+#waySets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#waySets label{display:grid;font-size:14px;color:var(--mute);flex:1 1 140px}#waySets .gw{flex-basis:100%}#waySets select{width:100%;color:var(--ink)}
 .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:8px}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
 </style>
 <style>
@@ -210,7 +211,7 @@ dl{margin:0}
 .cvw{position:relative}#nInfo:empty{display:none}#nInfo{position:absolute;left:8px;right:8px;bottom:8px;max-height:58%;overflow-y:auto;overscroll-behavior:contain;background:#12161bfa;border:1px solid var(--line);border-radius:8px;padding:12px 14px;white-space:pre-line;display:flex;gap:12px;align-items:flex-start;line-height:1.400;font-size:15px}
 #nInfo>div{min-width:0;flex:1}#nInfo b{display:block;font-size:17px;padding-right:36px}#nInfo span{color:var(--mute)}#nInfo button{position:absolute;right:2px;top:2px;width:44px;height:44px;padding:0;background:none;border:0;color:var(--mute);display:grid;place-items:center}#nInfo button svg{width:20px;height:20px}
 #nHint{color:var(--mute);font-size:14px;margin:10px 0 12px}
-.ni{flex:none;width:44px;height:44px;border-radius:50%;background-image:url(icons.webp?v=202701011423);background-size:2600% auto;border:2px solid var(--line)}
+.ni{flex:none;width:44px;height:44px;border-radius:50%;background-image:url(icons.webp?v=202701021112);background-size:2600% auto;border:2px solid var(--line)}
 
 .grp{border-top:1px solid var(--line)}.grp summary{display:flex;align-items:center;gap:10px;min-height:52px;cursor:pointer;font-weight:600;list-style:none}.grp summary::-webkit-details-marker{display:none}.grp summary span{margin-left:auto;color:var(--mute);font-weight:500;font-size:14px}.grp>div{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));padding-bottom:14px}
 #nList button{text-align:left;background:var(--panel);white-space:pre-line;font-weight:400;font-size:14px;color:var(--mute);line-height:1.4}
@@ -262,7 +263,7 @@ dialog li.imp{color:var(--ink)}dialog li.rune{color:var(--acc)}
 #todo b{display:block;color:var(--ink);font-weight:600;font-size:16px}#todo span{display:block}#todo summary span{display:inline}#todo em{font-style:normal;color:var(--acc)}#todo em.w{color:#ffcf8a}#todo i{font-style:normal;margin:0 6px}#todo small{display:block;color:#ffcf8a;font-size:14px}#todo button p{margin:4px 0 0}#todo h4{font-size:15px;font-weight:600;margin:6px 0 0;grid-column:1/-1}#todo .tn{color:var(--mute);font-size:14px;margin:0;grid-column:1/-1}#todo .far{opacity:.720}
 dialog button{width:100%}#dCmp{margin-bottom:10px}#dPic svg{width:104px;height:104px}#dPic img{max-width:150px;max-height:190px}#dPrice{color:var(--acc);font-weight:600;margin-bottom:10px}#dPrice:empty{display:none}#dBasis:empty{display:none}#dBasis{margin:0 0 14px}#dBasis p{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}#dBasis span{color:var(--mute);text-align:left}#dBasis b{font-weight:600}
 </style>
-<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202701011423</div></footer>
+<footer><div class="w">Inoffizielles Fanprojekt. Baumdaten und Item-Typen stammen aus Path of Building 2, die Bilder aus dem Spiel gehören Grinding Gear Games, die Preise kommen von poe.ninja. Fehlt ein Bild, siehst du ein ähnliches oder ein gezeichnetes Symbol. Nicht mit Grinding Gear Games verbunden oder von ihnen unterstützt. Version 202701021112</div></footer>
 <dialog id="dlg" tabindex="-1" aria-labelledby="dName"><div id="dPic"></div><p class="info" id="dSim" hidden>Ähnliches Bild, das Original fehlt noch</p><h3 id="dName"></h3><p class="base" id="dBase"></p><p class="info" id="dInfo"></p><p id="dPrice"></p><div id="dBasis"></div><ul id="dMods"></ul><button id="dCmp" hidden>Mit Wunsch-Build vergleichen</button><button id="dClose">Schließen</button></dialog>
 
 <dialog id="gem" tabindex="-1" aria-labelledby="gName"><div id="gBody"></div><button id="gClose">Schließen</button></dialog>
@@ -505,7 +506,7 @@ const RAD=[30,30,52,80,58,90,46,46];
 /* Symbole aus dem Spiel: ein Sammelbild, einmal rund ausgeschnitten */
 const IC=56,ICN=26,ATT={str:585,dex:583,int:584};let sheet=null;
 const icOf=n=>n[3]===1&&spec?.attr[n[0]]&&on.has(n[0])?ATT[spec.attr[n[0]]]:n[9]??-1;
-{const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.beginPath();for(let i=0;i<im.width/IC*(im.height/IC);i++){const a=i%ICN*IC+IC/2,b=(i/ICN|0)*IC+IC/2;x.moveTo(a+IC/2,b);x.arc(a,b,IC/2,0,7)}x.clip();x.drawImage(im,0,0);sheet=c;paint()};im.src='icons.webp?v=202701011423'}
+{const im=new Image;im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.beginPath();for(let i=0;i<im.width/IC*(im.height/IC);i++){const a=i%ICN*IC+IC/2,b=(i/ICN|0)*IC+IC/2;x.moveTo(a+IC/2,b);x.arc(a,b,IC/2,0,7)}x.clip();x.drawImage(im,0,0);sheet=c;paint()};im.src='icons.webp?v=202701021112'}
 const icon=n=>{const i=icOf(n);return i<0?'':`<i class="ni" style="background-position:${i%ICN/(ICN-1)*100}% ${(i/ICN|0)/(ICR-1)*100}%"></i>`},ICR=24;
 /* Werte kurz: „15% increased Damage“ wird „+15% Damage“ */
 const brev=t=>t.replace(/(\d[\d.]*)% increased /g,'+$1% ').replace(/(\d[\d.]*)% reduced /g,'−$1% ').replace(/^(\+\d[\d.]*%?) to /,'$1 ');
@@ -656,7 +657,7 @@ cv.addEventListener('pointerup',e=>{
 cv.addEventListener('pointercancel',e=>pt.delete(e.pointerId));
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,...loc(e))},{passive:false});
 const ro=new ResizeObserver(()=>later2&&cv.clientWidth?fit(later2):paint());ro.observe(cv);
-const VER='202701011423',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
+const VER='202701021112',getJ=u=>fetch(u+(u==='prices.json'?'':'?v='+VER)).then(r=>{if(!r.ok)throw 0;return r.json()});
 /* Neue Version holen, wenn die App wieder geöffnet wird und gerade nichts eingetippt ist */
 let seen=0;
 async function checkNew(){
@@ -752,7 +753,7 @@ async function addState(e,xml){
   const code=await encode(xml),p=parse(xml),last=await parsed(e.hist.at(-1).code);
   if(!changes(last,p).length){await openEntry(e);return `Der Code wurde gelesen, enthält aber nichts Neues (Level ${p.level}). Schau auf poe.ninja bei „Last fetched“, wann deine Daten dort zuletzt geholt wurden.`}
   e.hist.push({t:Date.now(),code});if(e.hist.length>MAX)e.hist.splice(0,e.hist.length-MAX);
-  if(e.goal){e.goal.done={};delete e.goal.lv}e.cls=ascOf(p);e.level=+p.level;const ok=store(e),neu=changes(last,p);await openEntry(e);
+  if(e.goal){e.goal.done={};delete e.goal.lv}for(const k in e.gp){e.gp[k].done={};delete e.gp[k].lv}e.cls=ascOf(p);e.level=+p.level;const ok=store(e),neu=changes(last,p);await openEntry(e);
   $('upSteps').hidden=true;waitUp(0);$('upNew').innerHTML=neu.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('');
   return ok?'Aktualisiert. Das ist neu:':'Der neue Stand wird angezeigt, konnte aber nicht gespeichert werden. Der Speicher ist voll.';
 }
@@ -765,7 +766,7 @@ function getWish(){
 const setWish=a=>{try{localStorage.setItem(WKEY,JSON.stringify(a));return true}catch{return false}};
 function addWish(code,G){
   const a=getWish();let w=a.find(x=>x.code===code);
-  if(!w){w={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'',cls:ascOf(G),level:+G.level,t:Date.now(),code};a.unshift(w);setWish(a)}
+  if(!w){w={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'',cls:ascOf(G),level:+G.level,nm:nameOf(G),t:Date.now(),code};a.unshift(w);setWish(a)}
   return w;
 }
 const wishName=(code,G)=>getWish().find(x=>x.code===code)?.name||nameOf(G);
@@ -779,10 +780,11 @@ async function drawSaved(){
   const base=CUR?.e||a.find(x=>x.id===getLast())||own,del=(k,id,n)=>`<button data-${k}="${esc(id)}" aria-label="${esc(n)} löschen">Löschen</button>`;
   $('savedList').innerHTML=a.map(x=>{const p=P.get(x.hist.at(-1).code),g=x.goal&&P.get(x.goal.code);if(!p)return `<li class="pc"><div class="act"><span>${esc(titleOf(x))} ist beschädigt</span>${del('del',x.id,titleOf(x))}</div></li>`;
     return `<li class="pc ${CUR?.e.id===x.id?'on':''}"><button class="open" data-open="${esc(x.id)}">${thumb(p)}<span><b>${esc(titleOf(x))}</b><small>${esc(ascOf(p))}, Level ${esc(p.level)}</small>${g?`<small class="goal">Ziel: ${esc(wishName(x.goal.code,g))}</small>`:''}</span></button><div class="act">${del('del',x.id,titleOf(x))}</div></li>`}).join('')||'<li class="none">Noch keiner gespeichert. Tippe auf das Zahnrad und setz unter „Mein Charakter“ einen Code ein.</li>';
+  $('wishHint').hidden=!W.length||!base;
   $('wishList').innerHTML=W.map(w=>{const p=P.get(w.code);if(!p)return `<li class="pc"><div class="act"><span>Wunsch-Build ist beschädigt</span>${del('wdel',w.id,'Wunsch-Build')}</div></li>`;
     const n=w.name||nameOf(p),by=a.filter(x=>x.goal?.code===w.code).map(titleOf);
-    return `<li class="pc wish ${VW===w.id?'on':''}"><button class="open" data-view="${esc(w.id)}">${thumb(p)}<span><b>${esc(n)}</b><small>${w.name?esc(nameOf(p)):esc(p.cls)}</small>${by.length?`<small class="goal">Ziel von ${esc(by.join(', '))}</small>`:''}</span></button>`+
-      (edit===w.id?`<form data-ren="${esc(w.id)}"><input id="renIn" aria-label="Name" maxlength="60" value="${esc(w.name)}" placeholder="Eigener Name"><button class="go">OK</button></form>`:`<div class="act">${base&&base.goal?.code!==w.code?`<button class="cmp" data-cmp="${esc(w.id)}">Ziel für ${esc(titleOf(base))}</button>`:''}<button data-edit="${esc(w.id)}">Umbenennen</button>${del('wdel',w.id,n)}</div>`)+'</li>'}).join('')||'<li class="none">Noch keine. Tippe auf das Zahnrad und setz unter „Wunsch-Build“ einen Code ein.</li>';
+    return `<li class="pc wish ${base?.goal?.code===w.code||VW===w.id?'on':''}"><button class="open" data-${base?'cmp':'view'}="${esc(w.id)}">${thumb(p)}<span><b>${esc(n)}</b><small>${w.name?esc(nameOf(p)):esc(p.cls)}</small>${base?.goal?.code===w.code?`<small class="goal">Aktives Vorbild von ${esc(titleOf(base))}</small>`:by.length?`<small>Vorbild von ${esc(by.join(', '))}</small>`:''}</span></button>`+
+      (edit===w.id?`<form data-ren="${esc(w.id)}"><input id="renIn" aria-label="Name" maxlength="60" value="${esc(w.name)}" placeholder="Eigener Name"><button class="go">OK</button></form>`:`<div class="act">${base?`<button data-view="${esc(w.id)}">Ansehen</button>`:''}<button data-edit="${esc(w.id)}">Umbenennen</button>${del('wdel',w.id,n)}</div>`)+'</li>'}).join('')||'<li class="none">Noch keine. Tippe auf das Zahnrad und setz unter „Wunsch-Build“ einen Code ein.</li>';
 }
 const root=document.documentElement,ov=$('over'),shade=$('shade');
 function overview(f){
@@ -947,7 +949,11 @@ async function drawWay(){
   $('wayBox').hidden=false;
   ticked=g.done||={};const L=Math.max(+me.level||1,Math.min(100,g.lv||0)),noAsc=ascOf(me)===me.cls,NOW=[],later=n=>n>L?`<span class="lv">ab Level ${n}</span>`:'';
   $('wayName').textContent=`${titleOf(c.e)}, Level ${L} → ${wishName(g.code,G)}`;
-  $('waySets').innerHTML=`<label>Dein Level<input id="g-lv" type="number" inputmode="numeric" min="${esc(me.level)}" max="100" value="${L}"></label>`+[['itemSets','Ausrüstung'],['skillSets','Skills'],['specs','Passivbaum']].filter(([k])=>G[k].length>1).map(([k,l])=>`<label>${l} vom Wunsch-Build<select id="g-${k}" data-g="${k}">${G[k].map(x=>`<option value="${esc(x.id)}" ${x===pickS(k)?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label>`).join('');
+  /* Namen für die Schnellwahl, bei älteren Einträgen einmal nachtragen; gleiche Namen bekommen eine Nummer */
+  const WL=getWish();let nn=0;for(const w of WL)if(!w.nm)try{w.nm=nameOf(await parsed(w.code));nn=1}catch{w.bad=1}
+  if(CUR!==c||c.e.goal!==g)return;if(nn)setWish(WL.map(({bad,...w})=>w));
+  const wCnt={},wLbl=w=>{const t=w.name||w.nm,k=wCnt[t]=(wCnt[t]||0)+1;return k>1?`${t} (${k})`:t};
+  $('waySets').innerHTML=(WL.length>1?`<label class="gw">Vorbild<select id="g-wish">${WL.filter(w=>!w.bad).map(w=>`<option value="${esc(w.id)}" ${w.code===g.code?'selected':''}>${esc(wLbl(w))}</option>`).join('')}</select></label>`:'')+`<label>Dein Level<input id="g-lv" type="number" inputmode="numeric" min="${esc(me.level)}" max="100" value="${L}"></label>`+[['itemSets','Ausrüstung'],['skillSets','Skills'],['specs','Passivbaum']].filter(([k])=>G[k].length>1).map(([k,l])=>`<label>${l} vom Wunsch-Build<select id="g-${k}" data-g="${k}">${G[k].map(x=>`<option value="${esc(x.id)}" ${x===pickS(k)?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label>`).join('');
   const H=[],sameAsc=ascOf(G)===ascOf(me)||noAsc&&G.cls===me.cls;
   if(TN)vis=[...TN.values()].filter(n=>!n[6]||n[6]===me.asc||sameAsc&&n[6]===G.asc);
   if(G.cls!==me.cls)H.push(`<p class="hint">Achtung: Der Wunsch-Build ist ${esc(G.cls)}, du spielst ${esc(me.cls)}. Du startest im Baum an einer anderen Stelle, vieles passt deshalb nicht.</p><p><button data-fresh="1">Dafür neuen Charakter ab Level 1 anlegen</button></p>`);
@@ -1223,7 +1229,13 @@ $('vs').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)g
 $('vs').addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g)keepFold('g:'+g,e.target.open?0:1)},true);
 async function setGoal(e,xml){
   const code=await encode(xml);if(e.hist.at(-1).code===code||!changes(await parsed(e.hist.at(-1).code),parse(xml)).length)throw Error('Das ist dein eigener Charakter. Setz den Code von einem anderen Build ein.');
-  e.goal={code,sel:{}};addWish(code,parse(xml));const ok=store(e);
+  const w=addWish(code,parse(xml));
+  if(e.goal?.code!==code){
+    /* Häkchen und Auswahl bleiben je Vorbild erhalten, auch beim Hin- und Herspringen */
+    const P=e.gp||={},old=e.goal&&getWish().find(x=>x.code===e.goal.code);if(old){const {code:_,...o}=e.goal;P[old.id]=o}
+    e.goal={sel:{},...P[w.id],code};delete P[w.id];
+  }
+  const ok=store(e);
   await openEntry(e);if(!ok)msg('Der Wunsch-Build wird angezeigt, konnte aber nicht gespeichert werden. Der Speicher ist voll.');unfold('weg');$('wayBox').scrollIntoView({block:'start'});
 }
 let gm=0,gb=false;
@@ -1240,10 +1252,11 @@ async function takeGoal(){
 }
 $('goalIn').addEventListener('input',()=>{clearTimeout(gm);gm=setTimeout(takeGoal,250)});
 $('wayNew').addEventListener('click',()=>{gear(true);$('goalIn').focus({preventScroll:true})});
-$('wayDel').addEventListener('click',()=>{if(!CUR)return;delete CUR.e.goal;store(CUR.e);draw()});
+$('wayDel').addEventListener('click',()=>{if(!CUR)return;const o=CUR.e.goal&&getWish().find(x=>x.code===CUR.e.goal.code);if(o){const {code:_,...g}=CUR.e.goal;(CUR.e.gp||={})[o.id]=g}delete CUR.e.goal;store(CUR.e);draw()});
 $('wayTree').addEventListener('click',()=>{unfold('baum');const a=[...need,...drop].filter(i=>!TN.get(i)?.[6]);fit(a.length?a:[...need,...drop]);cv.scrollIntoView({block:'center'})});
 $('asGoal').addEventListener('click',async()=>{const e=own;if(!e)return;msg('');try{await setGoal(e,XML)}catch(err){msg(err.message)}});
 $('waySets').addEventListener('change',e=>{
+  if(e.target.id==='g-wish'&&CUR){const w=getWish().find(x=>x.id===e.target.value);if(w)decode(w.code).then(x=>setGoal(CUR.e,x)).then(()=>$('g-wish')?.focus({preventScroll:true})).catch(err=>{msg(err.message);drawWay()});return}
   if(e.target.id==='g-lv'&&CUR?.e.goal){CUR.e.goal.lv=Math.max(+B.level||1,Math.min(100,Math.round(+e.target.value)||1));store(CUR.e);drawWay();return}
  const k=e.target.dataset.g;if(!k||!CUR?.e.goal)return;(CUR.e.goal.sel||={})[k]=e.target.value;store(CUR.e);const id=e.target.id;drawWay().then(()=>$(id)?.focus())});
 $('way').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)return goNode(+b.dataset.n);
